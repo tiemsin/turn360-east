@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Sort scalars and vectors, add vectors by dragging arrows, and practise with worked solutions.">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brinkley-EAST">
+<meta property="og:title" content="Vector Lab — Brinkley-EAST">
+<meta property="og:description" content="Sort scalars and vectors, add vectors by dragging arrows, and practise with worked solutions.">
+<meta property="og:url" content="https://jlt67x.com/com3Vector_Lab.html">
+<meta property="og:image" content="https://jlt67x.com/com3Vector_Lab.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Brinkley-EAST educational resource -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Vector Lab — Free Interactive Physics Tool | Brinkley-EAST</title>
+<meta name="theme-color" content="#0b0d12">
+<style>
+:root{--bg:#0b0d12;--panel:#161a22;--panel2:#1c212b;--line:#2b303b;--text:#eef1f6;--muted:#9aa3b2;--gold:#e8c26a;--gold-hi:#f7e7b4;--gold-lo:#a9802f;--steel:#a9b3c2;--copper:#e0763a;
+--metal-gold:linear-gradient(135deg,#f7e7b4 0%,#d9b45a 45%,#a9802f 100%);--metal-steel:linear-gradient(135deg,#f1f4f9 0%,#aeb8c7 48%,#6f7a8b 100%);
+--ball-gold:radial-gradient(circle at 35% 30%,#fff6d6 0%,#e8c26a 38%,#8a6420 100%);--ball-steel:radial-gradient(circle at 35% 30%,#ffffff 0%,#b8c1ce 40%,#4a5466 100%);--ball-copper:radial-gradient(circle at 35% 30%,#ffd9c2 0%,#e0763a 42%,#6e2a0e 100%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;overflow:hidden;color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(700px 400px at 85% -10%,rgba(169,179,194,.14),transparent 60%),radial-gradient(600px 380px at -10% 110%,rgba(232,194,106,.10),transparent 60%),#0b0d12;
+user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.bar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:7px 12px;background:rgba(22,26,34,.92);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--steel),transparent);opacity:.5}
+.bar h1{margin:0;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.status{flex:1 1 150px;text-align:center;font-weight:600;color:var(--gold-hi);font-size:14px;min-height:20px}
+.scores{font-size:12px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.scores b{color:var(--text)}
+.ctrls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn,.sel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2}
+.sel{padding-right:12px}
+.btn:hover,.sel:hover{border-color:var(--gold)}
+.btn.gold{background:var(--metal-gold);color:#141109;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:10px;container-type:size}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(4,6,10,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:20;animation:fade .25s ease}
+.overlay[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.ov-card{background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.45);border-radius:18px;padding:22px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);max-width:86vw;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.ov-card h2{margin:0 0 6px;font-size:26px;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov-card p{margin:0 0 16px;color:var(--muted)}
+.ov-card .btn{margin:3px}
+@media (max-width:480px){.bar h1{display:none}.status{order:-1;flex-basis:100%}}
+.tool{display:flex;gap:12px;width:100%;height:100%;min-height:0;min-width:0}
+.view{flex:1;min-width:0;min-height:0;position:relative;border-radius:14px;overflow:hidden;border:3px solid #a9802f;box-shadow:0 0 0 2px #3a2c10,0 14px 34px rgba(0,0,0,.55);background:#0f131b}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.pane{position:absolute;inset:0;overflow:auto;padding:18px;background:linear-gradient(180deg,#151a24,#0f131b)}
+.pane[hidden]{display:none}
+.side{width:300px;flex:none;overflow:auto;background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.3);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+@container (orientation:portrait){.tool{flex-direction:column}.side{width:auto;height:42%}}
+@container (max-width:600px){.tool{flex-direction:column;gap:8px}.side{width:auto;height:44%;padding:10px}}
+@container (max-width:760px) and (orientation:landscape){.side{width:236px;padding:10px}}
+.side h3{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.ctl{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#cfd6df}
+.ctl span{display:flex;justify-content:space-between;gap:8px}.ctl b{color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.ctl input[type=range]{width:100%;accent-color:#e8c26a}
+.ctl select{background:#10131a;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px;font:inherit}
+.tg{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#cfd6df;cursor:pointer}
+.tg input{accent-color:#e8c26a;width:16px;height:16px;margin:0}
+.ro{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;font-size:13px;background:#10131a;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0}
+.ro dt{color:var(--muted)}.ro dd{margin:0;text-align:right;color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}
+.explain{font-size:13.5px;line-height:1.5;color:#cfd6df;background:rgba(232,194,106,.07);border:1px solid rgba(232,194,106,.22);border-radius:10px;padding:10px 12px}
+.explain b{color:var(--gold-hi)}.explain p{margin:0 0 6px}.explain p:last-child{margin:0}
+.formula{font:600 14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#f7e7b4;text-align:center;padding:8px;background:#10131a;border:1px solid var(--line);border-radius:8px}
+.btnrow{display:flex;flex-wrap:wrap;gap:6px}
+.seg{display:flex;flex-wrap:wrap;gap:3px;background:#10131a;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--muted);font:600 13px system-ui,sans-serif;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--metal-gold);color:#141109}
+.qz{max-width:680px;margin:0 auto}
+.qz .qp{color:var(--muted);font-size:13px;margin-bottom:6px;display:flex;justify-content:space-between}
+.qz h2{font-size:clamp(17px,2.6cqw,22px);margin:0 0 16px;line-height:1.35;color:var(--text)}
+.qz .opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#1c212b;color:var(--text);font:500 15px system-ui,sans-serif;cursor:pointer}
+.qz .opt:hover:not(:disabled){border-color:var(--gold)}
+.qz .opt:disabled{cursor:default}
+.qz .opt.ok{background:rgba(127,209,155,.16);border-color:#7fd19b}
+.qz .opt.no{background:rgba(224,118,58,.16);border-color:#e0763a}
+.qz .why{margin-top:12px}
+.qz .next{margin-top:14px}
+.qz input.ans{width:140px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#10131a;color:var(--text);font:600 16px system-ui;margin-right:6px}
+.qz .unit{color:var(--muted);margin-right:10px}
+.qz .ansrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.qz .ansrow label{min-width:90px;color:#cfd6df;font-size:14px}
+.badge-ok{color:#7fd19b;font-weight:700}.badge-no{color:#ff9a7a;font-weight:700}
+/* animations */
+@keyframes slideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes popIn{0%{transform:scale(.85);opacity:0}70%{transform:scale(1.04);opacity:1}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes bounce{30%{transform:translateY(-10px) scale(1.04)}60%{transform:translateY(2px)}100%{transform:none}}
+@keyframes glowOk{0%{box-shadow:0 0 0 0 rgba(127,209,155,.7)}100%{box-shadow:0 0 0 14px rgba(127,209,155,0)}}
+.qz>*{animation:slideIn .35s ease both}
+.qz .opt{animation:slideIn .35s ease both}
+.qz .opt:nth-of-type(1){animation-delay:.05s}.qz .opt:nth-of-type(2){animation-delay:.1s}.qz .opt:nth-of-type(3){animation-delay:.15s}.qz .opt:nth-of-type(4){animation-delay:.2s}
+.qz .opt.ok{animation:glowOk .7s ease}
+.qz .opt.no{animation:shake .4s ease}
+.qz .why .explain{animation:popIn .35s ease both}
+.side>div:not([hidden]){animation:slideIn .3s ease both}
+@media (prefers-reduced-motion:reduce){.qz>*,.qz .opt,.qz .why .explain,.side>div{animation:none!important}}
+
+.card1{max-width:560px;margin:4px auto 0;text-align:center;animation:slideIn .35s ease both}
+.card1 .choice button{animation:popIn .4s ease both}.card1 .choice button:nth-child(2){animation-delay:.08s}
+.card1 .choice button.no{animation:shake .4s ease}.card1 .choice button.ok{animation:glowOk .7s ease}
+.card1 .big{animation:popIn .45s ease both}
+.card1 .big{font:800 clamp(26px,5cqw,40px)/1.2 system-ui;margin:18px 0 6px;color:#f7e7b4}
+.card1 .eg{color:var(--muted);margin-bottom:18px;font-size:15px}
+.card1 .choice{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.card1 .choice button{min-width:160px;padding:16px 18px;border-radius:16px;border:2px solid var(--line);background:#1c212b;color:var(--text);font:800 18px system-ui;cursor:pointer}
+.card1 .choice button:hover:not(:disabled){border-color:var(--gold)}
+.card1 .choice button small{display:block;font:500 12px system-ui;color:var(--muted);margin-top:4px}
+.card1 .choice button.ok{border-color:#7fd19b;background:rgba(127,209,155,.14)}.card1 .choice button.no{border-color:#e0763a;background:rgba(224,118,58,.14)}
+.prog{height:6px;border-radius:99px;background:#10131a;overflow:hidden;margin:6px 0 2px}.prog i{display:block;height:100%;background:var(--metal-gold)}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:5px 4px;text-align:right;border-bottom:1px solid var(--line)}.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl th{color:var(--muted);font-weight:600}
+.sumtbl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.sumtbl ul{margin:6px 0 0;padding-left:18px;color:#cfd6df;font-size:14px}
+.qz svg{display:block;margin:6px auto 12px;max-width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12.5px;color:#cfd6df}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7b4"/><stop offset=".5" stop-color="#d9b45a"/><stop offset="1" stop-color="#a9802f"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4f9"/><stop offset=".5" stop-color="#aeb8c7"/><stop offset="1" stop-color="#6f7a8b"/></linearGradient>
+</defs></svg>
+<header class="bar">
+  <h1>Vector Lab</h1>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="scores" id="scores"></div>
+  <div class="ctrls"><div class="seg" role="tablist"><button data-mode="sort" aria-pressed="true">🗂️ Scalar or vector?</button><button data-mode="play" aria-pressed="false">➕ Vector playground</button><button data-mode="prac" aria-pressed="false">✏️ Practice</button></div><button class="btn gold" id="newBtn" type="button">↺ Reset</button></div>
+</header>
+<main class="stage" id="stage">
+<div class="tool">
+  <div class="view"><canvas id="cv" aria-label="Vector playground"></canvas><div class="pane" id="pane"></div></div>
+  <aside class="side">
+    <div data-side="sort">
+      <h3>Scalar or vector?</h3>
+      <div class="explain"><p>A <b>scalar</b> has <b>size (magnitude) only</b> — like 5 kg or 20 °C.</p><p>A <b>vector</b> has <b>size and direction</b> — like 30 m/s <b>north</b> or 10 N <b>downward</b>.</p><p>Ask yourself: <i>“Does it make sense to say which way?”</i> If yes, it’s a vector.</p></div>
+      <dl class="ro"><dt>Progress</dt><dd id="sP">0 / 20</dd><dt>Correct</dt><dd id="sC">0</dd></dl>
+    </div>
+    <div data-side="play">
+      <h3>Vectors</h3>
+      <div class="legend"><span><i style="background:#e8c26a"></i>A</span><span><i style="background:#8fb0ff"></i>B</span><span id="lgC"><i style="background:#6fb3a3"></i>C</span><span><i style="background:#e0763a"></i>Resultant R</span></div>
+      <label class="tg"><input type="checkbox" id="tC"> Add a third vector C</label>
+      <label class="ctl"><span>Operation</span><select id="op"><option value="add">R = A + B (+ C)</option><option value="sub">R = A − B</option></select></label>
+      <label class="ctl"><span>Method shown</span><select id="meth"><option value="tip">Tip-to-tail</option><option value="para">Parallelogram</option></select></label>
+      <label class="ctl"><span>Scale A by k <b id="vK">k = 1.0</b></span><input type="range" id="sK" min="-2" max="2" step="0.5" value="1"></label>
+      <label class="tg"><input type="checkbox" id="tComp"> Show x and y components</label>
+      <label class="tg"><input type="checkbox" id="tSnap" checked> Snap to grid (0.5)</label>
+      <div class="btnrow"><button class="btn gold" id="animBtn" type="button">▶ Animate tip-to-tail</button></div>
+      <table class="tbl"><thead><tr><th></th><th>x</th><th>y</th><th>size</th><th>angle</th></tr></thead><tbody id="tb"></tbody></table>
+      <div class="formula" id="fx">Rx = …</div>
+      <div class="explain"><p><b>Drag the arrow tips</b> to change the vectors. Add vectors by adding their components: <b>Rx = Ax + Bx</b>, <b>Ry = Ay + By</b>.</p><p>Size: <b>|R| = √(Rx² + Ry²)</b>. Angle (from +x, anticlockwise): <b>θ = tan⁻¹(Ry / Rx)</b>.</p><p>Multiplying by a negative number reverses a vector’s direction.</p></div>
+    </div>
+    <div data-side="prac">
+      <h3>Practice</h3>
+      <div class="explain"><p>Fresh problems every time: resultants, components and forces. Give answers to <b>1 decimal place</b>.</p><p>Stuck? Use <b>💡 Hint</b>, or <b>📘 Show solution</b> to see the working.</p></div>
+      <dl class="ro"><dt>Question</dt><dd id="pQ">1 / 8</dd><dt>Score</dt><dd id="pS">0</dd><dt>Best round</dt><dd id="pB">—</dd></dl>
+    </div>
+  </aside>
+</div>
+</main>
+<div class="overlay" id="overlay" hidden><div class="ov-card"><h2 id="ov-title"></h2><p id="ov-text"></p><button class="btn gold" id="ov-btn" type="button">OK</button><button class="btn" id="ov-close" type="button">View board</button></div></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+function setStatus(t){$('#status').textContent=t}
+function showResult(t,x){$('#ov-title').textContent=t;$('#ov-text').textContent=x;$('#overlay').hidden=false}
+function hideResult(){$('#overlay').hidden=true}
+const store={get(k,d){try{const v=localStorage.getItem('teamsin_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teamsin_'+k,JSON.stringify(v))}catch(e){}}};
+function bindDiff(key,def){const el=document.getElementById('diff');if(!el)return{value:def};el.value=store.get(key+'_diff',def);if(!el.value)el.value=def;el.onchange=()=>{store.set(key+'_diff',el.value);el.blur()};return el}
+function winsLine(s){return `You <b>${s.w}</b> · CPU <b>${s.l}</b>`+(s.d!=null?` · Draw <b>${s.d}</b>`:'')}
+$('#ov-btn').onclick=()=>{hideResult();newGame()};
+$('#ov-close').onclick=hideResult;
+$('#newBtn').onclick=()=>{hideResult();newGame()};
+/* ---- shared teaching-tool helpers ---- */
+function makeView(id,onFit){const cv=document.getElementById(id),ctx=cv.getContext('2d');const o={cv,ctx,W:1,H:1};
+  function fit(){const r=cv.getBoundingClientRect();if(!r.width||!r.height)return;const d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);o.W=r.width;o.H=r.height;ctx.setTransform(d,0,0,d,0,0);if(onFit)try{onFit()}catch(e){}}
+  if(window.ResizeObserver)new ResizeObserver(fit).observe(cv);else window.addEventListener('resize',fit);fit();
+  o.pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};o.fit=fit;return o}
+function arrowLine(ctx,x1,y1,x2,y2,col,w,head){const a=Math.atan2(y2-y1,x2-x1),L=Math.hypot(x2-x1,y2-y1),h=Math.min(head||12,L*.45);ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=w||3;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-Math.cos(a)*h*.6,y2-Math.sin(a)*h*.6);ctx.stroke();if(L<2)return;ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-Math.cos(a-.42)*h,y2-Math.sin(a-.42)*h);ctx.lineTo(x2-Math.cos(a+.42)*h,y2-Math.sin(a+.42)*h);ctx.closePath();ctx.fill()}
+function chevron(ctx,x,y,a,s,col){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(s,0);ctx.lineTo(-s*.7,-s*.7);ctx.lineTo(-s*.3,0);ctx.lineTo(-s*.7,s*.7);ctx.closePath();ctx.fill();ctx.restore()}
+function setModes(onChange){const btns=[...document.querySelectorAll('[data-mode]')];btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));b.blur();onChange(b.dataset.mode)}))}
+function showSide(mode){document.querySelectorAll('[data-side]').forEach(el=>{el.hidden=!el.dataset.side.split(' ').includes(mode)})}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* Multiple-choice quiz. bank: [{q, a:[correct, ...wrong], why}] */
+function runQuiz(pane,bank,n,key,title){const qs=shuffle(bank).slice(0,Math.min(n,bank.length));let i=0,right=0;
+  function show(){if(i>=qs.length)return done();const q=qs[i],opts=shuffle(q.a.map((t,k)=>({t,ok:k===0})));
+    pane.innerHTML=`<div class="qz"><div class="qp"><span>${escH(title)} · Question ${i+1} of ${qs.length}</span><span>Score ${right}</span></div><h2>${escH(q.q)}</h2>`+
+      opts.map((o,k)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+k)}. ${escH(o.t)}</button>`).join('')+`<div class="why"></div></div>`;
+    pane.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.k];pane.querySelectorAll('.opt').forEach((x,k)=>{x.disabled=true;if(opts[k].ok)x.classList.add('ok')});
+      if(o.ok)right++;else b.classList.add('no');
+      pane.querySelector('.why').innerHTML=`<div class="explain"><p><span class="${o.ok?'badge-ok':'badge-no'}">${o.ok?'✓ Correct!':'✗ Not quite.'}</span> ${escH(q.why)}</p></div><button class="btn gold next">${i+1<qs.length?'Next question →':'See my score'}</button>`;
+      pane.querySelector('.next').onclick=()=>{i++;show()};pane.querySelector('.next').focus()});pane.scrollTop=0}
+  function done(){const pct=Math.round(right/qs.length*100),b=store.get(key,0);if(pct>b)store.set(key,pct);
+    pane.innerHTML=`<div class="qz"><h2>Quiz complete!</h2><div class="explain"><p>You scored <b>${right} / ${qs.length}</b> (${pct}%). Best: <b>${Math.max(pct,b)}%</b>.</p><p>${pct===100?'Perfect — outstanding work! 🏆':pct>=70?'Great job! Review any you missed and try again.':'Keep practising — use the labs, then try again.'}</p></div><button class="btn gold next" id="again">Try another quiz</button></div>`;
+    pane.querySelector('#again').onclick=()=>runQuiz(pane,bank,n,key,title);
+    showResult(pct===100?'Perfect score! 🏆':'Quiz complete',`${right} out of ${qs.length} correct (${pct}%).`)}
+  show()}
+$('#ov-btn').onclick=hideResult;$('#ov-close').style.display='none';
+document.head.insertAdjacentHTML('beforeend','<style>.side>div{display:flex;flex-direction:column;gap:12px}.side>div[hidden]{display:none}</style>');
+function rrect(ctx,x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h)}
+
+const V=makeView('cv',()=>{if(mode==='play')drawPlay()}),ctx=V.ctx,pane=$('#pane'),cv=V.cv;
+let mode='sort';
+/* ---------- Scalar or vector ---------- */
+const QTY=[['Mass','5 kg',0,'Mass is just an amount of matter — it has no direction.'],['Displacement','12 m east',1,'Displacement is distance in a stated direction.'],['Distance','12 m',0,'Distance is how far — with no direction.'],['Velocity','25 m/s north',1,'Velocity is speed in a given direction.'],['Speed','25 m/s',0,'Speed tells you how fast, not which way.'],['Time','30 s',0,'Time has size only.'],['Acceleration','9.8 m/s² downward',1,'Acceleration has a direction — the direction the velocity is changing.'],['Force','50 N to the left',1,'A force is always a push or pull in some direction.'],['Weight','600 N downward',1,'Weight is the gravitational force — it points toward the centre of the Earth.'],['Temperature','20 °C',0,'Temperature has no direction.'],['Energy','300 J',0,'Energy is a scalar — it has an amount but no direction.'],['Momentum','40 kg·m/s east',1,'Momentum = mass × velocity, so it takes the direction of the velocity.'],['Volume','2 litres',0,'Volume is an amount of space — no direction.'],['Density','1000 kg/m³',0,'Density has size only.'],['Power','60 W',0,'Power is a rate of energy transfer — no direction.'],['Work','200 J',0,'Work is a transfer of energy, so it is a scalar.'],['Friction','15 N opposing motion',1,'Friction is a force, so it has a direction.'],['Electric field','200 N/C to the right',1,'An electric field has a strength and a direction.'],['Magnetic field','0.5 T north',1,'Magnetic fields have direction — that is what a compass shows.'],['Pressure','101 kPa',0,'Pressure is treated as a scalar — it acts equally in all directions at a point.']];
+let sOrder=[],sI=0,sRight=0,sLog=[];
+function startSort(){sOrder=shuffle(QTY);sI=0;sRight=0;sLog=[];renderSort()}
+function renderSort(){$('#sP').textContent=Math.min(sI,20)+' / 20';$('#sC').textContent=sRight;
+  if(sI>=sOrder.length){const sc=sOrder.filter(q=>!q[2]).map(q=>q[0]),vc=sOrder.filter(q=>q[2]).map(q=>q[0]);
+    pane.innerHTML=`<div class="qz"><h2>Sorting complete — ${sRight} / 20 correct</h2><div class="sumtbl"><div class="explain"><b>Scalars</b> (size only)<ul>${sc.map(x=>'<li>'+x+'</li>').join('')}</ul></div><div class="explain"><b>Vectors</b> (size + direction)<ul>${vc.map(x=>'<li>'+x+'</li>').join('')}</ul></div></div><button class="btn gold next" id="again">Sort again</button></div>`;
+    $('#again').onclick=startSort;showResult(sRight===20?'Perfect sort! 🏆':'Sorting complete',`${sRight} of 20 correct.`);return}
+  const q=sOrder[sI];pane.innerHTML=`<div class="card1"><div class="prog"><i style="width:${sI/20*100}%"></i></div><div class="qp" style="color:var(--muted);font-size:13px">Quantity ${sI+1} of 20</div>
+    <div class="big">${q[0]}</div><div class="eg">e.g. ${escH(q[1])}</div><div class="choice"><button data-v="0">Scalar<small>size only</small></button><button data-v="1">Vector<small>size + direction</small></button></div><div class="why"></div></div>`;
+  pane.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const ok=+b.dataset.v===q[2];if(ok)sRight++;pane.querySelectorAll('[data-v]').forEach(x=>{x.disabled=true;if(+x.dataset.v===q[2])x.classList.add('ok')});if(!ok)b.classList.add('no');
+    pane.querySelector('.why').innerHTML=`<div class="explain" style="margin-top:16px;text-align:left"><p><span class="${ok?'badge-ok':'badge-no'}">${ok?'✓ Correct!':'✗ Not quite.'}</span> <b>${q[0]}</b> is a <b>${q[2]?'vector':'scalar'}</b>. ${escH(q[3])}</p></div><button class="btn gold next" style="margin-top:12px">Next →</button>`;
+    $('#sC').textContent=sRight;pane.querySelector('.next').onclick=()=>{sI++;renderSort()};pane.querySelector('.next').focus()})}
+/* ---------- Playground ---------- */
+const COL={A:'#e8c26a',B:'#8fb0ff',C:'#6fb3a3',R:'#e0763a'};
+let vec={A:[3,2],B:[1,3],C:[-2,1]},k=1,dragV=null,Rd=null,anim=null,pt=0,loopOn=false,lastT=0;
+const U=()=>Math.max(26,Math.min(48,Math.min(V.W,V.H)/14));
+const O=()=>({x:V.W*.42,y:V.H*.6});
+const toPx=(x,y)=>{const o=O(),u=U();return[o.x+x*u,o.y-y*u]};
+function result(){const op=$('#op').value,useC=$('#tC').checked;const a=[vec.A[0]*k,vec.A[1]*k];if(op==='sub')return[a[0]-vec.B[0],a[1]-vec.B[1]];return[a[0]+vec.B[0]+(useC?vec.C[0]:0),a[1]+vec.B[1]+(useC?vec.C[1]:0)]}
+const mag=v=>Math.hypot(v[0],v[1]),ang=v=>{if(mag(v)<1e-9)return null;let a=Math.atan2(v[1],v[0])*180/Math.PI;return(a+360)%360};
+const f1=x=>(Math.abs(x)<0.05?0:x).toFixed(1);
+function vecArrow(x0,y0,v,col,w,label,dash){const[a,b]=toPx(0,0),[c,d]=toPx(v[0],v[1]);const dx=c-a,dy=d-b;if(dash)ctx.setLineDash(dash);arrowLine(ctx,x0,y0,x0+dx,y0+dy,col,w,14);ctx.setLineDash([]);
+  if(label){ctx.fillStyle=col;ctx.font='800 15px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';const nx=-dy,ny=dx,nl=Math.hypot(nx,ny)||1;ctx.fillText(label,x0+dx/2+nx/nl*14,y0+dy/2+ny/nl*14)}}
+function drawPlay(dt){dt=dt||0;pt+=dt;const W=V.W,H=V.H,u=U(),o=O();ctx.fillStyle='#10141c';ctx.fillRect(0,0,W,H);
+  ctx.lineWidth=1;for(let i=-40;i<=40;i++){const x=o.x+i*u,y=o.y-i*u;ctx.strokeStyle=i%5?'rgba(169,179,194,.07)':'rgba(169,179,194,.16)';if(x>=0&&x<=W){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}if(y>=0&&y<=H){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}}
+  ctx.strokeStyle='rgba(207,214,223,.55)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,o.y);ctx.lineTo(W,o.y);ctx.moveTo(o.x,0);ctx.lineTo(o.x,H);ctx.stroke();
+  ctx.fillStyle='#9aa3b2';ctx.font='600 12px system-ui';ctx.fillText('+x',W-18,o.y-8);ctx.fillText('+y',o.x+14,12);ctx.textAlign='center';for(let i=-20;i<=20;i++){if(!i||i%2)continue;const x=o.x+i*u;if(x>10&&x<W-10)ctx.fillText(i,x,o.y+14);const y=o.y-i*u;if(y>10&&y<H-10)ctx.fillText(i,o.x-12,y+4)}
+  const op=$('#op').value,useC=$('#tC').checked&&op==='add',meth=$('#meth').value,Rt=result(),comp=$('#tComp').checked;if(!Rd)Rd=Rt.slice();const f=Math.min(1,dt*12);Rd[0]+=(Rt[0]-Rd[0])*f;Rd[1]+=(Rt[1]-Rd[1])*f;if(!dt){Rd=Rt.slice()}const R=Rd;
+  if(anim){anim.t+=dt;if(anim.t>anim.total+0.6)anim=null}
+  const A=[vec.A[0]*k,vec.A[1]*k],Bv=op==='sub'?[-vec.B[0],-vec.B[1]]:vec.B;
+  const[ax,ay]=toPx(A[0],A[1]);
+  if(comp){for(const[v,c]of[[A,COL.A],[vec.B,COL.B],[R,COL.R]]){const[x,y]=toPx(v[0],v[1]);ctx.setLineDash([4,5]);ctx.strokeStyle=c;ctx.globalAlpha=.7;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(o.x,o.y);ctx.lineTo(x,o.y);ctx.lineTo(x,y);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1}}
+  if(anim){const e=x=>x<0?0:x>1?1:(1-Math.cos(x*Math.PI))/2;const pB=e(anim.t-.2),pC=e(anim.t-1.3),pR=e(anim.t-(useC?2.4:1.3));
+    const[bsx,bsy]=[o.x+(ax-o.x)*pB,o.y+(ay-o.y)*pB];vecArrow(bsx,bsy,Bv,COL.B,4,op==='sub'?'−B':'B',pB<1?null:[8,6]);
+    if(useC){const[ex,ey]=toPx(A[0]+vec.B[0],A[1]+vec.B[1]);vecArrow(o.x+(ex-o.x)*pC,o.y+(ey-o.y)*pC,vec.C,COL.C,4,'C',pC<1?null:[8,6])}
+    if(pR>0)vecArrow(o.x,o.y,[Rt[0]*pR,Rt[1]*pR],COL.R,5,pR>.6?'R':null);
+    vecArrow(o.x,o.y,A,COL.A,4,k===1?'A':k+'A');ctx.fillStyle='#f7e7b4';ctx.font='700 14px system-ui';ctx.textAlign='left';ctx.fillText(pB<1?'Step 1: slide B so its tail sits on the tip of A':(useC&&pC<1?'Step 2: slide C onto the tip of B':'R joins the start of A to the end of the last arrow'),14,22);}
+  else if(meth==='tip'){vecArrow(ax,ay,Bv,op==='sub'?'rgba(143,176,255,.75)':COL.B,3,op==='sub'?'−B':'B',[8,6]);if(useC){const[bx,by]=toPx(A[0]+vec.B[0],A[1]+vec.B[1]);vecArrow(bx,by,vec.C,COL.C,3,'C',[8,6])}}
+  else{const[bx,by]=toPx(Bv[0],Bv[1]);ctx.setLineDash([6,6]);ctx.strokeStyle='rgba(207,214,223,.4)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(ax+bx-o.x,ay+by-o.y);ctx.lineTo(bx,by);ctx.stroke();ctx.setLineDash([]);if(op==='sub')vecArrow(o.x,o.y,Bv,'rgba(143,176,255,.75)',3,'−B',[8,6])}
+  if(!anim){vecArrow(o.x,o.y,R,COL.R,5,'R');vecArrow(o.x,o.y,A,COL.A,4,k===1?'A':k+'A');vecArrow(o.x,o.y,vec.B,COL.B,4,'B');if($('#tC').checked)vecArrow(o.x,o.y,vec.C,COL.C,4,'C')}
+  for(const key of['A','B'].concat($('#tC').checked?['C']:[])){if(anim)break;const[x,y]=toPx(vec[key][0],vec[key][1]);const pr=dragV===key?12:9+Math.sin(pt*3+key.charCodeAt(0))*1.5;ctx.fillStyle='#10141c';ctx.strokeStyle=COL[key];ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,pr,0,7);ctx.fill();ctx.stroke()}
+  const rows=[['A'+(k!==1?' (×'+k+')':''),A,COL.A],['B',vec.B,COL.B]].concat($('#tC').checked?[['C',vec.C,COL.C]]:[]).concat([['R',Rt,COL.R]]);
+  $('#tb').innerHTML=rows.map(([n,v,c])=>{const a=ang(v);return `<tr><td style="color:${c};font-weight:800">${n}</td><td>${f1(v[0])}</td><td>${f1(v[1])}</td><td>${mag(v).toFixed(2)}</td><td>${a==null?'—':a.toFixed(1)+'°'}</td></tr>`}).join('');
+  const sgn=x=>(x<0?'− '+f1(-x):'+ '+f1(x));const xs=op==='sub'?`${f1(A[0])} − ${f1(vec.B[0])}`:`${f1(A[0])} ${sgn(vec.B[0])}`+(useC?` ${sgn(vec.C[0])}`:''),ys=op==='sub'?`${f1(A[1])} − ${f1(vec.B[1])}`:`${f1(A[1])} ${sgn(vec.B[1])}`+(useC?` ${sgn(vec.C[1])}`:'');
+  $('#fx').innerHTML=`Rx = ${xs} = <b>${f1(Rt[0])}</b><br>Ry = ${ys} = <b>${f1(Rt[1])}</b><br>|R| = √(${f1(Rt[0])}² + ${f1(Rt[1])}²) = <b>${mag(Rt).toFixed(2)}</b>`}
+function frame(ts){if(!loopOn)return;const dt=lastT?Math.min(.05,(ts-lastT)/1000):0;lastT=ts;drawPlay(dt);requestAnimationFrame(frame)}
+function startLoop(){if(loopOn)return;loopOn=true;lastT=0;requestAnimationFrame(frame)}
+function stopLoop(){loopOn=false}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopLoop();else if(mode==='play')startLoop()});
+function fromPx(x,y){const o=O(),u=U();return[(x-o.x)/u,(o.y-y)/u]}
+cv.addEventListener('pointerdown',e=>{if(mode!=='play')return;const p=V.pos(e);let best=null,bd=26;for(const key of['A','B','C']){if(key==='C'&&!$('#tC').checked)continue;const[x,y]=toPx(vec[key][0],vec[key][1]);const d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;best=key}}
+  if(best){dragV=best;cv.setPointerCapture(e.pointerId)}});
+cv.addEventListener('pointermove',e=>{if(!dragV)return;anim=null;const p=V.pos(e);let[x,y]=fromPx(p.x,p.y);if($('#tSnap').checked){x=Math.round(x*2)/2;y=Math.round(y*2)/2}vec[dragV]=[x,y]});
+cv.addEventListener('pointerup',()=>{dragV=null});
+['tC','op','meth','tComp','tSnap'].forEach(id=>$('#'+id).addEventListener('change',()=>{$('#lgC').style.opacity=$('#tC').checked?1:.35}));
+$('#sK').oninput=e=>{k=+e.target.value;$('#vK').textContent='k = '+k.toFixed(1)};
+$('#animBtn').onclick=()=>{$('#op').value==='sub'&&($('#op').value='add');const useC=$('#tC').checked;anim={t:0,total:useC?3.4:2.4};$('#animBtn').blur()};
+/* ---------- Practice ---------- */
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
+const r1=x=>Math.round(x*10)/10;
+function triSVG(a,b,la,lb){const s=150/Math.max(a,b);const w=a*s,h=b*s;return `<svg width="${w+120}" height="${h+50}" viewBox="-40 -20 ${w+120} ${h+50}"><line x1="0" y1="${h}" x2="${w}" y2="${h}" stroke="#e8c26a" stroke-width="4" marker-end="url(#m)"/><line x1="${w}" y1="${h}" x2="${w}" y2="0" stroke="#8fb0ff" stroke-width="4"/><line x1="0" y1="${h}" x2="${w}" y2="0" stroke="#e0763a" stroke-width="4" stroke-dasharray="7 5"/><text x="${w/2}" y="${h+20}" fill="#e8c26a" font-size="14" text-anchor="middle">${la}</text><text x="${w+8}" y="${h/2}" fill="#8fb0ff" font-size="14">${lb}</text><text x="${w/2-18}" y="${h/2-6}" fill="#e0763a" font-size="14" text-anchor="end">R = ?</text><text x="26" y="${h-6}" fill="#cfd6df" font-size="13">θ</text></svg>`}
+function forceSVG(F,th){const L=140,x=Math.cos(th*Math.PI/180)*L,y=-Math.sin(th*Math.PI/180)*L;return `<svg width="230" height="${Math.abs(y)+50}" viewBox="-30 ${y-20} 230 ${Math.abs(y)+50}"><line x1="0" y1="0" x2="190" y2="0" stroke="#5b6577" stroke-dasharray="5 5"/><line x1="0" y1="0" x2="${x}" y2="${y}" stroke="#e8c26a" stroke-width="5"/><circle cx="${x}" cy="${y}" r="5" fill="#e8c26a"/><text x="${x/2-8}" y="${y/2-8}" fill="#e8c26a" font-size="14" text-anchor="end">${F} N</text><text x="40" y="-8" fill="#cfd6df" font-size="13">${th}°</text></svg>`}
+const GEN=[
+ ()=>{const ctxs=[['A hiker walks','km','east','north','km'],['A boat heads across a river at','m/s','across','downstream (current)','m/s'],['A plane flies','km/h','east','north (wind)','km/h']];const[c,u,d1,d2]=pick(ctxs);
+   const pairs=[[3,4],[6,8],[5,12],[8,6],[2.5,6],[7,4],[9,5],[4,7.5]];const[a,b]=pick(pairs);const R=Math.hypot(a,b),th=Math.atan2(b,a)*180/Math.PI;
+   const txt=c.startsWith('A boat')?`${c} ${a} ${u} while the current carries it ${b} ${u} downstream (at right angles). Find the size of the boat's resultant velocity and its angle from the “across” direction.`:c.startsWith('A plane')?`${c} at ${a} ${u} east while a wind blows it ${b} ${u} north. Find the size of the resultant velocity and its angle north of east.`:`${c} ${a} ${u} east and then ${b} ${u} north. Find the size of the displacement and its angle north of east.`;
+   return{q:txt,svg:triSVG(a,b,a+' '+u,b+' '+u),ans:[['Size of R',R,u],['Angle θ',th,'°']],hint:'The two vectors are at right angles, so use Pythagoras for the size and tan θ = opposite ÷ adjacent for the angle.',sol:`R = √(${a}² + ${b}²) = √${r1(a*a+b*b)} = <b>${R.toFixed(1)} ${u}</b><br>θ = tan⁻¹(${b} ÷ ${a}) = <b>${th.toFixed(1)}°</b>`}},
+ ()=>{const F=pick([10,12,20,25,30,40,50,80]),th=pick([20,30,37,40,45,53,60,70]),fx=F*Math.cos(th*Math.PI/180),fy=F*Math.sin(th*Math.PI/180);
+   return{q:`A force of ${F} N pulls at ${th}° above the horizontal. Find its horizontal (x) and vertical (y) components.`,svg:forceSVG(F,th),ans:[['Fx',fx,'N'],['Fy',fy,'N']],hint:'Horizontal component = F cos θ. Vertical component = F sin θ.',sol:`Fx = ${F} × cos ${th}° = <b>${fx.toFixed(1)} N</b><br>Fy = ${F} × sin ${th}° = <b>${fy.toFixed(1)} N</b>`}},
+ ()=>{const a=rnd(4,20),b=rnd(2,15),same=Math.random()<.5;const R=same?a+b:Math.abs(a-b);
+   return{q:`Two forces of ${a} N and ${b} N act on a box in ${same?'the same direction':'opposite directions'}. What is the size of the resultant force?`,svg:'',ans:[['Resultant',R,'N']],hint:same?'Forces in the same direction add together.':'Forces in opposite directions subtract — take the larger minus the smaller.',sol:same?`R = ${a} + ${b} = <b>${R} N</b> in the direction of both forces.`:`R = ${Math.max(a,b)} − ${Math.min(a,b)} = <b>${R} N</b> in the direction of the ${Math.max(a,b)} N force.`}},
+ ()=>{const ax=rnd(-6,6),ay=rnd(-6,6),bx=rnd(-6,6),by=rnd(-6,6),rx=ax+bx,ry=ay+by;
+   return{q:`Vector A = (${ax}, ${ay}) and vector B = (${bx}, ${by}). Find the resultant R = A + B: its x and y components and its size.`,svg:'',ans:[['Rx',rx,''],['Ry',ry,''],['|R|',Math.hypot(rx,ry),'']],hint:'Add the x components together and the y components together, then use Pythagoras for the size.',sol:`Rx = ${ax} + (${bx}) = <b>${rx}</b><br>Ry = ${ay} + (${by}) = <b>${ry}</b><br>|R| = √(${rx}² + ${ry}²) = <b>${Math.hypot(rx,ry).toFixed(1)}</b>`}},
+ ()=>{const opts=shuffle(QTY);const vecs=opts.filter(q=>q[2]),scs=opts.filter(q=>!q[2]);const wantV=Math.random()<.5;const right=wantV?vecs[0]:scs[0];const wrong=(wantV?scs:vecs).slice(0,3);
+   return{mcq:true,q:`Which of these is a ${wantV?'vector':'scalar'} quantity?`,svg:'',opts:shuffle([right,...wrong]).map(q=>({t:q[0],ok:q===right})),hint:wantV?'Look for the one that needs a direction to be fully described.':'Look for the one that has size only — no direction.',sol:`<b>${right[0]}</b> is a ${wantV?'vector':'scalar'}. ${escH(right[3])}`}}];
+let pq=[],pI=0,pScore=0,pBest=store.get('vl_best',null);
+function startPrac(){pq=[];const order=shuffle([0,0,1,1,2,3,3,4]);for(const g of order)pq.push(GEN[g]());pI=0;pScore=0;renderPrac()}
+function renderPrac(){$('#pQ').textContent=Math.min(pI+1,pq.length)+' / '+pq.length;$('#pS').textContent=pScore;$('#pB').textContent=pBest==null?'—':pBest+' / 8';
+  if(pI>=pq.length){if(pBest==null||pScore>pBest){pBest=pScore;store.set('vl_best',pBest)}pane.innerHTML=`<div class="qz"><h2>Round complete — ${pScore} / ${pq.length}</h2><div class="explain"><p>${pScore===pq.length?'Perfect! 🏆':pScore>=6?'Great work!':'Keep practising — try the Vector playground to see how it works.'}</p></div><button class="btn gold next" id="again">New round</button></div>`;$('#again').onclick=startPrac;$('#pB').textContent=pBest+' / 8';showResult(pScore===pq.length?'Perfect round! 🏆':'Round complete',`${pScore} of ${pq.length} correct.`);return}
+  const q=pq[pI];let body=`<div class="qz"><div class="qp"><span>Question ${pI+1} of ${pq.length}</span><span>Score ${pScore}</span></div><h2>${escH(q.q)}</h2>${q.svg||''}`;
+  if(q.mcq)body+=q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${String.fromCharCode(65+i)}. ${escH(o.t)}</button>`).join('');
+  else body+=q.ans.map((a,i)=>`<div class="ansrow"><label for="a${i}">${a[0]}</label><input class="ans" id="a${i}" inputmode="decimal" autocomplete="off"><span class="unit">${a[2]}</span></div>`).join('')+`<div class="btnrow" style="margin-top:8px"><button class="btn gold" id="chk">Check</button><button class="btn" id="hint">💡 Hint</button><button class="btn" id="solb">📘 Show solution</button></div>`;
+  pane.innerHTML=body+`<div class="why"></div></div>`;const why=pane.querySelector('.why');
+  const finish=ok=>{if(ok)pScore++;$('#pS').textContent=pScore;why.innerHTML=`<div class="explain"><p><span class="${ok?'badge-ok':'badge-no'}">${ok?'✓ Correct!':'✗ Not quite.'}</span></p><p>${q.sol}</p></div><button class="btn gold next">${pI+1<pq.length?'Next question →':'See my score'}</button>`;why.querySelector('.next').onclick=()=>{pI++;renderPrac()};pane.querySelectorAll('input,#chk,#hint,#solb,.opt').forEach(x=>x.disabled=true)};
+  if(q.mcq)pane.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=q.opts[+b.dataset.i];pane.querySelectorAll('.opt').forEach((x,i)=>{if(q.opts[i].ok)x.classList.add('ok')});if(!o.ok)b.classList.add('no');finish(o.ok)});
+  else{const check=()=>{let all=true;q.ans.forEach((a,i)=>{const el=$('#a'+i),v=parseFloat(String(el.value).replace(',','.').replace('−','-'));const ok=isFinite(v)&&Math.abs(v-a[1])<=Math.max(0.15,Math.abs(a[1])*0.02);el.style.borderColor=ok?'#7fd19b':'#e0763a';if(!ok)all=false});finish(all)};
+    $('#chk').onclick=check;pane.querySelectorAll('.ans').forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter')check()}));$('#hint').onclick=()=>{why.innerHTML=`<div class="explain"><p>💡 ${q.hint}</p></div>`};$('#solb').onclick=()=>finish(false);setTimeout(()=>{const f=$('#a0');if(f)f.focus()},50)}}
+/* ---------- modes ---------- */
+function setMode(m){mode=m;showSide(m);const play=m==='play';pane.hidden=play;cv.style.visibility=play?'visible':'hidden';
+  if(m==='sort'){setStatus('Is each quantity a scalar or a vector?');startSort()}
+  if(play){setStatus('Drag the arrow tips · watch the resultant R');V.fit();drawPlay();startLoop()}else stopLoop();
+  if(m==='prac'){setStatus('Vector practice — answers to 1 decimal place');startPrac()}}
+setModes(setMode);
+function newGame(){if(mode==='sort')startSort();else if(mode==='play'){vec={A:[3,2],B:[1,3],C:[-2,1]};k=1;anim=null;Rd=null;$('#sK').value=1;$('#vK').textContent='k = 1.0'}else startPrac()}
+setMode('sort');
+</script>
+</body>
+</html>

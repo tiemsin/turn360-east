@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Scientific calculator plus step-by-step geometry, physics, electrical and business calculators with formulas and explanations.">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brinkley-EAST">
+<meta property="og:title" content="Super Calculator — Brinkley-EAST">
+<meta property="og:description" content="Scientific calculator plus step-by-step geometry, physics, electrical and business calculators with formulas and explanations.">
+<meta property="og:url" content="https://jlt67x.com/com3Super_Calculator.html">
+<meta property="og:image" content="https://jlt67x.com/com3Super_Calculator.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Brinkley-EAST educational resource -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Super Calculator — Free Scientific &amp; Formula Calculator | Brinkley-EAST</title>
+<meta name="theme-color" content="#0b0d12">
+<style>
+:root{--bg:#0b0d12;--panel:#161a22;--panel2:#1c212b;--line:#2b303b;--text:#eef1f6;--muted:#9aa3b2;--gold:#e8c26a;--gold-hi:#f7e7b4;--gold-lo:#a9802f;--steel:#a9b3c2;--copper:#e0763a;
+--metal-gold:linear-gradient(135deg,#f7e7b4 0%,#d9b45a 45%,#a9802f 100%);--metal-steel:linear-gradient(135deg,#f1f4f9 0%,#aeb8c7 48%,#6f7a8b 100%);
+--ball-gold:radial-gradient(circle at 35% 30%,#fff6d6 0%,#e8c26a 38%,#8a6420 100%);--ball-steel:radial-gradient(circle at 35% 30%,#ffffff 0%,#b8c1ce 40%,#4a5466 100%);--ball-copper:radial-gradient(circle at 35% 30%,#ffd9c2 0%,#e0763a 42%,#6e2a0e 100%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;overflow:hidden;color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(700px 400px at 85% -10%,rgba(169,179,194,.14),transparent 60%),radial-gradient(600px 380px at -10% 110%,rgba(232,194,106,.10),transparent 60%),#0b0d12;
+user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.bar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:7px 12px;background:rgba(22,26,34,.92);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--steel),transparent);opacity:.5}
+.bar h1{margin:0;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.status{flex:1 1 150px;text-align:center;font-weight:600;color:var(--gold-hi);font-size:14px;min-height:20px}
+.scores{font-size:12px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.scores b{color:var(--text)}
+.ctrls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn,.sel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2}
+.sel{padding-right:12px}
+.btn:hover,.sel:hover{border-color:var(--gold)}
+.btn.gold{background:var(--metal-gold);color:#141109;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:10px;container-type:size}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(4,6,10,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:20;animation:fade .25s ease}
+.overlay[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.ov-card{background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.45);border-radius:18px;padding:22px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);max-width:86vw;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.ov-card h2{margin:0 0 6px;font-size:26px;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov-card p{margin:0 0 16px;color:var(--muted)}
+.ov-card .btn{margin:3px}
+@media (max-width:480px){.bar h1{display:none}.status{order:-1;flex-basis:100%}}
+.tool{display:flex;gap:12px;width:100%;height:100%;min-height:0;min-width:0}
+.view{flex:1;min-width:0;min-height:0;position:relative;border-radius:14px;overflow:hidden;border:3px solid #a9802f;box-shadow:0 0 0 2px #3a2c10,0 14px 34px rgba(0,0,0,.55);background:#0f131b}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.pane{position:absolute;inset:0;overflow:auto;padding:18px;background:linear-gradient(180deg,#151a24,#0f131b)}
+.pane[hidden]{display:none}
+.side{width:300px;flex:none;overflow:auto;background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.3);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+@container (orientation:portrait){.tool{flex-direction:column}.side{width:auto;height:42%}}
+@container (max-width:600px){.tool{flex-direction:column;gap:8px}.side{width:auto;height:44%;padding:10px}}
+@container (max-width:760px) and (orientation:landscape){.side{width:236px;padding:10px}}
+.side h3{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.ctl{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#cfd6df}
+.ctl span{display:flex;justify-content:space-between;gap:8px}.ctl b{color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.ctl input[type=range]{width:100%;accent-color:#e8c26a}
+.ctl select{background:#10131a;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px;font:inherit}
+.tg{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#cfd6df;cursor:pointer}
+.tg input{accent-color:#e8c26a;width:16px;height:16px;margin:0}
+.ro{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;font-size:13px;background:#10131a;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0}
+.ro dt{color:var(--muted)}.ro dd{margin:0;text-align:right;color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}
+.explain{font-size:13.5px;line-height:1.5;color:#cfd6df;background:rgba(232,194,106,.07);border:1px solid rgba(232,194,106,.22);border-radius:10px;padding:10px 12px}
+.explain b{color:var(--gold-hi)}.explain p{margin:0 0 6px}.explain p:last-child{margin:0}
+.formula{font:600 14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#f7e7b4;text-align:center;padding:8px;background:#10131a;border:1px solid var(--line);border-radius:8px}
+.btnrow{display:flex;flex-wrap:wrap;gap:6px}
+.seg{display:flex;flex-wrap:wrap;gap:3px;background:#10131a;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--muted);font:600 13px system-ui,sans-serif;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--metal-gold);color:#141109}
+.qz{max-width:680px;margin:0 auto}
+.qz .qp{color:var(--muted);font-size:13px;margin-bottom:6px;display:flex;justify-content:space-between}
+.qz h2{font-size:clamp(17px,2.6cqw,22px);margin:0 0 16px;line-height:1.35;color:var(--text)}
+.qz .opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#1c212b;color:var(--text);font:500 15px system-ui,sans-serif;cursor:pointer}
+.qz .opt:hover:not(:disabled){border-color:var(--gold)}
+.qz .opt:disabled{cursor:default}
+.qz .opt.ok{background:rgba(127,209,155,.16);border-color:#7fd19b}
+.qz .opt.no{background:rgba(224,118,58,.16);border-color:#e0763a}
+.qz .why{margin-top:12px}
+.qz .next{margin-top:14px}
+.qz input.ans{width:140px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#10131a;color:var(--text);font:600 16px system-ui;margin-right:6px}
+.qz .unit{color:var(--muted);margin-right:10px}
+.qz .ansrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.qz .ansrow label{min-width:90px;color:#cfd6df;font-size:14px}
+.badge-ok{color:#7fd19b;font-weight:700}.badge-no{color:#ff9a7a;font-weight:700}
+/* animations */
+@keyframes slideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes popIn{0%{transform:scale(.85);opacity:0}70%{transform:scale(1.04);opacity:1}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes bounce{30%{transform:translateY(-10px) scale(1.04)}60%{transform:translateY(2px)}100%{transform:none}}
+@keyframes glowOk{0%{box-shadow:0 0 0 0 rgba(127,209,155,.7)}100%{box-shadow:0 0 0 14px rgba(127,209,155,0)}}
+.qz>*{animation:slideIn .35s ease both}
+.qz .opt{animation:slideIn .35s ease both}
+.qz .opt:nth-of-type(1){animation-delay:.05s}.qz .opt:nth-of-type(2){animation-delay:.1s}.qz .opt:nth-of-type(3){animation-delay:.15s}.qz .opt:nth-of-type(4){animation-delay:.2s}
+.qz .opt.ok{animation:glowOk .7s ease}
+.qz .opt.no{animation:shake .4s ease}
+.qz .why .explain{animation:popIn .35s ease both}
+.side>div:not([hidden]){animation:slideIn .3s ease both}
+@media (prefers-reduced-motion:reduce){.qz>*,.qz .opt,.qz .why .explain,.side>div{animation:none!important}}
+
+.tool.calc{display:block}
+.cview{position:absolute;inset:0;overflow:auto;padding:14px;background:linear-gradient(180deg,#151a24,#0f131b);user-select:text;-webkit-user-select:text}
+:root{--c:#e8c26a}
+.cview[data-cat="geo"]{--c:#5b9dff}.cview[data-cat="phy"]{--c:#b884ff}.cview[data-cat="ele"]{--c:#ffb020}.cview[data-cat="bus"]{--c:#3ccf8e}.cview[data-cat="sci"]{--c:#ff7a59}
+.cats button[data-mode="geo"][aria-pressed="true"]{background:#5b9dff;color:#07101f}.cats button[data-mode="phy"][aria-pressed="true"]{background:#b884ff;color:#170a2a}
+.cats button[data-mode="ele"][aria-pressed="true"]{background:#ffb020;color:#1f1400}.cats button[data-mode="bus"][aria-pressed="true"]{background:#3ccf8e;color:#03180e}.cats button[data-mode="sci"][aria-pressed="true"]{background:#ff7a59;color:#200800}
+.picker{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}
+.chip{flex:none;display:flex;align-items:center;gap:6px;border:1px solid #2b303b;background:#121722;color:#dfe5ee;border-radius:999px;padding:7px 13px;font:600 13px system-ui;cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--c)}.chip[aria-pressed="true"]{background:var(--c);color:#0b0d12;border-color:transparent;box-shadow:0 4px 14px color-mix(in srgb,var(--c) 45%,transparent)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@container (min-width:820px){.cgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cgrid .steps{grid-column:1 / -1}}
+.card{background:#151b26;border:1px solid #262d3a;border-radius:16px;padding:14px;position:relative;overflow:hidden;animation:popIn .35s ease both}
+.card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c)}
+.card h2{margin:2px 0 10px;font:800 16px system-ui;color:#fff;display:flex;align-items:center;gap:8px}
+.card h3{margin:12px 0 6px;font:800 12px system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.vars{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.vars button{border:1px solid #2b303b;background:#0f131b;color:#cfd6df;border-radius:10px;padding:5px 10px;font:600 12.5px system-ui;cursor:pointer}
+.vars button[aria-pressed="true"]{border-color:var(--c);color:#fff;background:color-mix(in srgb,var(--c) 22%,#0f131b)}
+.fld{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px;margin:8px 0}
+.fld label{grid-column:1 / -1;font:600 13px system-ui;color:#cfd6df}
+.fld input,.fld select{width:100%;padding:10px 12px;border-radius:11px;border:1.5px solid #2b303b;background:#0c1018;color:#fff;font:700 16px system-ui;outline:none;transition:.15s}
+.fld input:focus,.fld select:focus{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
+.fld .u{font:600 13px system-ui;color:#9aa3b2;min-width:34px}
+.fld small{grid-column:1 / -1;color:#7d8696;font-size:12px}
+.res{display:grid;gap:8px}
+.rrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 12px;border-radius:12px;background:#0f141d;border:1px solid #232a36}
+.rrow:first-child{background:color-mix(in srgb,var(--c) 16%,#0f141d);border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.rrow span{color:#cfd6df;font:600 13.5px system-ui}
+.rrow b{font:800 19px system-ui;color:#fff;font-variant-numeric:tabular-nums;text-align:right;word-break:break-word}
+.rrow:first-child b{font-size:24px;color:var(--c)}
+.rrow b small{font-size:13px;color:#9aa3b2;font-weight:700;margin-left:4px}
+.err{padding:12px;border-radius:12px;background:rgba(224,118,58,.12);border:1px solid rgba(224,118,58,.5);color:#ffcfb4;font:600 14px system-ui}
+.fig{margin-top:12px;display:flex;justify-content:center}
+.fig svg{width:100%;max-width:340px;height:auto}
+.dr{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.flow{stroke-dasharray:3 13;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-16}}
+.fade{animation:fadeUp .7s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}}
+.grow{transform-box:fill-box;transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes grow{from{transform:scaleY(0)}}
+.spin{transform-origin:120px 80px;animation:spin linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.slide{animation:slide 1.6s ease-in-out infinite alternate}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(70px)}}
+.fall{animation:fall 1.4s cubic-bezier(.5,0,1,1) infinite}
+@keyframes fall{0%{transform:translateY(0)}85%,100%{transform:translateY(var(--d))}}
+.formula{font:700 17px ui-monospace,Menlo,monospace;color:#fff;background:#0c1018;border:1px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:12px;padding:10px 12px;text-align:center;line-height:1.6}
+.stepl{margin:0;padding-left:22px;color:#dfe5ee;font:500 14.5px/1.7 system-ui}
+.stepl li{animation:fadeUp .5s ease both}.stepl li::marker{color:var(--c);font-weight:800}
+.stepl b{color:#fff}
+.why{color:#cfd6df;font:14px/1.6 system-ui;background:color-mix(in srgb,var(--c) 8%,transparent);border-radius:12px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--c) 25%,transparent)}
+/* scientific */
+.sci{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:980px;margin:0 auto}
+@container (min-width:820px){.sci{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.screen{background:linear-gradient(180deg,#0a0e15,#111824);border:1.5px solid #2b3445;border-radius:16px;padding:12px 14px;min-height:96px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;box-shadow:inset 0 2px 12px rgba(0,0,0,.6)}
+.screen .top{display:flex;justify-content:space-between;font:700 11px system-ui;color:#7d8696;letter-spacing:.08em}
+.screen .top b{color:#ff7a59}
+.expr{font:600 20px ui-monospace,Menlo,monospace;color:#dfe5ee;word-break:break-all;min-height:26px}
+.expr .cur{display:inline-block;width:2px;height:20px;background:#ff7a59;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.out{font:800 30px system-ui;color:#fff;text-align:right;word-break:break-all;font-variant-numeric:tabular-nums}
+.out.prev{color:#6f7a8b;font-size:20px}
+.out.bad{color:#ff9a7a;font-size:18px}
+.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:10px}
+.k{border:0;border-radius:12px;padding:12px 0;font:700 16px system-ui;cursor:pointer;color:#fff;background:#232a37;box-shadow:0 3px 0 #10141c;transition:transform .06s}
+.k:active{transform:translateY(2px);box-shadow:0 1px 0 #10141c}
+.k.fn{background:#2a2350;color:#d9ccff;font-size:14px}.k.op{background:#ff7a59;color:#200800}.k.num{background:#2b3343}
+.k.eq{background:linear-gradient(135deg,#3ccf8e,#1f9e66);color:#03180e}.k.clr{background:#e0563a}.k.mod{background:#14394f;color:#8fd3ff;font-size:13px}
+.k.pop{animation:keypop .25s ease}
+@keyframes keypop{50%{transform:scale(.92)}}
+.hist{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}
+.hist button{all:unset;cursor:pointer;padding:8px 10px;border-radius:10px;background:#0f141d;border:1px solid #232a36;font:600 13px ui-monospace,Menlo,monospace;color:#cfd6df;display:flex;justify-content:space-between;gap:8px}
+.hist button b{color:#fff}
+.hist button:hover{border-color:#ff7a59}
+@keyframes popIn{from{opacity:0;transform:scale(.97)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7b4"/><stop offset=".5" stop-color="#d9b45a"/><stop offset="1" stop-color="#a9802f"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4f9"/><stop offset=".5" stop-color="#aeb8c7"/><stop offset="1" stop-color="#6f7a8b"/></linearGradient>
+</defs></svg>
+<header class="bar">
+  <h1>Super Calculator</h1>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="scores" id="scores"></div>
+  <div class="ctrls"><div class="seg cats" role="tablist"><button data-mode="sci" aria-pressed="true">🧮 Scientific</button><button data-mode="geo" aria-pressed="false">📐 Geometry</button><button data-mode="phy" aria-pressed="false">🚀 Physics</button><button data-mode="ele" aria-pressed="false">⚡ Electrical</button><button data-mode="bus" aria-pressed="false">💼 Business</button></div><button class="btn gold" id="newBtn" type="button">↺ Reset</button></div>
+</header>
+<main class="stage" id="stage">
+<div class="tool calc"><div class="view" style="height:100%"><div class="cview" id="cv" data-cat="sci"></div></div></div>
+</main>
+<div class="overlay" id="overlay" hidden><div class="ov-card"><h2 id="ov-title"></h2><p id="ov-text"></p><button class="btn gold" id="ov-btn" type="button">OK</button><button class="btn" id="ov-close" type="button">View board</button></div></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+function setStatus(t){$('#status').textContent=t}
+function showResult(t,x){$('#ov-title').textContent=t;$('#ov-text').textContent=x;$('#overlay').hidden=false}
+function hideResult(){$('#overlay').hidden=true}
+const store={get(k,d){try{const v=localStorage.getItem('teamsin_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teamsin_'+k,JSON.stringify(v))}catch(e){}}};
+function bindDiff(key,def){const el=document.getElementById('diff');if(!el)return{value:def};el.value=store.get(key+'_diff',def);if(!el.value)el.value=def;el.onchange=()=>{store.set(key+'_diff',el.value);el.blur()};return el}
+function winsLine(s){return `You <b>${s.w}</b> · CPU <b>${s.l}</b>`+(s.d!=null?` · Draw <b>${s.d}</b>`:'')}
+$('#ov-btn').onclick=()=>{hideResult();newGame()};
+$('#ov-close').onclick=hideResult;
+$('#newBtn').onclick=()=>{hideResult();newGame()};
+/* ---- shared teaching-tool helpers ---- */
+function makeView(id,onFit){const cv=document.getElementById(id),ctx=cv.getContext('2d');const o={cv,ctx,W:1,H:1};
+  function fit(){const r=cv.getBoundingClientRect();if(!r.width||!r.height)return;const d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);o.W=r.width;o.H=r.height;ctx.setTransform(d,0,0,d,0,0);if(onFit)try{onFit()}catch(e){}}
+  if(window.ResizeObserver)new ResizeObserver(fit).observe(cv);else window.addEventListener('resize',fit);fit();
+  o.pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};o.fit=fit;return o}
+function arrowLine(ctx,x1,y1,x2,y2,col,w,head){const a=Math.atan2(y2-y1,x2-x1),L=Math.hypot(x2-x1,y2-y1),h=Math.min(head||12,L*.45);ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=w||3;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-Math.cos(a)*h*.6,y2-Math.sin(a)*h*.6);ctx.stroke();if(L<2)return;ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-Math.cos(a-.42)*h,y2-Math.sin(a-.42)*h);ctx.lineTo(x2-Math.cos(a+.42)*h,y2-Math.sin(a+.42)*h);ctx.closePath();ctx.fill()}
+function chevron(ctx,x,y,a,s,col){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(s,0);ctx.lineTo(-s*.7,-s*.7);ctx.lineTo(-s*.3,0);ctx.lineTo(-s*.7,s*.7);ctx.closePath();ctx.fill();ctx.restore()}
+function setModes(onChange){const btns=[...document.querySelectorAll('[data-mode]')];btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));b.blur();onChange(b.dataset.mode)}))}
+function showSide(mode){document.querySelectorAll('[data-side]').forEach(el=>{el.hidden=!el.dataset.side.split(' ').includes(mode)})}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* Multiple-choice quiz. bank: [{q, a:[correct, ...wrong], why}] */
+function runQuiz(pane,bank,n,key,title){const qs=shuffle(bank).slice(0,Math.min(n,bank.length));let i=0,right=0;
+  function show(){if(i>=qs.length)return done();const q=qs[i],opts=shuffle(q.a.map((t,k)=>({t,ok:k===0})));
+    pane.innerHTML=`<div class="qz"><div class="qp"><span>${escH(title)} · Question ${i+1} of ${qs.length}</span><span>Score ${right}</span></div><h2>${escH(q.q)}</h2>`+
+      opts.map((o,k)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+k)}. ${escH(o.t)}</button>`).join('')+`<div class="why"></div></div>`;
+    pane.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.k];pane.querySelectorAll('.opt').forEach((x,k)=>{x.disabled=true;if(opts[k].ok)x.classList.add('ok')});
+      if(o.ok)right++;else b.classList.add('no');
+      pane.querySelector('.why').innerHTML=`<div class="explain"><p><span class="${o.ok?'badge-ok':'badge-no'}">${o.ok?'✓ Correct!':'✗ Not quite.'}</span> ${escH(q.why)}</p></div><button class="btn gold next">${i+1<qs.length?'Next question →':'See my score'}</button>`;
+      pane.querySelector('.next').onclick=()=>{i++;show()};pane.querySelector('.next').focus()});pane.scrollTop=0}
+  function done(){const pct=Math.round(right/qs.length*100),b=store.get(key,0);if(pct>b)store.set(key,pct);
+    pane.innerHTML=`<div class="qz"><h2>Quiz complete!</h2><div class="explain"><p>You scored <b>${right} / ${qs.length}</b> (${pct}%). Best: <b>${Math.max(pct,b)}%</b>.</p><p>${pct===100?'Perfect — outstanding work! 🏆':pct>=70?'Great job! Review any you missed and try again.':'Keep practising — use the labs, then try again.'}</p></div><button class="btn gold next" id="again">Try another quiz</button></div>`;
+    pane.querySelector('#again').onclick=()=>runQuiz(pane,bank,n,key,title);
+    showResult(pct===100?'Perfect score! 🏆':'Quiz complete',`${right} out of ${qs.length} correct (${pct}%).`)}
+  show()}
+$('#ov-btn').onclick=hideResult;$('#ov-close').style.display='none';
+document.head.insertAdjacentHTML('beforeend','<style>.side>div{display:flex;flex-direction:column;gap:12px}.side>div[hidden]{display:none}</style>');
+function rrect(ctx,x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h)}
+/* Generated practice rounds. makeSet() -> [{q|qh, svg, ans:[[label,value,unit,tol]], hint, sol} or {mcq:true, q, opts:[{t,ok}], hint, sol}] */
+function runPractice(pane,makeSet,key,ids,doneMsg){let pq=makeSet(),pI=0,pScore=0,pBest=store.get(key,null);const N=()=>pq.length;
+  const upd=()=>{if(ids.q)$(ids.q).textContent=Math.min(pI+1,N())+' / '+N();if(ids.s)$(ids.s).textContent=pScore;if(ids.b)$(ids.b).textContent=pBest==null?'—':pBest+' / '+N()};
+  function render(){upd();
+    if(pI>=N()){if(pBest==null||pScore>pBest){pBest=pScore;store.set(key,pBest)}upd();pane.innerHTML=`<div class="qz"><h2>Round complete — ${pScore} / ${N()}</h2><div class="explain"><p>${pScore===N()?'Perfect! 🏆':pScore>=N()*.75?'Great work!':(doneMsg||'Keep practising — explore the other tabs, then try again.')}</p></div><button class="btn gold next" id="again">New round</button></div>`;pane.querySelector('#again').onclick=()=>{pq=makeSet();pI=0;pScore=0;render()};showResult(pScore===N()?'Perfect round! 🏆':'Round complete',`${pScore} of ${N()} correct.`);return}
+    const q=pq[pI];let body=`<div class="qz"><div class="qp"><span>Question ${pI+1} of ${N()}</span><span>Score ${pScore}</span></div><h2>${q.qh||escH(q.q)}</h2>${q.svg||''}`;
+    if(q.mcq)body+=q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${String.fromCharCode(65+i)}. ${o.h||escH(o.t)}</button>`).join('')+`<div class="btnrow" style="margin-top:8px"><button class="btn" id="hint">💡 Hint</button></div>`;
+    else body+=q.ans.map((a,i)=>`<div class="ansrow"><label for="a${i}">${a[0]}</label><input class="ans" id="a${i}" inputmode="decimal" autocomplete="off"><span class="unit">${a[2]||''}</span></div>`).join('')+`<div class="btnrow" style="margin-top:8px"><button class="btn gold" id="chk">Check</button><button class="btn" id="hint">💡 Hint</button><button class="btn" id="solb">📘 Show solution</button></div>`;
+    pane.innerHTML=body+`<div class="why"></div></div>`;pane.scrollTop=0;const why=pane.querySelector('.why');
+    const finish=ok=>{if(ok)pScore++;upd();why.innerHTML=`<div class="explain"><p><span class="${ok?'badge-ok':'badge-no'}">${ok?'✓ Correct!':'✗ Not quite.'}</span></p><p>${q.sol}</p></div><button class="btn gold next">${pI+1<N()?'Next question →':'See my score'}</button>`;why.querySelector('.next').onclick=()=>{pI++;render()};pane.querySelectorAll('input,#chk,#hint,#solb,.opt').forEach(x=>x.disabled=true);why.querySelector('.next').focus()};
+    pane.querySelector('#hint').onclick=()=>{why.innerHTML=`<div class="explain"><p>💡 ${q.hint}</p></div>`};
+    if(q.mcq)pane.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=q.opts[+b.dataset.i];pane.querySelectorAll('.opt').forEach((x,i)=>{if(q.opts[i].ok)x.classList.add('ok')});if(!o.ok)b.classList.add('no');finish(o.ok)});
+    else{const check=()=>{let all=true;q.ans.forEach((a,i)=>{const el=pane.querySelector('#a'+i),v=parseFloat(String(el.value).replace(',','.').replace('−','-'));const tol=a[3]!=null?a[3]:Math.max(0.15,Math.abs(a[1])*0.01);const ok=isFinite(v)&&Math.abs(v-a[1])<=tol;el.style.borderColor=ok?'#7fd19b':'#e0763a';if(!ok)all=false});finish(all)};
+      pane.querySelector('#chk').onclick=check;pane.querySelectorAll('.ans').forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter')check()}));pane.querySelector('#solb').onclick=()=>finish(false);setTimeout(()=>{const f=pane.querySelector('#a0');if(f)f.focus({preventScroll:true})},50)}}
+  render()}
+const pickR=a=>a[Math.floor(Math.random()*a.length)],rndI=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function makeLoopT(fn){let on=false,last=0;function f(t){if(!on)return;const dt=Math.min(.05,(t-(last||t))/1000);last=t;fn(dt);requestAnimationFrame(f)}return{start(){if(!on){on=true;last=0;requestAnimationFrame(f)}},stop(){on=false},get on(){return on}}}
+
+const cvw=$('#cv');
+const fmtN=(x,dp)=>{if(x==null||!isFinite(x))return '—';if(x===0)return '0';const a=Math.abs(x);if(a>=1e12||a<1e-6){const[m,e]=x.toExponential(dp==null?5:dp).split('e');return `${+m} × 10^${+e}`}return x.toLocaleString('en-US',{maximumFractionDigits:dp==null?(a>=1000?2:a>=1?4:6):dp})};
+const f=x=>fmtN(x),money=x=>(x<0?'−$':'$')+Math.abs(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),pct=x=>fmtN(x,2)+'%';
+const PI=Math.PI,sq=x=>x*x,deg=x=>x*PI/180;
+/* =================== SCIENTIFIC =================== */
+let expr='',ans=0,angleMode=store.get('sc_ang','DEG'),hist=store.get('sc_hist',[]),justEval=false;
+const FN={sin:x=>Math.sin(angleMode==='DEG'?deg(x):x),cos:x=>Math.cos(angleMode==='DEG'?deg(x):x),tan:x=>{const r=angleMode==='DEG'?deg(x):x;if(angleMode==='DEG'&&Math.abs(((x%180)+180)%180-90)<1e-9)return NaN;return Math.tan(r)},
+  asin:x=>{const r=Math.asin(x);return angleMode==='DEG'?r*180/PI:r},acos:x=>{const r=Math.acos(x);return angleMode==='DEG'?r*180/PI:r},atan:x=>{const r=Math.atan(x);return angleMode==='DEG'?r*180/PI:r},
+  ln:Math.log,log:Math.log10,sqrt:Math.sqrt,cbrt:Math.cbrt,abs:Math.abs,exp:Math.exp};
+function fact(n){if(n<0||!Number.isInteger(n))return NaN;if(n>170)return Infinity;let r=1;for(let i=2;i<=n;i++)r*=i;return r}
+function evaluate(src){const s=src.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/π/g,' pi ').replace(/√/g,' sqrt').replace(/∛/g,' cbrt');
+  const toks=[];const re=/\s*(\d+\.?\d*(?:[eE][+-]?\d+)?|\.\d+|[a-zA-Z]+|\*\*|[-+*/^()!%])/y;let m,i=0;while(i<s.length){re.lastIndex=i;m=re.exec(s);if(!m){if(/\s/.test(s[i])){i++;continue}throw Error('Unknown symbol “'+s[i]+'”')}toks.push(m[1]);i=re.lastIndex}
+  let p=0,pctHit=false,termPct=false;const peek=()=>toks[p],eat=t=>{if(toks[p]===t){p++;return true}return false};
+  const isStart=t=>t!=null&&(/^[\d.]/.test(t)||/^[a-zA-Z]/.test(t)||t==='(');
+  function expr_(){let v=term();for(;;){if(eat('+')){const r=term();v=termPct?v+v*r:v+r}else if(eat('-')){const r=term();v=termPct?v-v*r:v-r}else return v}}
+  function term(){pctHit=false;let v=unary(),isP=pctHit;for(;;){if(eat('*')){v*=unary();isP=false}else if(eat('/')){const d=unary();v=v/d;isP=false}else if(isStart(peek())){v*=unary();isP=false}else{termPct=isP;return v}}}
+  function unary(){if(eat('-'))return -unary();if(eat('+'))return unary();return power()}
+  function power(){const b=postfix();if(eat('^')||eat('**'))return Math.pow(b,unary());return b}
+  function postfix(){let v=primary();for(;;){if(eat('!'))v=fact(v);else if(eat('%')){v=v/100;pctHit=true}else return v}}
+  function primary(){const t=toks[p++];if(t==null)throw Error('Unfinished expression');
+    if(/^[\d.]/.test(t))return parseFloat(t);
+    if(t==='('){const v=expr_();if(!eat(')')&&p<toks.length)throw Error('Missing )');return v}
+    const lw=t.toLowerCase();if(lw==='pi')return PI;if(lw==='e')return Math.E;if(lw==='ans')return ans;
+    if(FN[lw]){let a;if(eat('(')){a=expr_();eat(')')}else a=power();return FN[lw](a)}
+    throw Error('Unknown “'+t+'”')}
+  const v=expr_();if(p<toks.length)throw Error('Unexpected “'+toks[p]+'”');return v}
+const KEYS=[['sin','fn','sin('],['cos','fn','cos('],['tan','fn','tan('],['ln','fn','ln('],['log','fn','log('],
+ ['sin⁻¹','fn','asin('],['cos⁻¹','fn','acos('],['tan⁻¹','fn','atan('],['eˣ','fn','e^('],['10ˣ','fn','10^('],
+ ['x²','fn','^2'],['xʸ','fn','^'],['√','fn','√('],['∛','fn','∛('],['%','fn','%'],
+ ['(','fn','('],[')','fn',')'],['n!','fn','!'],['π','fn','π'],['e','fn','e'],
+ ['7','num'],['8','num'],['9','num'],['÷','op','÷'],['AC','clr'],
+ ['4','num'],['5','num'],['6','num'],['×','op','×'],['⌫','clr'],
+ ['1','num'],['2','num'],['3','num'],['−','op','−'],['Ans','mod','Ans'],
+ ['0','num'],['.','num'],['×10ˣ','mod','×10^('],['+','op','+'],['=','eq']];
+const TIPS={sin:'sin θ = opposite ÷ hypotenuse (in a right triangle). Check DEG/RAD first!',cos:'cos θ = adjacent ÷ hypotenuse.',tan:'tan θ = opposite ÷ adjacent. tan 90° is undefined.','sin⁻¹':'Inverse sine: gives the angle whose sine is the number (input between −1 and 1).','cos⁻¹':'Inverse cosine: gives the angle whose cosine is the number.','tan⁻¹':'Inverse tangent: gives the angle whose tangent is the number.',
+ ln:'Natural logarithm (base e ≈ 2.718): ln(eˣ) = x.',log:'Common logarithm (base 10): log(1000) = 3.','eˣ':'e raised to a power — used for growth and decay.','10ˣ':'10 raised to a power: 10³ = 1000.','x²':'Square: multiplies a number by itself.','xʸ':'Power: 2^5 = 2×2×2×2×2 = 32.','√':'Square root: √49 = 7 because 7² = 49.','∛':'Cube root: ∛27 = 3 because 3³ = 27.','%':'Percent, like a shop calculator: 200 × 15% = 30, 100 − 10% = 90 (10% of 100 is taken off), 100 + 10% = 110. On its own, 25% = 0.25.','n!':'Factorial: 5! = 5×4×3×2×1 = 120.','π':'π ≈ 3.14159 — circumference ÷ diameter of any circle.','e':'Euler’s number e ≈ 2.71828.','Ans':'Ans re-uses your last answer.','×10ˣ':'Scientific notation: 3×10^(8) = 300,000,000.'};
+function renderSci(){cvw.innerHTML=`<div class="sci"><div class="card"><h2>🧮 Scientific calculator</h2>
+  <div class="screen"><div class="top"><span>MODE <b id="angM">${angleMode}</b></span><span>Ans = <b id="ansV">${f(ans)}</b></span></div><div class="expr" id="exp"></div><div class="out prev" id="out">0</div></div>
+  <div class="keys" id="keys">${KEYS.map(([t,c,v],i)=>`<button class="k ${c}" data-i="${i}" type="button">${t}</button>`).join('')}</div>
+  <div class="btnrow" style="margin-top:10px"><button class="btn" id="angB" type="button">↔ Switch to ${angleMode==='DEG'?'RAD':'DEG'}</button></div></div>
+  <div style="display:flex;flex-direction:column;gap:12px"><div class="card"><h2>💡 What this key does</h2><div class="why" id="tip">Tap any function key to learn what it does. You can also type with your keyboard — Enter = equals, Esc = clear.</div></div>
+  <div class="card"><h2>🕘 History</h2><div class="hist" id="hist"></div><small style="color:#7d8696">Tap a line to reuse it.</small></div></div></div>`;
+  $('#keys').onclick=e=>{const b=e.target.closest('.k');if(!b)return;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');press(KEYS[+b.dataset.i])};
+  $('#angB').onclick=()=>{angleMode=angleMode==='DEG'?'RAD':'DEG';store.set('sc_ang',angleMode);renderSci();setStatus(`Angles are now in ${angleMode==='DEG'?'degrees':'radians'}`)};
+  drawHist();upd()}
+function drawHist(){const h=$('#hist');if(!h)return;h.innerHTML=hist.length?hist.map((x,i)=>`<button type="button" data-i="${i}"><span>${escH(x[0])}</span><b>= ${escH(x[1])}</b></button>`).join(''):'<span style="color:#7d8696">No calculations yet.</span>';h.querySelectorAll('button').forEach(b=>b.onclick=()=>{expr=hist[+b.dataset.i][0];justEval=false;upd()})}
+function upd(){const e=$('#exp'),o=$('#out');if(!e)return;e.innerHTML=escH(expr)+'<span class="cur"></span>';
+  if(!expr){o.textContent='0';o.className='out prev';return}try{const v=evaluate(expr);o.textContent=isFinite(v)?'= '+f(v):'Not a real number';o.className='out '+(isFinite(v)?'prev':'bad')}catch(err){o.textContent='…';o.className='out prev'}}
+function equals(){if(!expr)return;const o=$('#out');try{const v=evaluate(expr);if(!isFinite(v))throw Error(isNaN(v)?'Not a real number (check the input range)':'Too big / division by zero');ans=v;hist.unshift([expr,f(v)]);hist=hist.slice(0,12);store.set('sc_hist',hist);
+    o.className='out';o.textContent=f(v);$('#ansV').textContent=f(v);drawHist();justEval=true;setStatus('= '+f(v))}catch(err){o.className='out bad';o.textContent=err.message;setStatus('⚠️ '+err.message)}}
+function press(k){const[t,c,v]=k;if(TIPS[t])$('#tip').innerHTML=`<b>${t}</b> — ${TIPS[t]}`;
+  if(t==='='){equals();return}if(t==='AC'){expr='';justEval=false;upd();return}if(t==='⌫'){expr=justEval?'':expr.replace(/(asin\(|acos\(|atan\(|sin\(|cos\(|tan\(|log\(|ln\(|√\(|∛\(|Ans|.)$/,'');justEval=false;upd();return}
+  let ins=v!=null?v:t;if(justEval){if(c==='op'||ins==='^2'||ins==='^'||ins==='%'||ins==='!')expr='Ans';else expr='';justEval=false}
+  expr+=ins;upd()}
+document.addEventListener('keydown',e=>{if(mode!=='sci'||e.target.closest('input,select,textarea'))return;const k=e.key;
+  if(k==='Enter'||k==='='){e.preventDefault();equals();return}if(k==='Escape'){expr='';upd();return}if(k==='Backspace'){e.preventDefault();press(['⌫'])
+  ;return}
+  const map={'*':'×','/':'÷','-':'−','x':'×'};if(/^[0-9.+()^!%]$/.test(k)||map[k]){e.preventDefault();const t=map[k]||k;press([t,/[0-9.]/.test(t)?'num':'op',t])}
+  else if(/^[a-z]$/i.test(k)&&!e.ctrlKey&&!e.metaKey){press([k,'fn',k])}});
+/* =================== FIGURES (animated SVG) =================== */
+const C=()=>getComputedStyle(cvw).getPropertyValue('--c').trim()||'#e8c26a';
+const svgW=(inner,h)=>`<svg viewBox="0 0 240 ${h||160}" role="img">${inner}</svg>`;
+const T_=(x,y,t,col,s)=>`<text x="${x}" y="${y}" fill="${col||'#eef1f6'}" font-size="${s||12}" font-weight="700" font-family="system-ui" text-anchor="middle">${t}</text>`;
+function figGrid(h,k,r){const R=Math.max(Math.abs(h)+r,Math.abs(k)+r,4)*1.15,s=70/R,cx=120,cy=80,X=x=>cx+x*s,Y=y=>cy-y*s;let g='';
+  for(let i=-Math.floor(R);i<=Math.floor(R);i++){if(Math.abs(i*s)>110)continue;g+=`<line x1="${X(i)}" y1="5" x2="${X(i)}" y2="155" stroke="#2b303b"/>`}for(let i=-Math.floor(R);i<=Math.floor(R);i++){if(Math.abs(i*s)>75)continue;g+=`<line x1="10" y1="${Y(i)}" x2="230" y2="${Y(i)}" stroke="#2b303b"/>`}
+  g+=`<line x1="10" y1="${cy}" x2="230" y2="${cy}" stroke="#9aa3b2"/><line x1="${cx}" y1="5" x2="${cx}" y2="155" stroke="#9aa3b2"/>`;
+  return svgW(g+`<circle class="dr" pathLength="1" cx="${X(h)}" cy="${Y(k)}" r="${r*s}" fill="none" stroke="${C()}" stroke-width="3"/><line class="dr" pathLength="1" x1="${X(h)}" y1="${Y(k)}" x2="${X(h)+r*s}" y2="${Y(k)}" stroke="#7fd19b" stroke-width="2.5"/><circle cx="${X(h)}" cy="${Y(k)}" r="4.5" fill="#ff9a5c"><animate attributeName="r" values="4;7;4" dur="1.4s" repeatCount="indefinite"/></circle>`+T_(X(h),Y(k)-9,`(${f(h)}, ${f(k)})`,'#ff9a5c',11))}
+function figTri(a,b,c,ul){const m=Math.max(a,b),s=110/m,A=a*s,B=b*s,x0=70,y0=140;return svgW(`<polygon class="dr" pathLength="1" points="${x0},${y0} ${x0+A},${y0} ${x0},${y0-B}" fill="none" stroke="${C()}" stroke-width="3"/><polygon class="fade" points="${x0},${y0} ${x0+A},${y0} ${x0},${y0-B}" fill="${C()}" opacity=".14"/><path d="M${x0+10} ${y0} V${y0-10} H${x0}" fill="none" stroke="#fff" stroke-width="1.5"/>`+T_(x0+A/2,y0+15,ul[0],'#ff9a5c')+T_(x0-20,y0-B/2,ul[1],'#8fb0ff')+T_(x0+A/2+22,y0-B/2-6,ul[2],'#7fd19b'))}
+function figShape(kind,d){const c=C(),st=`fill="${c}" fill-opacity=".16" stroke="${c}" stroke-width="3" class="dr" pathLength="1"`;let s='';
+  const lab=(x,y,t)=>T_(x,y,t,'#fff',11);
+  if(kind==='square'){s=`<rect x="70" y="30" width="100" height="100" ${st}/>`+lab(120,145,'s')}
+  if(kind==='rect'){s=`<rect x="45" y="40" width="150" height="80" ${st}/>`+lab(120,135,'l')+lab(205,84,'w')}
+  if(kind==='tri'||kind==='tri3'){s=`<polygon points="40,130 200,130 140,30" ${st}/>`+(kind==='tri'?`<line x1="140" y1="30" x2="140" y2="130" stroke="#fff" stroke-dasharray="4 4"/>`+lab(148,85,'h')+lab(120,145,'b'):lab(120,145,'a')+lab(180,78,'b')+lab(80,72,'c'))}
+  if(kind==='circle'){s=`<circle cx="120" cy="80" r="60" ${st}/><line x1="120" y1="80" x2="180" y2="80" stroke="#fff" stroke-width="2"/>`+lab(150,74,'r')}
+  if(kind==='trap'){s=`<polygon points="40,130 200,130 165,40 75,40" ${st}/>`+lab(120,34,'a')+lab(120,145,'b')+`<line x1="120" y1="40" x2="120" y2="130" stroke="#fff" stroke-dasharray="4 4"/>`+lab(128,90,'h')}
+  if(kind==='para'){s=`<polygon points="30,130 170,130 210,40 70,40" ${st}/><line x1="70" y1="40" x2="70" y2="130" stroke="#fff" stroke-dasharray="4 4"/>`+lab(78,90,'h')+lab(100,145,'b')}
+  if(kind==='rhom'){s=`<polygon points="120,20 190,80 120,140 50,80" ${st}/><line x1="120" y1="20" x2="120" y2="140" stroke="#fff" stroke-dasharray="4 4"/><line x1="50" y1="80" x2="190" y2="80" stroke="#fff" stroke-dasharray="4 4"/>`+lab(128,52,'d₁')+lab(160,74,'d₂')}
+  if(kind==='ellipse'){s=`<ellipse cx="120" cy="80" rx="90" ry="50" ${st}/><line x1="120" y1="80" x2="210" y2="80" stroke="#fff"/><line x1="120" y1="80" x2="120" y2="30" stroke="#fff"/>`+lab(165,74,'a')+lab(130,56,'b')}
+  if(kind==='poly'){const n=Math.max(3,Math.min(12,Math.round(d.n||6)));const pts=[...Array(n)].map((_,i)=>{const a=-PI/2+i*2*PI/n;return(120+62*Math.cos(a)).toFixed(1)+','+(82+62*Math.sin(a)).toFixed(1)}).join(' ');s=`<polygon points="${pts}" ${st}/>`+lab(120,86,n+' sides')}
+  return svgW(s)}
+function figSolid(kind){const c=C(),st=`fill="${c}" fill-opacity=".14" stroke="${c}" stroke-width="2.5" class="dr" pathLength="1"`,hd=`fill="none" stroke="${c}" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="4 4"`;let s='';
+  if(kind==='cube'||kind==='prism'){const w=kind==='cube'?80:120,h=80,dx=35,dy=-25,x=60,y=50;s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" ${st}/><polygon points="${x},${y} ${x+dx},${y+dy} ${x+w+dx},${y+dy} ${x+w},${y}" ${st}/><polygon points="${x+w},${y} ${x+w+dx},${y+dy} ${x+w+dx},${y+h+dy} ${x+w},${y+h}" ${st}/><path d="M${x} ${y+h} L${x+dx} ${y+h+dy} L${x+w+dx} ${y+h+dy} M${x+dx} ${y+h+dy} V${y+dy}" ${hd}/>`}
+  if(kind==='cyl'){s=`<path d="M70 40 V120 A50 16 0 0 0 170 120 V40" ${st}/><ellipse cx="120" cy="40" rx="50" ry="16" ${st}/><path d="M70 120 A50 16 0 0 1 170 120" ${hd}/>`}
+  if(kind==='cone'){s=`<path d="M120 20 L70 125 A50 16 0 0 0 170 125 Z" ${st}/><path d="M70 125 A50 16 0 0 1 170 125" ${hd}/><line x1="120" y1="20" x2="120" y2="125" ${hd}/>`}
+  if(kind==='sphere'||kind==='hemi'){s=kind==='sphere'?`<circle cx="120" cy="80" r="60" ${st}/><ellipse cx="120" cy="80" rx="60" ry="18" ${hd}/>`:`<path d="M60 100 A60 60 0 0 1 180 100 Z" ${st}/><ellipse cx="120" cy="100" rx="60" ry="18" ${st}/>`}
+  if(kind==='pyr'){s=`<polygon points="60,120 150,120 180,95 120,20" ${st}/><line x1="150" y1="120" x2="120" y2="20" stroke="${c}" stroke-width="2.5"/><path d="M60 120 L90 95 L180 95 M90 95 L120 20" ${hd}/>`}
+  if(kind==='tri'){s=`<polygon points="50,125 110,125 80,70" ${st}/><polygon points="110,125 190,95 160,40 80,70" ${st}/><path d="M50 125 L130 95 L190 95 M130 95 L160 40" ${hd}/>`}
+  return svgW(`<g class="fade">${s}</g>`)}
+function figOrbit(T){const dur=Math.max(.5,Math.min(6,T||2));return svgW(`<circle cx="120" cy="80" r="58" fill="none" stroke="#2b303b" stroke-width="2" stroke-dasharray="5 5"/><circle cx="120" cy="80" r="4" fill="#9aa3b2"/><g class="spin" style="animation-duration:${dur}s"><line x1="120" y1="80" x2="178" y2="80" stroke="#7fd19b" stroke-width="2"/><circle cx="178" cy="80" r="11" fill="${C()}"/><line x1="178" y1="80" x2="178" y2="40" stroke="#ff9a5c" stroke-width="3" marker-end="url(#ah)"/><line x1="168" y1="80" x2="138" y2="80" stroke="#8fb0ff" stroke-width="3" marker-end="url(#ah2)"/></g>`+`<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#ff9a5c"/></marker><marker id="ah2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#8fb0ff"/></marker></defs>`+T_(120,154,'v (orange) · centripetal force (blue)','#9aa3b2',10))}
+function figPush(lbl){return svgW(`<line x1="10" y1="120" x2="230" y2="120" stroke="#5b6577" stroke-width="3"/><g class="slide"><rect x="40" y="80" width="60" height="40" rx="6" fill="${C()}"/><text x="70" y="105" text-anchor="middle" font-size="13" font-weight="800" fill="#0b0d12" font-family="system-ui">m</text><line x1="102" y1="100" x2="140" y2="100" stroke="#ff9a5c" stroke-width="4" marker-end="url(#ah)"/></g><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#ff9a5c"/></marker></defs>`+T_(120,145,lbl||'F = m × a','#9aa3b2',11))}
+function figDrop(){return svgW(`<line x1="40" y1="140" x2="200" y2="140" stroke="#5b6577" stroke-width="3"/><line x1="170" y1="20" x2="170" y2="140" stroke="#9aa3b2" stroke-dasharray="4 4"/>`+T_(184,82,'h','#fff')+`<circle class="fall" style="--d:105px" cx="120" cy="25" r="12" fill="${C()}"/>`)}
+function figProj(v,a,g){const th=deg(a),R=v*v*Math.sin(2*th)/g,H=sq(v*Math.sin(th))/(2*g);if(!(R>0))return'';const sx=190/R,sy=Math.min(sx,100/Math.max(H,1e-9));let d='';for(let i=0;i<=40;i++){const x=R*i/40,y=x*Math.tan(th)-g*x*x/(2*sq(v*Math.cos(th)));d+=(i?'L':'M')+(25+x*sx).toFixed(1)+' '+(140-y*sy).toFixed(1)}
+  return svgW(`<line x1="10" y1="140" x2="230" y2="140" stroke="#5b6577" stroke-width="3"/><path id="pp" d="${d}" fill="none" stroke="${C()}" stroke-width="2.5" stroke-dasharray="5 5"/><circle r="8" fill="#ff9a5c"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#pp"/></animateMotion></circle>`+T_(120,156,'range R','#9aa3b2',10))}
+function figCirc(kind,n,I){const sp=Math.max(.25,Math.min(2.5,1.2/Math.max(.05,Math.abs(I||1))));const res=(x,y,v)=>`<rect x="${x}" y="${y}" width="${v?14:36}" height="${v?36:14}" rx="3" fill="#ffb020" stroke="#1f1400"/>`;let wires='',parts='';
+  if(kind==='par'){const k=Math.max(2,Math.min(4,n||3));wires=`M30 40 H200 M30 140 H200 M30 40 V70 M30 110 V140`;for(let i=0;i<k;i++){const x=80+i*(120/(k-1||1));wires+=` M${x} 40 V140`;parts+=res(x-7,72,1)}parts+=`<rect x="20" y="70" width="20" height="40" rx="3" fill="#5b9dff"/>`}
+  else{const k=kind==='ser'?Math.max(1,Math.min(4,n||2)):1;wires=`M30 40 H210 V140 H30 Z`;for(let i=0;i<k;i++)parts+=res(60+i*(140/k),33);parts+=`<rect x="20" y="70" width="20" height="40" rx="3" fill="#5b9dff"/>`}
+  return svgW(`<path d="${wires}" fill="none" stroke="#5b6577" stroke-width="3"/><path d="${wires}" fill="none" stroke="#fff6c2" stroke-width="3" class="flow" style="animation-duration:${sp}s"/>${parts}`+T_(30,64,'+','#8fb0ff',13)+T_(120,158,'moving dots = current','#9aa3b2',10))}
+function figBars(items){const mx=Math.max(...items.map(i=>Math.abs(i[1])),1e-9),w=Math.min(50,180/items.length-10);return svgW(items.map(([l,v,col],i)=>{const h=Math.abs(v)/mx*100,x=30+i*(200/items.length)+(200/items.length-w)/2;return `<rect class="grow" style="animation-delay:${i*.15}s" x="${x}" y="${130-h}" width="${w}" height="${h}" rx="6" fill="${col}"/>`+T_(x+w/2,146,l,'#cfd6df',10)+T_(x+w/2,124-h,fmtN(v,0),'#fff',10)}).join('')+`<line x1="20" y1="130" x2="230" y2="130" stroke="#5b6577"/>`)}
+function figPie(p){p=Math.max(0,Math.min(100,p));const r=55,L=2*PI*r;return svgW(`<circle cx="120" cy="80" r="${r}" fill="none" stroke="#232a36" stroke-width="26"/><circle cx="120" cy="80" r="${r}" fill="none" stroke="${C()}" stroke-width="26" stroke-dasharray="${L*p/100} ${L}" transform="rotate(-90 120 80)" style="transition:stroke-dasharray 1s"><animate attributeName="stroke-dasharray" from="0 ${L}" to="${L*p/100} ${L}" dur="1s" fill="freeze"/></circle>`+T_(120,86,fmtN(p,1)+'%','#fff',18))}
+function figBattery(frac){frac=Math.max(.03,Math.min(1,frac));return svgW(`<rect x="40" y="45" width="150" height="70" rx="10" fill="none" stroke="#cfd6df" stroke-width="4"/><rect x="190" y="66" width="12" height="28" rx="3" fill="#cfd6df"/><rect x="48" y="53" width="${134*frac}" height="54" rx="6" fill="${C()}"><animate attributeName="width" values="${134*frac};8;${134*frac}" dur="3s" repeatCount="indefinite"/></rect>`)}
+function figWave(){return svgW(`<path d="M10 80 Q30 30 50 80 T90 80 T130 80 T170 80 T210 80 T250 80" fill="none" stroke="${C()}" stroke-width="3"><animateTransform attributeName="transform" type="translate" from="0 0" to="-80 0" dur="1.5s" repeatCount="indefinite"/></path>`+T_(120,140,'λ = wavelength · f = waves per second','#9aa3b2',10))}
+/* =================== FORMULA CALCULATORS =================== */
+const L_=s=>String(s).split(',').map(x=>parseFloat(x)).filter(x=>isFinite(x));
+const need=(...a)=>{for(const x of a)if(!isFinite(x))throw Error('Please fill in every box with a number.')},pos=(...a)=>{need(...a);for(const x of a)if(x<=0)throw Error('Values must be greater than 0.')};
+const U=()=>({cm:'cm',m:'m',in:'in',ft:'ft'})[gU]||'cm';let gU=store.get('sc_unit','cm');
+const CALCS={
+geo:[
+ {id:'circ',icon:'⭕',name:'Circle center (h, k)',vars:[
+  {name:'From general form',in:[['D','D (number with x)','',-6],['E','E (number with y)','',4],['F','F (constant)','',-12]],note:'For x² + y² + Dx + Ey + F = 0',
+   run:({D,E,F})=>{need(D,E,F);const h=-D/2,k=-E/2,r2=h*h+k*k-F;if(r2<=0)throw Error(`h² + k² − F = ${f(r2)} is not positive, so this is not a real circle.`);const r=Math.sqrt(r2);
+    return{res:[['Center (h, k)',`(${f(h)}, ${f(k)})`],['Radius r',f(r)],['r²',f(r2)],['Standard form',`(x ${h<0?'+':'−'} ${f(Math.abs(h))})² + (y ${k<0?'+':'−'} ${f(Math.abs(k))})² = ${f(r2)}`]],
+     formula:'h = −D ÷ 2 &nbsp; k = −E ÷ 2 &nbsp; r = √(h² + k² − F)',steps:[`h = −(${f(D)}) ÷ 2 = <b>${f(h)}</b>`,`k = −(${f(E)}) ÷ 2 = <b>${f(k)}</b>`,`r² = h² + k² − F = ${f(h*h)} + ${f(k*k)} − (${f(F)}) = <b>${f(r2)}</b>`,`r = √${f(r2)} = <b>${f(r)}</b>`],
+     why:'Completing the square turns x² + Dx into (x + D/2)², so the center is at the <b>opposite sign</b> of half of D and half of E. The leftover number on the right is r².',fig:figGrid(h,k,r)}}},
+  {name:'From standard form',in:[['h','h','',3],['k','k','',-2],['r','radius r','',5]],note:'(x − h)² + (y − k)² = r²',
+   run:({h,k,r})=>{need(h,k);pos(r);const D=-2*h,E=-2*k,F=h*h+k*k-r*r;return{res:[['Equation',`(x ${h<0?'+':'−'} ${f(Math.abs(h))})² + (y ${k<0?'+':'−'} ${f(Math.abs(k))})² = ${f(r*r)}`],['General form',`x² + y² ${D<0?'−':'+'} ${f(Math.abs(D))}x ${E<0?'−':'+'} ${f(Math.abs(E))}y ${F<0?'−':'+'} ${f(Math.abs(F))} = 0`],['Area',f(PI*r*r)],['Circumference',f(2*PI*r)]],
+    formula:'(x − h)² + (y − k)² = r²',steps:[`Center (h, k) = (${f(h)}, ${f(k)}), r = ${f(r)}, so r² = ${f(r*r)}`,`Subtract h and k inside the brackets: (x − ${f(h)})² + (y − ${f(k)})²`,`Expand: D = −2h = ${f(D)}, E = −2k = ${f(E)}, F = h² + k² − r² = ${f(F)}`],why:'Every point (x, y) on the circle is exactly r from the center — the equation is Pythagoras’ theorem for that distance.',fig:figGrid(h,k,r)}}},
+  {name:'From diameter ends',in:[['x1','x₁','',-4],['y1','y₁','',1],['x2','x₂','',6],['y2','y₂','',5]],
+   run:({x1,y1,x2,y2})=>{need(x1,y1,x2,y2);const h=(x1+x2)/2,k=(y1+y2)/2,d=Math.hypot(x2-x1,y2-y1),r=d/2;if(!(r>0))throw Error('The two points must be different.');return{res:[['Center (h, k)',`(${f(h)}, ${f(k)})`],['Radius r',f(r)],['Diameter',f(d)]],
+    formula:'h = (x₁ + x₂) ÷ 2 &nbsp; k = (y₁ + y₂) ÷ 2 &nbsp; r = ½√((x₂−x₁)² + (y₂−y₁)²)',steps:[`h = (${f(x1)} + ${f(x2)}) ÷ 2 = <b>${f(h)}</b>`,`k = (${f(y1)} + ${f(y2)}) ÷ 2 = <b>${f(k)}</b>`,`Diameter = √(${f(x2-x1)}² + ${f(y2-y1)}²) = ${f(d)}`,`r = ${f(d)} ÷ 2 = <b>${f(r)}</b>`],why:'The center sits exactly halfway along any diameter, so it is the <b>midpoint</b> of the two ends.',fig:figGrid(h,k,r)}}}]},
+ {id:'pyth',icon:'📐',name:'Pythagoras / hypotenuse',vars:[
+  {name:'Find hypotenuse c',in:[['a','Leg a','u',3],['b','Leg b','u',4]],run:({a,b})=>{pos(a,b);const c=Math.hypot(a,b);return{res:[['Hypotenuse c',f(c),U()],['c²',f(c*c)],['Area of triangle',f(a*b/2),U()+'²'],['Perimeter',f(a+b+c),U()]],formula:'c = √(a² + b²)',steps:[`c² = ${f(a)}² + ${f(b)}² = ${f(a*a)} + ${f(b*b)} = ${f(c*c)}`,`c = √${f(c*c)} = <b>${f(c)}</b>`],why:'In a right triangle the squares on the two legs add up to the square on the longest side (the hypotenuse).',fig:figTri(a,b,c,['a = '+f(a),'b = '+f(b),'c = ?'])}}},
+  {name:'Find a leg',in:[['c','Hypotenuse c','u',13],['a','Known leg a','u',5]],run:({c,a})=>{pos(c,a);if(a>=c)throw Error('The hypotenuse must be the longest side.');const b=Math.sqrt(c*c-a*a);return{res:[['Leg b',f(b),U()],['b²',f(b*b)]],formula:'b = √(c² − a²)',steps:[`b² = ${f(c)}² − ${f(a)}² = ${f(c*c)} − ${f(a*a)} = ${f(b*b)}`,`b = √${f(b*b)} = <b>${f(b)}</b>`],why:'To find a shorter side, <b>subtract</b> the squares instead of adding.',fig:figTri(a,b,c,['a = '+f(a),'b = ?','c = '+f(c)])}}}]},
+ {id:'dist',icon:'📏',name:'Distance, midpoint & slope',vars:[{name:'Two points',in:[['x1','x₁','',1],['y1','y₁','',2],['x2','x₂','',7],['y2','y₂','',10]],run:({x1,y1,x2,y2})=>{need(x1,y1,x2,y2);const dx=x2-x1,dy=y2-y1,d=Math.hypot(dx,dy);const m=dx?dy/dx:Infinity,b=y1-m*x1;
+   return{res:[['Distance',f(d)],['Midpoint',`(${f((x1+x2)/2)}, ${f((y1+y2)/2)})`],['Slope m',dx?f(m):'undefined (vertical)'],['Line',dx?`y = ${f(m)}x ${b<0?'−':'+'} ${f(Math.abs(b))}`:`x = ${f(x1)}`]],formula:'d = √((x₂−x₁)² + (y₂−y₁)²) &nbsp; m = (y₂−y₁) ÷ (x₂−x₁)',
+   steps:[`Δx = ${f(x2)} − ${f(x1)} = ${f(dx)}, Δy = ${f(y2)} − ${f(y1)} = ${f(dy)}`,`d = √(${f(dx)}² + ${f(dy)}²) = <b>${f(d)}</b>`,dx?`m = ${f(dy)} ÷ ${f(dx)} = <b>${f(m)}</b>; b = y₁ − m·x₁ = <b>${f(b)}</b>`:'Δx = 0, so the line is vertical.'],why:'The horizontal and vertical gaps between the points are the legs of a right triangle — the distance is its hypotenuse.',fig:figTri(Math.abs(dx)||1,Math.abs(dy)||1,d,['Δx','Δy','d'])}}}]},
+ {id:'area2d',icon:'🔷',name:'2D area & perimeter',vars:[
+  {name:'Square',in:[['s','Side s','u',5]],run:({s})=>{pos(s);return{res:[['Area',f(s*s),U()+'²'],['Perimeter',f(4*s),U()],['Diagonal',f(s*Math.SQRT2),U()]],formula:'A = s² &nbsp; P = 4s',steps:[`A = ${f(s)}² = <b>${f(s*s)}</b>`,`P = 4 × ${f(s)} = <b>${f(4*s)}</b>`],why:'Area counts the unit squares inside; perimeter is the distance around.',fig:figShape('square')}}},
+  {name:'Rectangle',in:[['l','Length l','u',8],['w','Width w','u',5]],run:({l,w})=>{pos(l,w);return{res:[['Area',f(l*w),U()+'²'],['Perimeter',f(2*(l+w)),U()],['Diagonal',f(Math.hypot(l,w)),U()]],formula:'A = l × w &nbsp; P = 2(l + w)',steps:[`A = ${f(l)} × ${f(w)} = <b>${f(l*w)}</b>`,`P = 2(${f(l)} + ${f(w)}) = <b>${f(2*(l+w))}</b>`],why:'Rows × columns of unit squares gives the area.',fig:figShape('rect')}}},
+  {name:'Triangle (b, h)',in:[['b','Base b','u',10],['h','Height h','u',6]],run:({b,h})=>{pos(b,h);return{res:[['Area',f(b*h/2),U()+'²']],formula:'A = ½ × b × h',steps:[`A = ½ × ${f(b)} × ${f(h)} = <b>${f(b*h/2)}</b>`],why:'A triangle is exactly half of a rectangle with the same base and height.',fig:figShape('tri')}}},
+  {name:'Triangle (3 sides)',in:[['a','Side a','u',5],['b','Side b','u',6],['c','Side c','u',7]],run:({a,b,c})=>{pos(a,b,c);if(a+b<=c||a+c<=b||b+c<=a)throw Error('These sides cannot make a triangle (two sides must add to more than the third).');const s=(a+b+c)/2,A=Math.sqrt(s*(s-a)*(s-b)*(s-c));
+   return{res:[['Area',f(A),U()+'²'],['Perimeter',f(a+b+c),U()],['Semi-perimeter s',f(s),U()]],formula:'Heron: A = √(s(s−a)(s−b)(s−c)), s = (a+b+c) ÷ 2',steps:[`s = (${f(a)} + ${f(b)} + ${f(c)}) ÷ 2 = ${f(s)}`,`A = √(${f(s)} × ${f(s-a)} × ${f(s-b)} × ${f(s-c)})`,`A = √${f(s*(s-a)*(s-b)*(s-c))} = <b>${f(A)}</b>`],why:'Heron’s formula finds the area when you know all three sides but not the height.',fig:figShape('tri3')}}},
+  {name:'Circle',in:[['r','Radius r','u',4]],run:({r})=>{pos(r);return{res:[['Area',f(PI*r*r),U()+'²'],['Circumference',f(2*PI*r),U()],['Diameter',f(2*r),U()]],formula:'A = πr² &nbsp; C = 2πr',steps:[`A = π × ${f(r)}² = ${f(r*r)}π = <b>${f(PI*r*r)}</b>`,`C = 2 × π × ${f(r)} = <b>${f(2*PI*r)}</b>`],why:'π ≈ 3.14159 links a circle’s radius to its area and its distance around.',fig:figShape('circle')}}},
+  {name:'Trapezoid',in:[['a','Top a','u',6],['b','Bottom b','u',10],['h','Height h','u',4]],run:({a,b,h})=>{pos(a,b,h);return{res:[['Area',f((a+b)/2*h),U()+'²']],formula:'A = ½(a + b) × h',steps:[`A = ½(${f(a)} + ${f(b)}) × ${f(h)} = ${f((a+b)/2)} × ${f(h)} = <b>${f((a+b)/2*h)}</b>`],why:'Average the two parallel sides, then multiply by the height.',fig:figShape('trap')}}},
+  {name:'Parallelogram',in:[['b','Base b','u',9],['h','Height h','u',5]],run:({b,h})=>{pos(b,h);return{res:[['Area',f(b*h),U()+'²']],formula:'A = b × h',steps:[`A = ${f(b)} × ${f(h)} = <b>${f(b*h)}</b>`],why:'Slide the slanted end across and it becomes a rectangle — use the straight-up height, not the slanted side.',fig:figShape('para')}}},
+  {name:'Rhombus / kite',in:[['p','Diagonal d₁','u',8],['q','Diagonal d₂','u',6]],run:({p,q})=>{pos(p,q);return{res:[['Area',f(p*q/2),U()+'²']],formula:'A = (d₁ × d₂) ÷ 2',steps:[`A = (${f(p)} × ${f(q)}) ÷ 2 = <b>${f(p*q/2)}</b>`],why:'The diagonals cut it into four right triangles that make half of the surrounding rectangle.',fig:figShape('rhom')}}},
+  {name:'Ellipse',in:[['a','Semi-axis a','u',6],['b','Semi-axis b','u',3]],run:({a,b})=>{pos(a,b);const P=PI*(3*(a+b)-Math.sqrt((3*a+b)*(a+3*b)));return{res:[['Area',f(PI*a*b),U()+'²'],['Perimeter ≈',f(P),U()]],formula:'A = πab &nbsp; P ≈ π[3(a+b) − √((3a+b)(a+3b))]',steps:[`A = π × ${f(a)} × ${f(b)} = <b>${f(PI*a*b)}</b>`,`Perimeter (Ramanujan’s approximation) ≈ <b>${f(P)}</b>`],why:'An ellipse is a stretched circle: replace r² with a × b.',fig:figShape('ellipse')}}},
+  {name:'Regular polygon',in:[['n','Number of sides n','',6],['s','Side length s','u',4]],run:({n,s})=>{pos(n,s);n=Math.round(n);if(n<3)throw Error('A polygon needs at least 3 sides.');const ap=s/(2*Math.tan(PI/n)),A=n*s*ap/2;return{res:[['Area',f(A),U()+'²'],['Perimeter',f(n*s),U()],['Apothem',f(ap),U()],['Each interior angle',f((n-2)*180/n)+'°']],formula:'A = ½ × perimeter × apothem, apothem = s ÷ (2 tan(180°/n))',steps:[`Apothem = ${f(s)} ÷ (2 tan(${f(180/n)}°)) = ${f(ap)}`,`Perimeter = ${n} × ${f(s)} = ${f(n*s)}`,`A = ½ × ${f(n*s)} × ${f(ap)} = <b>${f(A)}</b>`],why:'A regular polygon splits into n identical triangles meeting at the center.',fig:figShape('poly',{n})}}}]},
+ {id:'solid',icon:'🧊',name:'3D surface area & volume',vars:[
+  {name:'Cube',in:[['s','Side s','u',4]],run:({s})=>{pos(s);return{res:[['Volume',f(s**3),U()+'³'],['Surface area',f(6*s*s),U()+'²']],formula:'V = s³ &nbsp; SA = 6s²',steps:[`V = ${f(s)}³ = <b>${f(s**3)}</b>`,`SA = 6 × ${f(s)}² = <b>${f(6*s*s)}</b>`],why:'A cube has 6 identical square faces.',fig:figSolid('cube')}}},
+  {name:'Rectangular prism',in:[['l','Length l','u',6],['w','Width w','u',3],['h','Height h','u',4]],run:({l,w,h})=>{pos(l,w,h);return{res:[['Volume',f(l*w*h),U()+'³'],['Surface area',f(2*(l*w+l*h+w*h)),U()+'²']],formula:'V = lwh &nbsp; SA = 2(lw + lh + wh)',steps:[`V = ${f(l)} × ${f(w)} × ${f(h)} = <b>${f(l*w*h)}</b>`,`SA = 2(${f(l*w)} + ${f(l*h)} + ${f(w*h)}) = <b>${f(2*(l*w+l*h+w*h))}</b>`],why:'Volume of any prism = area of the base × height.',fig:figSolid('prism')}}},
+  {name:'Cylinder',in:[['r','Radius r','u',3],['h','Height h','u',8]],run:({r,h})=>{pos(r,h);return{res:[['Volume',f(PI*r*r*h),U()+'³'],['Surface area',f(2*PI*r*r+2*PI*r*h),U()+'²'],['Curved surface',f(2*PI*r*h),U()+'²']],formula:'V = πr²h &nbsp; SA = 2πr² + 2πrh',steps:[`V = π × ${f(r)}² × ${f(h)} = <b>${f(PI*r*r*h)}</b>`,`SA = 2π(${f(r)})² + 2π(${f(r)})(${f(h)}) = <b>${f(2*PI*r*r+2*PI*r*h)}</b>`],why:'Two circles plus a rectangle (the label) that wraps around: its width is the circumference 2πr.',fig:figSolid('cyl')}}},
+  {name:'Cone (vertical h)',in:[['r','Radius r','u',3],['h','Vertical height h','u',4]],run:({r,h})=>{pos(r,h);const l=Math.hypot(r,h);return{res:[['Volume',f(PI*r*r*h/3),U()+'³'],['Surface area',f(PI*r*r+PI*r*l),U()+'²'],['Slant height l',f(l),U()]],formula:'V = ⅓πr²h &nbsp; SA = πr² + πrl, l = √(r² + h²)',steps:[`l = √(${f(r)}² + ${f(h)}²) = ${f(l)}`,`V = ⅓ × π × ${f(r)}² × ${f(h)} = <b>${f(PI*r*r*h/3)}</b>`,`SA = π(${f(r)})² + π(${f(r)})(${f(l)}) = <b>${f(PI*r*r+PI*r*l)}</b>`],why:'A cone holds one third of a cylinder with the same base and height.',fig:figSolid('cone')}}},
+  {name:'Cone (slant l)',in:[['r','Radius r','u',3],['l','Slant height l (edge to tip)','u',5]],run:({r,l})=>{pos(r,l);if(l<=r)throw Error('The slant height must be longer than the radius.');const h=Math.sqrt(l*l-r*r);return{res:[['Surface area',f(PI*r*r+PI*r*l),U()+'²'],['Volume',f(PI*r*r*h/3),U()+'³'],['Vertical height h',f(h),U()]],formula:'SA = πr² + πrl &nbsp; V = ⅓πr²h, h = √(l² − r²)',steps:[`SA = π(${f(r)})² + π(${f(r)})(${f(l)}) = <b>${f(PI*r*r+PI*r*l)}</b>`,`h = √(${f(l)}² − ${f(r)}²) = ${f(h)}`,`V = ⅓ × π × ${f(r)}² × ${f(h)} = <b>${f(PI*r*r*h/3)}</b>`],why:'Use the <b>slant height</b> for the curved surface and the <b>vertical height</b> for volume: l² = h² + r².',fig:figSolid('cone')}}},
+  {name:'Sphere',in:[['r','Radius r','u',5]],run:({r})=>{pos(r);return{res:[['Volume',f(4/3*PI*r**3),U()+'³'],['Surface area',f(4*PI*r*r),U()+'²']],formula:'V = ⁴⁄₃πr³ &nbsp; SA = 4πr²',steps:[`V = ⁴⁄₃ × π × ${f(r)}³ = <b>${f(4/3*PI*r**3)}</b>`,`SA = 4 × π × ${f(r)}² = <b>${f(4*PI*r*r)}</b>`],why:'A sphere’s surface equals the area of 4 circles with the same radius.',fig:figSolid('sphere')}}},
+  {name:'Hemisphere',in:[['r','Radius r','u',5]],run:({r})=>{pos(r);return{res:[['Volume',f(2/3*PI*r**3),U()+'³'],['Total surface area',f(3*PI*r*r),U()+'²']],formula:'V = ⅔πr³ &nbsp; SA = 3πr²',steps:[`V = ⅔ × π × ${f(r)}³ = <b>${f(2/3*PI*r**3)}</b>`,`SA = 2πr² (dome) + πr² (base) = 3π(${f(r)})² = <b>${f(3*PI*r*r)}</b>`],why:'Half a sphere’s volume; the surface is half the sphere plus the flat circle.',fig:figSolid('hemi')}}},
+  {name:'Square pyramid (vertical h)',in:[['b','Base side b','u',6],['h','Vertical height h (base center to tip)','u',4]],run:({b,h})=>{pos(b,h);const l=Math.hypot(h,b/2);return{res:[['Volume',f(b*b*h/3),U()+'³'],['Surface area',f(b*b+2*b*l),U()+'²'],['Slant height l',f(l),U()]],formula:'V = ⅓b²h &nbsp; SA = b² + 2bl',steps:[`l = √(${f(h)}² + ${f(b/2)}²) = ${f(l)}`,`V = ⅓ × ${f(b*b)} × ${f(h)} = <b>${f(b*b*h/3)}</b>`,`SA = ${f(b*b)} + 2 × ${f(b)} × ${f(l)} = <b>${f(b*b+2*b*l)}</b>`],why:'A pyramid holds one third of the prism with the same base and height. Surface area uses the <b>slant height l</b> (height of each triangle face), worked out from h with Pythagoras.',fig:figSolid('pyr')}}},
+  {name:'Square pyramid (slant l)',in:[['b','Base side b','u',6],['l','Slant height l (middle of a base edge to tip)','u',5]],run:({b,l})=>{pos(b,l);if(l<=b/2)throw Error('The slant height must be longer than half the base side.');const h=Math.sqrt(l*l-b*b/4);return{res:[['Surface area',f(b*b+2*b*l),U()+'²'],['Volume',f(b*b*h/3),U()+'³'],['Vertical height h',f(h),U()]],formula:'SA = b² + 2bl &nbsp; V = ⅓b²h, h = √(l² − (b/2)²)',steps:[`Base = ${f(b)}² = ${f(b*b)}`,`4 triangles = 4 × ½ × ${f(b)} × ${f(l)} = ${f(2*b*l)}`,`SA = ${f(b*b)} + ${f(2*b*l)} = <b>${f(b*b+2*b*l)}</b>`,`For volume we need the vertical height: h = √(${f(l)}² − ${f(b/2)}²) = ${f(h)}`,`V = ⅓ × ${f(b*b)} × ${f(h)} = <b>${f(b*b*h/3)}</b>`],why:'The <b>slant height l</b> is the height of each triangular face — use it for surface area. The <b>vertical height h</b> goes straight up from the center of the base — use it for volume. They form a right triangle with half the base: l² = h² + (b/2)².',fig:figSolid('pyr')}}},
+  {name:'Triangular prism',in:[['b','Triangle base b','u',6],['t','Triangle height t','u',4],['L','Length L','u',10]],run:({b,t,L})=>{pos(b,t,L);const s=Math.hypot(b/2,t);return{res:[['Volume',f(b*t/2*L),U()+'³'],['Surface area',f(b*t+(b+2*s)*L),U()+'²']],formula:'V = ½btL &nbsp; SA = bt + (b + 2s)L (isosceles)',steps:[`Triangle area = ½ × ${f(b)} × ${f(t)} = ${f(b*t/2)}`,`V = ${f(b*t/2)} × ${f(L)} = <b>${f(b*t/2*L)}</b>`,`Sloping side s = ${f(s)}; SA = ${f(b*t)} + ${f(b+2*s)} × ${f(L)} = <b>${f(b*t+(b+2*s)*L)}</b>`],why:'Prism rule: area of the triangle end × length.',fig:figSolid('tri')}}}]}],
+phy:[
+ {id:'fma',icon:'🏋️',name:'Force F = ma',vars:[
+  {name:'Find force F',in:[['m','Mass m','kg',10],['a','Acceleration a','m/s²',3]],run:({m,a})=>{need(m,a);return{res:[['Force F',f(m*a),'N']],formula:'F = m × a',steps:[`F = ${f(m)} kg × ${f(a)} m/s² = <b>${f(m*a)} N</b>`],why:'Newton’s 2nd law: a bigger force gives a bigger acceleration; a heavier object needs more force.',fig:figPush()}}},
+  {name:'Find mass m',in:[['F','Force F','N',30],['a','Acceleration a','m/s²',3]],run:({F,a})=>{need(F);pos(a);return{res:[['Mass m',f(F/a),'kg']],formula:'m = F ÷ a',steps:[`m = ${f(F)} N ÷ ${f(a)} m/s² = <b>${f(F/a)} kg</b>`],why:'Rearrange F = ma by dividing both sides by a.',fig:figPush('m = F ÷ a')}}},
+  {name:'Find acceleration a',in:[['F','Force F','N',30],['m','Mass m','kg',10]],run:({F,m})=>{need(F);pos(m);return{res:[['Acceleration a',f(F/m),'m/s²']],formula:'a = F ÷ m',steps:[`a = ${f(F)} N ÷ ${f(m)} kg = <b>${f(F/m)} m/s²</b>`],why:'Rearrange F = ma by dividing both sides by m.',fig:figPush('a = F ÷ m')}}}]},
+ {id:'ke',icon:'🏃',name:'Kinetic energy',vars:[
+  {name:'Find KE',in:[['m','Mass m','kg',60],['v','Speed v','m/s',5]],run:({m,v})=>{need(m,v);return{res:[['Kinetic energy',f(.5*m*v*v),'J']],formula:'KE = ½ m v²',steps:[`KE = ½ × ${f(m)} × ${f(v)}² = ½ × ${f(m)} × ${f(v*v)} = <b>${f(.5*m*v*v)} J</b>`],why:'Energy of motion. Speed is squared — double the speed means 4× the energy.',fig:figPush('KE = ½mv²')}}},
+  {name:'Find speed v',in:[['KE','Kinetic energy','J',750],['m','Mass m','kg',60]],run:({KE,m})=>{need(KE);pos(m);if(KE<0)throw Error('Energy cannot be negative.');const v=Math.sqrt(2*KE/m);return{res:[['Speed v',f(v),'m/s']],formula:'v = √(2 KE ÷ m)',steps:[`v = √(2 × ${f(KE)} ÷ ${f(m)}) = √${f(2*KE/m)} = <b>${f(v)} m/s</b>`],why:'Rearranged from KE = ½mv².',fig:figPush('v = √(2KE/m)')}}}]},
+ {id:'pe',icon:'⛰️',name:'Potential energy',vars:[{name:'PE = mgh',in:[['m','Mass m','kg',2],['h','Height h','m',10],['g','Gravity g','m/s²',9.8]],run:({m,h,g})=>{need(m,h,g);const PE=m*g*h,v=Math.sqrt(2*g*Math.max(0,h));return{res:[['Potential energy',f(PE),'J'],['Speed if dropped (no air)',f(v),'m/s']],formula:'PE = m × g × h',steps:[`PE = ${f(m)} × ${f(g)} × ${f(h)} = <b>${f(PE)} J</b>`,`If it falls, PE turns into KE: v = √(2gh) = <b>${f(v)} m/s</b>`],why:'Stored energy due to height. On Earth g ≈ 9.8 m/s² (Moon 1.62).',fig:figDrop()}}}]},
+ {id:'circ',icon:'🌀',name:'Circular motion',vars:[
+  {name:'From speed v',in:[['m','Mass m','kg',2],['r','Radius r','m',1.5],['v','Speed v','m/s',6]],run:({m,r,v})=>{pos(m,r,v);const ac=v*v/r,Fc=m*ac,T=2*PI*r/v;return{res:[['Centripetal force',f(Fc),'N'],['Centripetal acceleration',f(ac),'m/s²'],['Period T',f(T),'s'],['Frequency',f(1/T),'Hz'],['Angular speed ω',f(v/r),'rad/s']],formula:'a = v² ÷ r &nbsp; F = m v² ÷ r &nbsp; T = 2πr ÷ v',steps:[`a = ${f(v)}² ÷ ${f(r)} = <b>${f(ac)} m/s²</b>`,`F = ${f(m)} × ${f(ac)} = <b>${f(Fc)} N</b>`,`T = 2π × ${f(r)} ÷ ${f(v)} = <b>${f(T)} s</b>`],why:'An object moving in a circle constantly changes direction, so it needs a force pointing to the <b>center</b> (centripetal force).',fig:figOrbit(T)}}},
+  {name:'From period T',in:[['m','Mass m','kg',2],['r','Radius r','m',1.5],['T','Time for one turn T','s',1.2]],run:({m,r,T})=>{pos(m,r,T);const v=2*PI*r/T,ac=v*v/r;return{res:[['Speed v',f(v),'m/s'],['Centripetal force',f(m*ac),'N'],['Centripetal acceleration',f(ac),'m/s²'],['Frequency',f(1/T),'Hz']],formula:'v = 2πr ÷ T &nbsp; F = m v² ÷ r',steps:[`v = 2π × ${f(r)} ÷ ${f(T)} = <b>${f(v)} m/s</b>`,`a = ${f(v)}² ÷ ${f(r)} = ${f(ac)} m/s²`,`F = ${f(m)} × ${f(ac)} = <b>${f(m*ac)} N</b>`],why:'One turn covers the circumference 2πr in time T.',fig:figOrbit(T)}}}]},
+ {id:'sdt',icon:'🚗',name:'Speed, distance, time',vars:[
+  {name:'Find speed',in:[['d','Distance d','m',100],['t','Time t','s',12.5]],run:({d,t})=>{need(d);pos(t);const v=d/t;return{res:[['Speed',f(v),'m/s'],['in km/h',f(v*3.6),'km/h']],formula:'v = d ÷ t',steps:[`v = ${f(d)} ÷ ${f(t)} = <b>${f(v)} m/s</b>`,`× 3.6 → ${f(v*3.6)} km/h`],why:'Speed is how much distance you cover each second.',fig:figPush('v = d ÷ t')}}},
+  {name:'Find distance',in:[['v','Speed v','m/s',8],['t','Time t','s',30]],run:({v,t})=>{need(v,t);return{res:[['Distance',f(v*t),'m']],formula:'d = v × t',steps:[`d = ${f(v)} × ${f(t)} = <b>${f(v*t)} m</b>`],why:'Distance = speed × time.',fig:figPush('d = v × t')}}},
+  {name:'Find time',in:[['d','Distance d','m',400],['v','Speed v','m/s',8]],run:({d,v})=>{need(d);pos(v);return{res:[['Time',f(d/v),'s'],['in minutes',f(d/v/60),'min']],formula:'t = d ÷ v',steps:[`t = ${f(d)} ÷ ${f(v)} = <b>${f(d/v)} s</b>`],why:'Time = distance ÷ speed.',fig:figPush('t = d ÷ v')}}}]},
+ {id:'work',icon:'💪',name:'Work & power',vars:[{name:'W = Fd, P = W/t',in:[['F','Force F','N',50],['d','Distance d','m',4],['t','Time t','s',2]],run:({F,d,t})=>{need(F,d);pos(t);const W=F*d;return{res:[['Work W',f(W),'J'],['Power P',f(W/t),'W']],formula:'W = F × d &nbsp; P = W ÷ t',steps:[`W = ${f(F)} × ${f(d)} = <b>${f(W)} J</b>`,`P = ${f(W)} ÷ ${f(t)} = <b>${f(W/t)} W</b>`],why:'Work is energy transferred by a force; power is how fast the work is done (1 W = 1 J per second).',fig:figPush('W = F × d')}}}]},
+ {id:'mom',icon:'🎱',name:'Momentum & weight',vars:[
+  {name:'Momentum p = mv',in:[['m','Mass m','kg',0.17],['v','Velocity v','m/s',12]],run:({m,v})=>{need(m,v);return{res:[['Momentum p',f(m*v),'kg·m/s']],formula:'p = m × v',steps:[`p = ${f(m)} × ${f(v)} = <b>${f(m*v)} kg·m/s</b>`],why:'Momentum is “mass in motion”. In a collision the total momentum stays the same.',fig:figPush('p = m × v')}}},
+  {name:'Weight W = mg',in:[['m','Mass m','kg',50],['g','Gravity g','m/s²',9.8]],run:({m,g})=>{need(m,g);return{res:[['Weight',f(m*g),'N']],formula:'W = m × g',steps:[`W = ${f(m)} × ${f(g)} = <b>${f(m*g)} N</b>`],why:'Mass (kg) is the amount of matter; weight (N) is the pull of gravity on it.',fig:figDrop()}}},
+  {name:'Density ρ = m/V',in:[['m','Mass m','kg',2.7],['V','Volume V','m³',0.001]],run:({m,V})=>{need(m);pos(V);return{res:[['Density',f(m/V),'kg/m³']],formula:'ρ = m ÷ V',steps:[`ρ = ${f(m)} ÷ ${f(V)} = <b>${f(m/V)} kg/m³</b>`],why:'Objects denser than water (1000 kg/m³) sink; less dense ones float.',fig:figSolid('cube')}}},
+  {name:'Pressure P = F/A',in:[['F','Force F','N',600],['A','Area A','m²',0.05]],run:({F,A})=>{need(F);pos(A);return{res:[['Pressure',f(F/A),'Pa']],formula:'P = F ÷ A',steps:[`P = ${f(F)} ÷ ${f(A)} = <b>${f(F/A)} Pa</b>`],why:'The same force on a smaller area gives a bigger pressure — that is why knives are sharp.',fig:figPush('P = F ÷ A')}}}]},
+ {id:'proj',icon:'🎯',name:'Projectile motion',vars:[{name:'Launch from ground',in:[['v','Launch speed v','m/s',20],['a','Angle θ','°',45],['g','Gravity g','m/s²',9.8]],run:({v,a,g})=>{pos(v,g);if(!(a>0&&a<90))throw Error('Angle must be between 0° and 90°.');const th=deg(a),vx=v*Math.cos(th),vy=v*Math.sin(th),T=2*vy/g,H=vy*vy/(2*g),R=vx*T;
+   return{res:[['Range R',f(R),'m'],['Max height H',f(H),'m'],['Time of flight',f(T),'s'],['vₓ, vᵧ',`${f(vx)}, ${f(vy)}`,'m/s']],formula:'R = v² sin(2θ) ÷ g &nbsp; H = (v sinθ)² ÷ 2g &nbsp; t = 2v sinθ ÷ g',steps:[`vₓ = ${f(v)} cos ${f(a)}° = ${f(vx)}; vᵧ = ${f(v)} sin ${f(a)}° = ${f(vy)}`,`t = 2 × ${f(vy)} ÷ ${f(g)} = <b>${f(T)} s</b>`,`H = ${f(vy)}² ÷ (2 × ${f(g)}) = <b>${f(H)} m</b>`,`R = ${f(vx)} × ${f(T)} = <b>${f(R)} m</b>`],why:'Horizontal speed stays constant while gravity slows the vertical speed. 45° gives the longest range (without air resistance).',fig:figProj(v,a,g)}}}]},
+ {id:'wave',icon:'🌊',name:'Wave speed',vars:[{name:'v = fλ',in:[['fr','Frequency f','Hz',440],['l','Wavelength λ','m',0.78]],run:({fr,l})=>{need(fr,l);return{res:[['Wave speed',f(fr*l),'m/s'],['Period',fr?f(1/fr):'—','s']],formula:'v = f × λ',steps:[`v = ${f(fr)} × ${f(l)} = <b>${f(fr*l)} m/s</b>`],why:'Each second, f waves pass by, each λ long.',fig:figWave()}}}]}],
+ele:[
+ {id:'ohm',icon:'🔌',name:'Ohm’s law',vars:[
+  {name:'Find voltage V',in:[['I','Current I','A',0.5],['R','Resistance R','Ω',24]],run:({I,R})=>{need(I,R);return{res:[['Voltage V',f(I*R),'V'],['Power',f(I*I*R),'W']],formula:'V = I × R',steps:[`V = ${f(I)} A × ${f(R)} Ω = <b>${f(I*R)} V</b>`],why:'Voltage pushes current through a resistance.',fig:figCirc('ohm',1,I)}}},
+  {name:'Find current I',in:[['V','Voltage V','V',12],['R','Resistance R','Ω',24]],run:({V,R})=>{need(V);pos(R);const I=V/R;return{res:[['Current I',f(I),'A'],['in mA',f(I*1000),'mA'],['Power',f(V*I),'W']],formula:'I = V ÷ R',steps:[`I = ${f(V)} V ÷ ${f(R)} Ω = <b>${f(I)} A</b>`],why:'More voltage → more current; more resistance → less current.',fig:figCirc('ohm',1,I)}}},
+  {name:'Find resistance R',in:[['V','Voltage V','V',12],['I','Current I','A',0.5]],run:({V,I})=>{need(V);pos(I);return{res:[['Resistance R',f(V/I),'Ω']],formula:'R = V ÷ I',steps:[`R = ${f(V)} V ÷ ${f(I)} A = <b>${f(V/I)} Ω</b>`],why:'Resistance is how strongly a part opposes current.',fig:figCirc('ohm',1,I)}}}]},
+ {id:'pow',icon:'💡',name:'Power law',vars:[
+  {name:'From V and I',in:[['V','Voltage V','V',120],['I','Current I','A',0.5]],run:({V,I})=>{need(V,I);return{res:[['Power P',f(V*I),'W'],['Resistance',I?f(V/I):'—','Ω']],formula:'P = V × I',steps:[`P = ${f(V)} × ${f(I)} = <b>${f(V*I)} W</b>`],why:'Power is the rate electrical energy is used (watts = joules per second).',fig:figCirc('ohm',1,I)}}},
+  {name:'From I and R',in:[['I','Current I','A',2],['R','Resistance R','Ω',10]],run:({I,R})=>{need(I,R);return{res:[['Power P',f(I*I*R),'W'],['Voltage',f(I*R),'V']],formula:'P = I² × R',steps:[`P = ${f(I)}² × ${f(R)} = ${f(I*I)} × ${f(R)} = <b>${f(I*I*R)} W</b>`],why:'Combine P = VI with V = IR. Doubling the current makes 4× the heat — that is why thick wires are used for big currents.',fig:figCirc('ohm',1,I)}}},
+  {name:'From V and R',in:[['V','Voltage V','V',12],['R','Resistance R','Ω',6]],run:({V,R})=>{need(V);pos(R);return{res:[['Power P',f(V*V/R),'W'],['Current',f(V/R),'A']],formula:'P = V² ÷ R',steps:[`P = ${f(V)}² ÷ ${f(R)} = ${f(V*V)} ÷ ${f(R)} = <b>${f(V*V/R)} W</b>`],why:'Combine P = VI with I = V/R.',fig:figCirc('ohm',1,V/R)}}}]},
+ {id:'res',icon:'〰️',name:'Series & parallel resistors',vars:[
+  {name:'Series',in:[['L','Resistances (comma separated)','Ω','100, 220, 330','list'],['V','Supply voltage (optional)','V','9']],run:({L,V})=>{const r=L_(L);if(r.length<1||r.some(x=>x<=0))throw Error('Type resistances separated by commas, e.g. 100, 220, 330');const R=r.reduce((a,b)=>a+b,0),vv=parseFloat(V);const res=[['Total resistance',f(R),'Ω']];if(isFinite(vv)){const I=vv/R;res.push(['Current (same everywhere)',f(I*1000),'mA']);r.forEach((x,i)=>res.push([`Voltage drop on R${i+1}`,f(I*x),'V']))}
+   return{res,formula:'R = R₁ + R₂ + R₃ + …',steps:[`R = ${r.map(f).join(' + ')} = <b>${f(R)} Ω</b>`].concat(isFinite(vv)?[`I = V ÷ R = ${f(vv)} ÷ ${f(R)} = ${f(vv/R)} A`,`Each drop = I × Rₙ (they add up to ${f(vv)} V)`]:[]),why:'In series the current has only one path, so the resistances simply add up and the voltage is shared.',fig:figCirc('ser',r.length,isFinite(vv)?vv/R:1)}}},
+  {name:'Parallel',in:[['L','Resistances (comma separated)','Ω','100, 220, 330','list'],['V','Supply voltage (optional)','V','9']],run:({L,V})=>{const r=L_(L);if(r.length<1||r.some(x=>x<=0))throw Error('Type resistances separated by commas, e.g. 100, 220, 330');const inv=r.reduce((a,b)=>a+1/b,0),R=1/inv,vv=parseFloat(V);const res=[['Total resistance',f(R),'Ω']];if(isFinite(vv)){res.push(['Total current',f(vv/R*1000),'mA']);r.forEach((x,i)=>res.push([`Current through R${i+1}`,f(vv/x*1000),'mA']))}
+   return{res,formula:'1/R = 1/R₁ + 1/R₂ + 1/R₃ + …',steps:[`1/R = ${r.map(x=>'1/'+f(x)).join(' + ')} = ${fmtN(inv,6)}`,`R = 1 ÷ ${fmtN(inv,6)} = <b>${f(R)} Ω</b>`].concat(r.length===2?[`(Shortcut for two: R = R₁R₂ ÷ (R₁ + R₂) = ${f(r[0]*r[1])} ÷ ${f(r[0]+r[1])})`]:[]),why:'In parallel the current has several paths, so the total resistance is <b>smaller than the smallest</b> resistor. Every branch gets the full voltage.',fig:figCirc('par',r.length,isFinite(vv)?vv/R:1)}}},
+  {name:'Capacitors',in:[['L','Capacitances (comma separated)','µF','10, 22, 47','list']],run:({L})=>{const c=L_(L);if(c.length<1||c.some(x=>x<=0))throw Error('Type capacitances separated by commas, e.g. 10, 22');const P=c.reduce((a,b)=>a+b,0),S=1/c.reduce((a,b)=>a+1/b,0);return{res:[['In parallel',f(P),'µF'],['In series',f(S),'µF']],formula:'Parallel: C = C₁ + C₂ + … &nbsp; Series: 1/C = 1/C₁ + 1/C₂ + …',steps:[`Parallel: ${c.map(f).join(' + ')} = <b>${f(P)} µF</b>`,`Series: 1 ÷ (${c.map(x=>'1/'+f(x)).join(' + ')}) = <b>${f(S)} µF</b>`],why:'Capacitors combine the <b>opposite</b> way to resistors.',fig:figCirc('par',c.length,1)}}}]},
+ {id:'vd',icon:'📉',name:'Voltage drop in a cable',vars:[{name:'Single-phase / DC',in:[['V','Supply voltage','V',120],['I','Load current','A',15],['L','Cable length (one way)','m',30],['A','Wire cross-section','mm²',2.5],['M','Wire material','',0.0172,'sel',[['Copper',0.0172],['Aluminium',0.0282]]]],
+   run:({V,I,L,A,M})=>{pos(V,I,L,A);const rho=+M||0.0172,Rw=2*rho*L/A,Vd=I*Rw,p=Vd/V*100;return{res:[['Voltage drop',f(Vd),'V'],['Drop %',pct(p)],['Voltage at the load',f(V-Vd),'V'],['Wire resistance (both ways)',f(Rw),'Ω'],['Power lost in cable',f(I*I*Rw),'W']],
+   formula:'V_drop = 2 × ρ × L × I ÷ A',steps:[`Wire resistance = 2 × ${rho} × ${f(L)} ÷ ${f(A)} = ${f(Rw)} Ω (×2 for there and back)`,`V_drop = ${f(I)} A × ${f(Rw)} Ω = <b>${f(Vd)} V</b>`,`% drop = ${f(Vd)} ÷ ${f(V)} × 100 = <b>${pct(p)}</b> ${p>5?'⚠️ above 5% — use a thicker wire':p>3?'(above 3% — OK for most circuits but check local rules)':'✓ within the usual 3% guideline'}`],why:'Long or thin wires have resistance, so some voltage is “used up” before it reaches the device. ρ is the resistivity of the metal (Ω·mm²/m).',fig:figCirc('ser',1,I/10)}}}]},
+ {id:'div',icon:'➗',name:'Voltage divider',vars:[{name:'Vout',in:[['V','Input voltage','V',9],['R1','R1 (top)','Ω',10000],['R2','R2 (bottom)','Ω',4700]],run:({V,R1,R2})=>{need(V);pos(R1,R2);const o=V*R2/(R1+R2);return{res:[['Output voltage',f(o),'V'],['Divider current',f(V/(R1+R2)*1000),'mA']],formula:'V_out = V_in × R2 ÷ (R1 + R2)',steps:[`V_out = ${f(V)} × ${f(R2)} ÷ (${f(R1)} + ${f(R2)}) = <b>${f(o)} V</b>`],why:'Two series resistors share the voltage in proportion to their size.',fig:figCirc('ser',2,1)}}}]},
+ {id:'batt',icon:'🔋',name:'Current drain & battery life',vars:[
+  {name:'Battery life',in:[['C','Battery capacity','mAh',3000],['I','Average current drain','mA',150],['e','Usable efficiency','%',80]],run:({C,I,e})=>{pos(C,I,e);const h=C/I*e/100;return{res:[['Battery life',f(h),'hours'],['That is',f(h/24),'days'],['Without losses',f(C/I),'hours']],formula:'Life (h) = capacity (mAh) ÷ current (mA) × efficiency',steps:[`${f(C)} mAh ÷ ${f(I)} mA = ${f(C/I)} h`,`× ${f(e)}% usable = <b>${f(h)} hours</b>`],why:'mAh means “milliamps for one hour”. Real batteries never deliver all of it — 70–90% is typical.',fig:figBattery(Math.min(1,h/48))}}},
+  {name:'Total drain → capacity needed',in:[['L','Each device’s current','mA','20, 45, 120','list'],['h','Hours it must run','h',10],['e','Usable efficiency','%',80]],run:({L,h,e})=>{const d=L_(L);if(!d.length)throw Error('Type the currents separated by commas.');pos(h,e);const T=d.reduce((a,b)=>a+b,0),cap=T*h/(e/100);return{res:[['Total current drain',f(T),'mA'],['Capacity needed',f(cap),'mAh']],formula:'I_total = I₁ + I₂ + …; capacity = I_total × hours ÷ efficiency',steps:[`I_total = ${d.map(f).join(' + ')} = <b>${f(T)} mA</b>`,`Capacity = ${f(T)} × ${f(h)} ÷ ${f(e/100)} = <b>${f(cap)} mAh</b>`],why:'Devices on the same battery (in parallel) add their currents together.',fig:figBattery(.6)}}}]},
+ {id:'cost',icon:'🧾',name:'Energy use & cost',vars:[{name:'kWh & cost',in:[['P','Power','W',1500],['h','Hours per day','h',3],['d','Days','',30],['c','Price per kWh','$',0.16]],run:({P,h,d,c})=>{need(P,h,d,c);const kwh=P*h*d/1000;return{res:[['Energy used',f(kwh),'kWh'],['Cost',money(kwh*c)],['Cost per day',money(P*h/1000*c)]],formula:'kWh = W × hours ÷ 1000 &nbsp; cost = kWh × price',steps:[`kWh = ${f(P)} × ${f(h)} × ${f(d)} ÷ 1000 = <b>${f(kwh)} kWh</b>`,`Cost = ${f(kwh)} × $${c} = <b>${money(kwh*c)}</b>`],why:'Your power bill charges for energy in kilowatt-hours: 1 kWh = a 1000 W device running for 1 hour.',fig:figBars([['per day',P*h/1000*c,'#ffb020'],['period',kwh*c,'#ff7a59']])}}}]}],
+bus:[
+ {id:'pct',icon:'٪',name:'Percentages',vars:[
+  {name:'X% of Y',in:[['x','Percent X','%',15],['y','Of number Y','',240]],run:({x,y})=>{need(x,y);const r=x/100*y;return{res:[['Answer',f(r)]],formula:'X% of Y = (X ÷ 100) × Y',steps:[`${f(x)} ÷ 100 = ${f(x/100)}`,`${f(x/100)} × ${f(y)} = <b>${f(r)}</b>`],why:'Percent means “out of 100”.',fig:figPie(x)}}},
+  {name:'X is what % of Y',in:[['x','Part X','',45],['y','Whole Y','',180]],run:({x,y})=>{need(x);pos(y);const p=x/y*100;return{res:[['Percentage',pct(p)]],formula:'% = (X ÷ Y) × 100',steps:[`${f(x)} ÷ ${f(y)} = ${f(x/y)}`,`× 100 = <b>${pct(p)}</b>`],why:'Divide the part by the whole, then multiply by 100.',fig:figPie(p)}}},
+  {name:'% change',in:[['a','Old value','',80],['b','New value','',100]],run:({a,b})=>{need(b);if(!a)throw Error('Old value cannot be 0.');const p=(b-a)/Math.abs(a)*100;return{res:[['Change',(p>=0?'+':'')+pct(p)],['Difference',f(b-a)]],formula:'% change = (new − old) ÷ old × 100',steps:[`${f(b)} − ${f(a)} = ${f(b-a)}`,`${f(b-a)} ÷ ${f(a)} × 100 = <b>${pct(p)}</b> ${p>=0?'increase':'decrease'}`],why:'Always divide by the <b>original</b> (old) value.',fig:figBars([['old',a,'#9aa3b2'],['new',b,'#3ccf8e']])}}},
+  {name:'Increase / decrease by %',in:[['y','Number','',50],['x','Percent (use − to decrease)','%',20]],run:({y,x})=>{need(x,y);const r=y*(1+x/100);return{res:[['Result',f(r)],['Change',f(r-y)]],formula:'New = number × (1 + % ÷ 100)',steps:[`Multiplier = 1 + ${f(x)} ÷ 100 = ${f(1+x/100)}`,`${f(y)} × ${f(1+x/100)} = <b>${f(r)}</b>`],why:'Increasing by 20% is the same as multiplying by 1.20.',fig:figBars([['before',y,'#9aa3b2'],['after',r,'#3ccf8e']])}}}]},
+ {id:'profit',icon:'💰',name:'Profit, margin & markup',vars:[
+  {name:'From cost & price',in:[['c','Cost per item','$',40],['p','Selling price','$',65],['q','Quantity sold','',100]],run:({c,p,q})=>{need(c,p,q);if(!p)throw Error('Selling price cannot be 0.');const pr=p-c;return{res:[['Total profit',money(pr*q)],['Profit per item',money(pr)],['Profit margin',pct(pr/p*100)],['Markup',c?pct(pr/c*100):'—'],['Revenue',money(p*q)]],formula:'Profit = price − cost &nbsp; Margin = profit ÷ price &nbsp; Markup = profit ÷ cost',steps:[`Profit per item = ${money(p)} − ${money(c)} = <b>${money(pr)}</b>`,`Total profit = ${money(pr)} × ${f(q)} = <b>${money(pr*q)}</b>`,`Margin = ${money(pr)} ÷ ${money(p)} × 100 = <b>${pct(pr/p*100)}</b>`,c?`Markup = ${money(pr)} ÷ ${money(c)} × 100 = <b>${pct(pr/c*100)}</b>`:''].filter(Boolean),why:'<b>Margin</b> compares profit to the selling price; <b>markup</b> compares it to the cost. A 50% markup is only a 33% margin!',fig:figBars([['cost',c*q,'#ff7a59'],['revenue',p*q,'#5b9dff'],['profit',pr*q,'#3ccf8e']])}}},
+  {name:'Price from markup %',in:[['c','Cost','$',40],['m','Markup','%',50]],run:({c,m})=>{need(c,m);const p=c*(1+m/100);return{res:[['Selling price',money(p)],['Profit per item',money(p-c)],['Margin',pct((p-c)/p*100)]],formula:'Price = cost × (1 + markup ÷ 100)',steps:[`${money(c)} × ${f(1+m/100)} = <b>${money(p)}</b>`],why:'Markup is added on top of the cost.',fig:figBars([['cost',c,'#ff7a59'],['price',p,'#3ccf8e']])}}},
+  {name:'Price for a target margin',in:[['c','Cost','$',40],['m','Desired margin','%',30]],run:({c,m})=>{need(c,m);if(m>=100)throw Error('Margin must be below 100%.');const p=c/(1-m/100);return{res:[['Selling price',money(p)],['Profit per item',money(p-c)],['Markup',pct((p-c)/c*100)]],formula:'Price = cost ÷ (1 − margin ÷ 100)',steps:[`${money(c)} ÷ (1 − ${f(m/100)}) = ${money(c)} ÷ ${f(1-m/100)} = <b>${money(p)}</b>`],why:'Margin is a share of the price, so you divide by what is left after the margin.',fig:figBars([['cost',c,'#ff7a59'],['price',p,'#3ccf8e']])}}}]},
+ {id:'disc',icon:'🏷️',name:'Discount & sales tax',vars:[{name:'Sale price',in:[['p','Original price','$',80],['d','Discount','%',25],['t','Sales tax','%',8.25]],run:({p,d,t})=>{need(p,d,t);const sale=p*(1-d/100),tax=sale*t/100;return{res:[['You pay',money(sale+tax)],['Price after discount',money(sale)],['You save',money(p-sale)],['Tax',money(tax)]],formula:'Sale = price × (1 − d%) &nbsp; Total = sale × (1 + tax%)',steps:[`Discount = ${money(p)} × ${f(d)}% = ${money(p*d/100)}`,`Sale price = ${money(p)} − ${money(p*d/100)} = ${money(sale)}`,`Tax = ${money(sale)} × ${f(t)}% = ${money(tax)}`,`Total = <b>${money(sale+tax)}</b>`],why:'Tax is usually charged on the price <b>after</b> the discount.',fig:figBars([['original',p,'#9aa3b2'],['sale',sale,'#3ccf8e'],['+tax',sale+tax,'#5b9dff']])}}}]},
+ {id:'int',icon:'🏦',name:'Interest',vars:[
+  {name:'Simple interest',in:[['P','Principal','$',1000],['r','Rate per year','%',5],['t','Years','',3]],run:({P,r,t})=>{need(P,r,t);const I=P*r/100*t;return{res:[['Interest',money(I)],['Total amount',money(P+I)]],formula:'I = P × r × t',steps:[`I = ${money(P)} × ${f(r/100)} × ${f(t)} = <b>${money(I)}</b>`,`Total = ${money(P)} + ${money(I)} = <b>${money(P+I)}</b>`],why:'Simple interest is earned only on the original amount.',fig:figBars([['principal',P,'#9aa3b2'],['interest',I,'#3ccf8e']])}}},
+  {name:'Compound interest',in:[['P','Principal','$',1000],['r','Rate per year','%',5],['n','Times compounded per year','',12],['t','Years','',10]],run:({P,r,n,t})=>{need(P,r,t);pos(n);const A=P*Math.pow(1+r/100/n,n*t);return{res:[['Final amount',money(A)],['Interest earned',money(A-P)]],formula:'A = P (1 + r/n)^(n·t)',steps:[`r/n = ${f(r/100)} ÷ ${f(n)} = ${fmtN(r/100/n,6)}`,`n·t = ${f(n*t)}`,`A = ${money(P)} × (1 + ${fmtN(r/100/n,6)})^${f(n*t)} = <b>${money(A)}</b>`],why:'Compound interest earns interest on the interest too, so it grows faster over time.',fig:figBars([['start',P,'#9aa3b2'],['after '+f(t)+' yr',A,'#3ccf8e']])}}},
+  {name:'Loan payment',in:[['P','Loan amount','$',20000],['r','Interest rate per year','%',7],['y','Years','',5]],run:({P,r,y})=>{pos(P,y);need(r);const n=Math.round(y*12),i=r/100/12,M=i?P*i/(1-Math.pow(1+i,-n)):P/n;return{res:[['Monthly payment',money(M)],['Total paid',money(M*n)],['Total interest',money(M*n-P)]],formula:'M = P × i ÷ (1 − (1 + i)^−n), i = monthly rate',steps:[`i = ${f(r)}% ÷ 12 = ${fmtN(i,6)}; n = ${n} payments`,`M = ${money(P)} × ${fmtN(i,6)} ÷ (1 − (1 + ${fmtN(i,6)})^−${n}) = <b>${money(M)}</b>`],why:'Each payment covers that month’s interest plus part of the loan.',fig:figBars([['loan',P,'#9aa3b2'],['interest',M*n-P,'#ff7a59'],['total',M*n,'#5b9dff']])}}}]},
+ {id:'be',icon:'⚖️',name:'Break-even point',vars:[{name:'Units to break even',in:[['F','Fixed costs (rent, etc.)','$',5000],['p','Price per unit','$',25],['v','Variable cost per unit','$',15]],run:({F,p,v})=>{need(F,p,v);if(p<=v)throw Error('The price must be higher than the variable cost per unit.');const u=F/(p-v);return{res:[['Break-even units',f(Math.ceil(u)),'units'],['Break-even sales',money(Math.ceil(u)*p)],['Contribution per unit',money(p-v)]],formula:'Units = fixed costs ÷ (price − variable cost)',steps:[`Contribution = ${money(p)} − ${money(v)} = ${money(p-v)}`,`Units = ${money(F)} ÷ ${money(p-v)} = ${f(u)} → <b>${f(Math.ceil(u))} units</b>`],why:'Each sale “contributes” price − variable cost toward the fixed costs. After the break-even point, every sale is profit.',fig:figBars([['fixed',F,'#ff7a59'],['contrib.×units',(p-v)*Math.ceil(u),'#3ccf8e']])}}}]},
+ {id:'tip',icon:'🍽️',name:'Tip & bill split',vars:[{name:'Split the bill',in:[['b','Bill','$',84.5],['t','Tip','%',18],['n','People','',4]],run:({b,t,n})=>{need(b,t);pos(n);const tip=b*t/100,tot=b+tip;return{res:[['Each person pays',money(tot/n)],['Tip',money(tip)],['Total',money(tot)]],formula:'Each = (bill + bill × tip%) ÷ people',steps:[`Tip = ${money(b)} × ${f(t)}% = ${money(tip)}`,`Total = ${money(tot)}`,`Each = ${money(tot)} ÷ ${f(n)} = <b>${money(tot/n)}</b>`],why:'Work out the tip on the bill, add it, then share equally.',fig:figPie(100/n)}}}]}]
+};
+const CATN={geo:'📐 Geometry',phy:'🚀 Physics',ele:'⚡ Electrical',bus:'💼 Business'};
+let sel=store.get('sc_sel',{geo:0,phy:0,ele:0,bus:0}),selV=store.get('sc_selv',{}),vals={};
+function renderCat(cat){const list=CALCS[cat];if(sel[cat]>=list.length)sel[cat]=0;const calc=list[sel[cat]],vi=Math.min(selV[calc.id]||0,calc.vars.length-1),v=calc.vars[vi];
+  cvw.innerHTML=`<div class="picker" id="pick">${list.map((c,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===sel[cat]}" type="button"><span>${c.icon}</span>${c.name}</button>`).join('')}</div>
+  <div class="cgrid"><section class="card"><h2>${calc.icon} ${calc.name}</h2>${calc.vars.length>1?`<div class="vars" id="vars">${calc.vars.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===vi}">${x.name}</button>`).join('')}</div>`:''}
+   ${cat==='geo'?`<div class="fld"><label for="gu">Units</label><select id="gu">${['cm','m','in','ft'].map(u=>`<option ${u===gU?'selected':''}>${u}</option>`).join('')}</select></div>`:''}
+   ${v.note?`<p style="margin:0 0 6px;color:#9aa3b2;font:600 13px system-ui">${v.note}</p>`:''}
+   <form id="frm" autocomplete="off" onsubmit="return false">${v.in.map(([k,lab,u,def,type,opts])=>{const key=calc.id+'.'+vi+'.'+k,val=vals[key]!=null?vals[key]:def;const unit=u==='u'?U():u;
+     return type==='sel'?`<div class="fld"><label for="f_${k}">${lab}</label><select id="f_${k}" data-k="${k}">${opts.map(o=>`<option value="${o[1]}" ${String(o[1])===String(val)?'selected':''}>${o[0]}</option>`).join('')}</select><span class="u"></span></div>`
+     :`<div class="fld"><label for="f_${k}">${lab}</label><input id="f_${k}" data-k="${k}" ${type==='list'?'inputmode="text"':'inputmode="decimal"'} value="${escH(String(val))}"><span class="u">${unit}</span>${type==='list'?'<small>Separate values with commas</small>':''}</div>`}).join('')}</form>
+   <div class="btnrow" style="margin-top:10px"><button class="btn gold" id="go" type="button">= Calculate</button><button class="btn" id="rs" type="button">↺ Example values</button></div></section>
+  <section class="card" id="outC"><h2>✅ Answer</h2><div class="res" id="res"></div><div class="fig" id="fig"></div></section>
+  <section class="card steps" id="stC"><h2>📘 Formula &amp; solution</h2><div class="formula" id="fml"></div><h3>Step by step</h3><ol class="stepl" id="stp"></ol><h3>Why it works</h3><div class="why" id="why"></div></section></div>`;
+  $('#pick').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;sel[cat]=+b.dataset.i;store.set('sc_sel',sel);renderCat(cat);setStatus(list[sel[cat]].icon+' '+list[sel[cat]].name)};
+  const vb=$('#vars');if(vb)vb.onclick=e=>{const b=e.target.closest('button');if(!b)return;selV[calc.id]=+b.dataset.i;store.set('sc_selv',selV);renderCat(cat)};
+  const gu=$('#gu');if(gu)gu.onchange=()=>{gU=gu.value;store.set('sc_unit',gU);renderCat(cat)};
+  const read=()=>{const o={};cvw.querySelectorAll('#frm [data-k]').forEach(el=>{const k=el.dataset.k;vals[calc.id+'.'+vi+'.'+k]=el.value;const spec=v.in.find(s=>s[0]===k);o[k]=spec[4]==='list'||spec[4]==='sel'?el.value:parseFloat(String(el.value).replace(/,/g,'').replace('−','-'))});return o};
+  const run=(anim)=>{let r;try{r=v.run(read())}catch(err){$('#res').innerHTML=`<div class="err">⚠️ ${err.message}</div>`;$('#fig').innerHTML='';$('#fml').innerHTML=v.formulaStatic||'';$('#stp').innerHTML='';$('#why').innerHTML='Fix the highlighted values to see the solution.';return}
+    $('#res').innerHTML=r.res.map(([l,val,u])=>`<div class="rrow"><span>${l}</span><b data-v="${escH(String(val))}">${escH(String(val))}${u?`<small>${u}</small>`:''}</b></div>`).join('');
+    $('#fml').innerHTML=r.formula;$('#stp').innerHTML=r.steps.map((s,i)=>`<li style="animation-delay:${i*.12}s">${s}</li>`).join('');$('#why').innerHTML=r.why;
+    if(anim||$('#fig').dataset.k!==calc.id+vi){$('#fig').innerHTML=r.fig||'';$('#fig').dataset.k=calc.id+vi}
+    if(anim){const card=$('#outC');card.style.animation='none';void card.offsetWidth;card.style.animation='';countUp()}};
+  let tm;cvw.querySelectorAll('#frm [data-k]').forEach(el=>el.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>run(false),200)}));
+  cvw.querySelectorAll('#frm input').forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();run(true)}}));
+  $('#go').onclick=()=>run(true);$('#rs').onclick=()=>{v.in.forEach(s=>delete vals[calc.id+'.'+vi+'.'+s[0]]);renderCat(cat)};
+  run(true)}
+function countUp(){cvw.querySelectorAll('.rrow b[data-v]').forEach(b=>{const txt=b.dataset.v,m=txt.match(/^([−\-$]*)([\d,]+(?:\.\d+)?)(%?)$/);if(!m)return;const target=parseFloat(m[2].replace(/,/g,'')),dec=(m[2].split('.')[1]||'').length,unit=b.querySelector('small')?b.querySelector('small').outerHTML:'';const t0=performance.now();
+  const step=t=>{const k=Math.min(1,(t-t0)/600),e=1-Math.pow(1-k,3),v=target*e;b.innerHTML=m[1]+v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+m[3]+unit;if(k<1)requestAnimationFrame(step);else b.innerHTML=escH(txt)+unit};requestAnimationFrame(step)})}
+/* =================== MODES =================== */
+let mode='sci';
+function setMode(m){mode=m;cvw.dataset.cat=m;cvw.scrollTop=0;if(m==='sci'){renderSci();setStatus('Scientific calculator · '+(angleMode==='DEG'?'degrees':'radians'))}else{renderCat(m);const c=CALCS[m][sel[m]||0];setStatus(CATN[m]+' · '+c.name)}}
+setModes(setMode);
+function newGame(){if(mode==='sci'){expr='';justEval=false;upd()}else{vals={};renderCat(mode)}}
+const nb=$('#newBtn');if(nb)nb.textContent='Clear';
+setMode('sci');
+</script>
+</body>
+</html>

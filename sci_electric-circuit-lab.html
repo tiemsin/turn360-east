@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Circuit Bench is a free virtual electronics workbench. Build series and parallel circuits with batteries, bulbs, switches, ammeters and voltmeters and watch the current flow.">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brinkley-EAST">
+<meta property="og:title" content="Circuit Bench — Brinkley-EAST">
+<meta property="og:description" content="Build circuits with batteries, bulbs and switches and watch the current flow.">
+<meta property="og:url" content="https://jlt67x.com/com3Electric_Circuit.html">
+<meta property="og:image" content="https://jlt67x.com/com3Electric_Circuit.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Brinkley-EAST educational resource -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Circuit Bench — Free Interactive Science Tool | Brinkley-EAST</title>
+<style>
+/* Layout: parts toolbox left, open blue bench centre, display controls right, black title bar below.
+   One deliberate bright look, suited to projection. */
+:root{color-scheme:light;--sky:#a9ccf5;--card:#fdfbf1;--edge:#1c1c1c;--text:#111;--yellow:#ffd53d;--orange:#f7941d;--blue:#1f5fbf;--bar:#000;--bartext:#fff;--muted:#555;--bad:#c4121f}
+html,body{height:100%}
+*{box-sizing:border-box}
+body{background:var(--sky);color:var(--text);font:15px/1.35 Arial,Helvetica,sans-serif}
+.app{height:100%;display:flex;flex-direction:column}
+main{flex:1;min-height:0;display:flex;gap:10px;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.card{background:var(--card);border:1.5px solid var(--edge);border-radius:10px}
+aside{width:112px;flex:none;overflow-y:auto;padding:6px;display:flex;flex-direction:column;gap:2px;align-self:flex-start;max-height:100%}
+.part{background:none;border:2px solid transparent;border-radius:8px;padding:3px 0;display:flex;flex-direction:column;align-items:center;flex:none;touch-action:none;cursor:grab;user-select:none;font:13px Arial,Helvetica,sans-serif;color:var(--text)}
+.part:hover{border-color:var(--orange)}
+.part svg{width:84px;height:40px;pointer-events:none;overflow:visible}
+@media (min-width:761px) and (max-height:820px){.part{padding:1px 0;font-size:12px}.part svg{height:31px}}
+.benchwrap{position:relative;flex:1;min-width:0;min-height:260px}
+#bench{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none}
+#status{position:absolute;top:0;left:0;right:0;margin:auto;width:fit-content;max-width:100%;padding:6px 14px;font-weight:bold;text-align:center;pointer-events:none}
+#status.live{background:var(--yellow)}
+#status.short{background:var(--bad);color:#fff}
+#inspector{position:absolute;left:0;right:0;bottom:50px;margin:auto;width:fit-content;max-width:100%;padding:7px 12px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center}
+.zoom{position:absolute;right:0;bottom:0;display:flex;gap:6px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.help{font-size:13.5px}
+.help summary{font-weight:bold;cursor:pointer;list-style:none}
+.help summary::-webkit-details-marker{display:none}
+.help summary::before{content:"▸ ";color:var(--blue)}
+.help[open] summary::before{content:"▾ "}
+.help ol{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+#tip{display:inline-block;transition:opacity .4s}
+#tip.fade{opacity:0}
+@keyframes alarm{0%,100%{opacity:1}50%{opacity:.25}}
+.alarm{animation:alarm .6s infinite}
+#status.short{animation:alarm 1s infinite}
+@media (prefers-reduced-motion:reduce){.alarm,#status.short{animation:none}}
+.side{width:190px;flex:none;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+.side .card{padding:10px;display:flex;flex-direction:column;gap:7px}
+label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.indent{padding-left:22px;display:flex;flex-direction:column;gap:5px}
+input[type=checkbox],input[type=radio]{width:16px;height:16px;margin:0;accent-color:var(--blue)}
+input[type=range]{accent-color:var(--blue)}
+button,select{font:bold 14px Arial,Helvetica,sans-serif;color:var(--text);border:1.5px solid var(--edge);border-radius:7px;padding:6px 11px;cursor:pointer;background:linear-gradient(#fff,#d9d9d9)}
+.yellow{background:linear-gradient(#ffe680,#f5c000)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#clear{margin-top:auto;align-self:flex-end;min-width:54px;height:54px;border-radius:99px;background:linear-gradient(#ffb44a,#ee7d00);font-size:24px;flex:none}
+#clear.armed{font-size:14px}
+footer{background:var(--bar);color:var(--bartext);font-weight:bold;text-align:right;padding-block:7px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.num{font-variant-numeric:tabular-nums}
+.ghost{position:fixed;pointer-events:none;z-index:20;transform:translate(-50%,-50%)}
+.ghost svg{width:120px;height:70px;overflow:visible}
+.lbl{fill:var(--text);font-size:13px;text-anchor:middle;font-weight:bold}
+.rd{fill:var(--text);font-size:12px;text-anchor:middle}
+.move{cursor:move}
+@media (max-width:760px){
+  html,body{height:auto}
+  main{flex-direction:column}
+  aside{width:100%;align-self:stretch;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
+  .part svg{width:100%;height:36px}
+  .benchwrap{flex:none;height:480px}
+  .side{width:100%;overflow:visible}
+}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Circuit Bench — Free Interactive Science Tool | Brinkley-EAST",
+  "description": "Circuit Bench is a free virtual electronics workbench. Build series and parallel circuits with batteries, bulbs, switches, ammeters and voltmeters and watch the current flow.",
+  "url": "https://jlt67x.com/com3Electric_Circuit.html",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Brinkley-EAST",
+    "url": "https://jlt67x.com/"
+  },
+  "learningResourceType": "Interactive educational tool"
+}
+</script>
+</head>
+<body>
+<div class="app">
+<main>
+  <h1 class="sr-only">Circuit Bench — Interactive Circuit Simulator</h1>
+  <aside class="card" id="palette" aria-label="Circuit parts"></aside>
+  <div class="benchwrap">
+    <svg id="bench" aria-label="Work area">
+      <defs>
+        <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".5" stop-color="#b5b8bc"/><stop offset="1" stop-color="#6d7075"/></linearGradient>
+        <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#777"/><stop offset=".4" stop-color="#333"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient>
+        <linearGradient id="copper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd0a0"/><stop offset=".45" stop-color="#d9782e"/><stop offset="1" stop-color="#8a4515"/></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#fff7a0"/><stop offset=".5" stop-color="#ffe24a" stop-opacity=".7"/><stop offset="1" stop-color="#ffe24a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="glass" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#dfeefa" stop-opacity=".55"/></radialGradient>
+      </defs>
+      <g id="world"></g>
+    </svg>
+    <div id="status" class="card" role="status"></div>
+    <div id="inspector" class="card" hidden></div>
+    <div class="zoom"><button id="zin" aria-label="Zoom in">＋</button><button id="zout" aria-label="Zoom out">－</button><button id="zfit">Fit</button></div>
+  </div>
+  <div class="side">
+    <div class="card">
+      <label><input type="checkbox" id="flowChk" checked>Show current</label>
+      <div class="indent">
+        <label><input type="radio" name="flow" id="elecChk" checked>Electrons</label>
+        <label><input type="radio" name="flow" id="convChk">Conventional</label>
+      </div>
+      <label><input type="checkbox" id="lblChk" checked>Labels</label>
+      <label><input type="checkbox" id="readChk">Values</label>
+    </div>
+    <select id="example" aria-label="Load an example circuit">
+      <option value="">Examples…</option>
+      <option value="simple">Simple circuit</option>
+      <option value="series">Series circuit</option>
+      <option value="pbulbs">Parallel bulbs</option>
+      <option value="parallel">Parallel appliances</option>
+      <option value="meters">Measuring with meters</option>
+      <option value="noswitch">Bulb without a switch</option>
+      <option value="short">Short circuit (what not to do)</option>
+    </select>
+    <details class="card help" id="help">
+      <summary>How to build</summary>
+      <ol>
+        <li>Drag a part from the toolbox onto the bench (or tap it).</li>
+        <li>Pull from a metal end to draw a wire. Drop it on another end to connect.</li>
+        <li>Tap a switch to turn it on or off.</li>
+        <li>Tap any part to change it, rotate it (R) or delete it.</li>
+        <li>An <b>ammeter</b> goes <i>in line</i>; a <b>voltmeter</b> goes <i>across</i> a part.</li>
+        <li>Scroll or pinch to zoom; drag empty space to move around.</li>
+      </ol>
+    </details>
+    <button id="undo" class="yellow">↶ Undo</button>
+    <button id="clear" aria-label="Clear everything" title="Clear everything">↻</button>
+  </div>
+</main>
+<footer>Circuit Bench · <span id="tip" aria-live="off">Tip: pull from a metal end to draw a wire.</span></footer>
+</div>
+
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const bench=$("bench"), world=$("world"), inspector=$("inspector");
+const GRID=10, SNAP=18, snap=v=>Math.round(v/GRID)*GRID;
+const WIRES={Copper:"#c96f2a",Red:"#d3202f",Black:"#2b2b2b",Blue:"#1f5fbf",Green:"#1f8a4c"};
+const PARTS={
+  wire:{name:"Wire"},
+  battery:{name:"Battery",V:12},
+  switch:{name:"Switch"},
+  bulb:{name:"Light bulb",R:30},
+  resistor:{name:"Resistor",R:20},
+  fan:{name:"Fan",R:40,min:2},
+  tv:{name:"TV",R:60,min:5},
+  heater:{name:"Heater",R:20},
+  ammeter:{name:"Ammeter"},
+  voltmeter:{name:"Voltmeter"}
+};
+const METER_G={ammeter:100,voltmeter:1e-6}; /* ideal-ish meters: ammeter ≈ wire, voltmeter ≈ open */
+const LOADS=["bulb","fan","tv","heater"];
+const empty=()=>({comps:[],wires:[],next:1});
+let S=empty(), sim={comp:{},wire:{},short:false};
+let sel=null, drag=null, history=[], lastTap={t:0,k:""};
+let view={s:1,x:0,y:0};
+const anim={angle:{},offset:{},needle:{},t:0};
+let autoFit=true; /* re-fit on resize until the person zooms or pans themselves */
+
+/* ---------- model: parts and wires are fully independent.
+   Two things are connected only while their ends sit on the same point. ---------- */
+const comp=id=>S.comps.find(c=>c.id===id);
+const wire=id=>S.wires.find(w=>w.id===id);
+const key=p=>p.x+","+p.y;
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function addComp(type,x,y,extra){
+  const c=Object.assign({id:"c"+S.next++,type,x:snap(x),y:snap(y),rot:0},extra||{});
+  if(type==="battery"&&c.V==null)c.V=PARTS.battery.V;
+  if(PARTS[type].R&&c.R==null)c.R=PARTS[type].R;
+  if(type==="switch"&&c.closed==null)c.closed=false;
+  S.comps.push(c);return c;
+}
+function addWire(pts){
+  const w={id:"w"+S.next++,p:pts.map(q=>({x:q.x,y:q.y})),color:"Copper"};
+  S.wires.push(w);return w;
+}
+/* terminal 0 is the left side (battery +), terminal 1 the right side, before rotation */
+function terms(c){
+  const a=c.rot*Math.PI/180, dx=Math.round(Math.cos(a))*50, dy=Math.round(Math.sin(a))*50;
+  return[{x:c.x-dx,y:c.y-dy},{x:c.x+dx,y:c.y+dy}];
+}
+const ends=w=>[w.p[0],w.p[w.p.length-1]];
+/* every connection point on the bench, leaving out the item being moved */
+function targets(skipId,skipPoint){
+  const out=[];
+  S.comps.forEach(c=>{if(c.id!==skipId)out.push(...terms(c));});
+  S.wires.forEach(w=>{if(w.id!==skipId)ends(w).forEach(p=>{if(p!==skipPoint)out.push(p);});});
+  return out;
+}
+function nearest(p,list,r){
+  let best=null,d=r;
+  list.forEach(q=>{const k=dist(p,q);if(k<=d){d=k;best=q;}});
+  return best;
+}
+/* smallest shift that makes one of "mine" land on another connection point */
+function snapShift(mine,others){
+  let best=null,d=SNAP;
+  mine.forEach(p=>others.forEach(q=>{const k=dist(p,q);if(k<=d){d=k;best={x:q.x-p.x,y:q.y-p.y};}}));
+  return best;
+}
+function joins(){
+  const n={};
+  [...S.comps.flatMap(terms),...S.wires.flatMap(ends)].forEach(p=>n[key(p)]=(n[key(p)]||0)+1);
+  return n;
+}
+
+/* ---------- simulation: nodal analysis ---------- */
+function solve(){
+  const idx={};let n=0;
+  const node=p=>{const k=key(p);if(!(k in idx))idx[k]=n++;return idx[k];};
+  const cn=S.comps.map(c=>terms(c).map(node)), wn=S.wires.map(w=>ends(w).map(node));
+  const G=Array.from({length:n},()=>new Float64Array(n+1));
+  for(let i=0;i<n;i++)G[i][i]=1e-9;
+  const link=(i,j,g)=>{G[i][i]+=g;G[j][j]+=g;G[i][j]-=g;G[j][i]-=g;};
+  const WG=100, BR=0.2;
+  wn.forEach(([i,j])=>link(i,j,WG));
+  S.comps.forEach((c,k)=>{
+    const [i,j]=cn[k];
+    if(c.type==="battery"){link(i,j,1/BR);G[i][n]+=c.V/BR;G[j][n]-=c.V/BR;}
+    else if(c.type==="switch"){if(c.closed)link(i,j,100);}
+    else if(METER_G[c.type])link(i,j,METER_G[c.type]);
+    else link(i,j,1/c.R);
+  });
+  for(let k=0;k<n;k++){
+    let p=k;for(let r=k+1;r<n;r++)if(Math.abs(G[r][k])>Math.abs(G[p][k]))p=r;
+    [G[k],G[p]]=[G[p],G[k]];
+    for(let r=k+1;r<n;r++){const f=G[r][k]/G[k][k];if(f)for(let m=k;m<=n;m++)G[r][m]-=f*G[k][m];}
+  }
+  const v=new Float64Array(n);
+  for(let k=n-1;k>=0;k--){let s=G[k][n];for(let m=k+1;m<n;m++)s-=G[k][m]*v[m];v[k]=s/G[k][k];}
+  sim={comp:{},wire:{},short:false};
+  S.wires.forEach((w,k)=>sim.wire[w.id]=(v[wn[k][0]]-v[wn[k][1]])*WG);
+  S.comps.forEach((c,k)=>{
+    const dv=v[cn[k][0]]-v[cn[k][1]];
+    let I;
+    if(c.type==="battery"){I=(c.V-dv)/BR;if(Math.abs(I)>8)sim.short=true;}
+    else if(c.type==="switch")I=c.closed?dv*100:0;
+    else if(METER_G[c.type])I=dv*METER_G[c.type];
+    else I=dv/c.R;
+    const V=Math.abs(dv);I=Math.abs(I);
+    const on=LOADS.includes(c.type)&&I>0.005&&V>=(PARTS[c.type].min||0.3);
+    sim.comp[c.id]={V,I,P:V*I,on};
+  });
+}
+
+/* ---------- artwork ---------- */
+function art(c,r){
+  const on=r&&r.on, level=on?Math.min(1,r.V/12):0, rot=c.rot||0;
+  const turn=s=>`<g transform="rotate(${rot})">${s}</g>`;
+  const post=x=>`<circle cx="${x}" cy="0" r="6" fill="url(#metal)" stroke="#222"/>`;
+  const lead=`<path d="M-50 0H50" stroke="#222" stroke-width="9"/><path d="M-50 0H50" stroke="url(#metal)" stroke-width="6"/>`;
+  const leads=turn(lead);
+  switch(c.type){
+    case"wire":return`<path d="M-45 0H45" stroke="#6b3410" stroke-width="11" stroke-linecap="round"/><path d="M-45 0H45" stroke="#d9782e" stroke-width="8" stroke-linecap="round"/>`;
+    case"battery":return turn(`${lead}${r&&r.I>8?`<rect class="alarm" x="-46" y="-26" width="92" height="52" rx="9" fill="#ff3b30" fill-opacity=".35" stroke="#c4121f" stroke-width="3"/>`:""}<rect x="-38" y="-18" width="70" height="36" rx="5" fill="url(#dark)" stroke="#000"/><rect x="-38" y="-18" width="26" height="36" rx="5" fill="url(#copper)" stroke="#000"/><rect x="32" y="-8" width="7" height="16" rx="2" fill="url(#metal)" stroke="#222"/><g transform="translate(-25 0) rotate(${-rot})"><path d="M-6 0h12M0-6v12" stroke="#000" stroke-width="3"/></g><g transform="translate(16 0) rotate(${-rot})"><path d="M-6 0h12" stroke="#fff" stroke-width="3"/></g>`);
+    case"switch":return turn(`<rect x="-42" y="-8" width="84" height="22" rx="5" fill="#d9b27c" stroke="#5a3d17"/>${post(-22)}${post(22)}<path d="M-50 0H-22M22 0H50" stroke="url(#metal)" stroke-width="7"/><g transform="translate(-22 0) rotate(${c.closed?0:-35})"><path d="M0 0H44" stroke="#222" stroke-width="9" stroke-linecap="round"/><path d="M0 0H44" stroke="url(#copper)" stroke-width="6" stroke-linecap="round"/><rect x="24" y="-9" width="14" height="9" rx="3" fill="#c4121f"/></g><circle cx="-22" r="4" fill="#444"/>`);
+    case"resistor":return turn(`${lead}<rect x="-32" y="-13" width="64" height="26" rx="11" fill="#e8cfa0" stroke="#5a3d17"/><path d="M-18-13v26M-6-13v26M6-13v26" stroke="#7a3b10" stroke-width="5"/><path d="M20-13v26" stroke="#c9a227" stroke-width="5"/>`);
+    case"bulb":return leads+(on?`<circle cy="-14" r="${40+34*level}" fill="url(#glow)" opacity="${0.35+0.65*level}"/><g stroke="#f5b800" stroke-width="3" stroke-linecap="round" opacity="${0.3+0.7*level}">${[-90,-50,-10,190,230].map(a=>`<path transform="translate(0 -16) rotate(${a})" d="M30 0h${6+14*level}"/>`).join("")}</g>`:"")+
+      `<path d="M-9 4C-12-8-23-10-23-23A23 23 0 0 1 23-23C23-10 12-8 9 4Z" fill="${on?"#fff59a":"url(#glass)"}" fill-opacity="${on?0.45+0.55*level:1}" stroke="#333" stroke-width="1.5"/><path d="M-6 4L-9-18L-4-14L0-20L4-14L9-18L6 4" fill="none" stroke="${on?"#ff8a00":"#444"}" stroke-width="2"/><rect x="-11" y="3" width="22" height="18" rx="2" fill="url(#metal)" stroke="#222"/><path d="M-11 9l22-3M-11 15l22-3" stroke="#555" stroke-width="1.5"/><path d="M-5 21h10l-2 5h-6Z" fill="#222"/>`;
+    case"fan":return leads+`<circle r="31" fill="#eef2f6" stroke="#222" stroke-width="2"/><g class="blades" data-id="${c.id||""}" transform="rotate(${anim.angle[c.id]||0})">${[0,120,240].map(a=>`<path transform="rotate(${a})" d="M0 0C-14-9-13-27 2-28C15-26 12-9 0 0Z" fill="#2f78d0" stroke="#0d3d75"/>`).join("")}</g><circle r="6" fill="url(#metal)" stroke="#222"/><circle r="22" fill="none" stroke="#777" opacity=".5"/>`;
+    case"tv":return leads+`<path d="M-8-27L-19-39M8-27L19-39M-22 26l-4 7M22 26l4 7" stroke="#222" stroke-width="3"/><rect x="-36" y="-28" width="72" height="55" rx="7" fill="url(#dark)" stroke="#000"/><rect x="-30" y="-22" width="60" height="43" rx="4" fill="${on?"#7fd0f5":"#23333a"}"/>`+
+      (on?`<circle class="sun" cx="13" cy="-9" r="7" fill="#ffd23f"/><path d="M-30 21V8Q-15-7 0 10Q15 0 30 8V21Z" fill="#3d9b57"/>`:`<path d="M-24-4l14-14" stroke="#fff" stroke-width="3" opacity=".25"/>`);
+    case"ammeter":case"voltmeter":{
+      const amm=c.type==="ammeter", val=r?(amm?r.I:r.V):0, full=amm?2:24;
+      const target=Math.max(-55,Math.min(55,-55+110*val/full)), cur=c.id&&anim.needle[c.id]!=null?anim.needle[c.id]:target;
+      const ticks=[...Array(11)].map((_,k)=>{const a=(-55+11*k-90)*Math.PI/180;return`<path d="M${(Math.cos(a)*20).toFixed(1)} ${(Math.sin(a)*20+4).toFixed(1)}L${(Math.cos(a)*(k%5?17:15)).toFixed(1)} ${(Math.sin(a)*(k%5?17:15)+4).toFixed(1)}" stroke="#333" stroke-width="1.3"/>`;}).join("");
+      return leads+`<rect x="-30" y="-30" width="60" height="58" rx="9" fill="${amm?"#ffd53d":"#9fd3ff"}" stroke="#222" stroke-width="2"/><path d="M-22 6A23 23 0 0 1 22 6Z" fill="#fff" stroke="#555"/>${ticks}<g class="needle" data-id="${c.id||""}" data-target="${target.toFixed(1)}" transform="translate(0 4) rotate(${cur.toFixed(1)})"><path d="M0 0V-19" stroke="#c4121f" stroke-width="2" stroke-linecap="round"/></g><circle cy="4" r="2.6" fill="#222"/><rect x="-21" y="10" width="42" height="14" rx="3" fill="#13202a"/><text x="0" y="21" fill="#7dffb0" font-size="10.5" font-family="monospace" text-anchor="middle">${r?fmt(val)+(amm?" A":" V"):(amm?"A":"V")}</text>`;
+    }
+    case"heater":return leads+`<rect x="-32" y="-26" width="64" height="52" rx="6" fill="url(#metal)" stroke="#222"/>${[-20,-7,7,20].map(x=>`<path d="M${x}-18V18" stroke="${on?"#ff4a1c":"#444"}" stroke-width="7" stroke-linecap="round" opacity="${on?0.45+0.55*level:1}"/>`).join("")}`+(on?`<path d="M-15-32q-6-6 0-12M1-32q-6-6 0-12M17-32q-6-6 0-12" fill="none" stroke="#e8420c" stroke-width="2.5"/>`:"");
+  }
+}
+
+/* ---------- rendering ---------- */
+const fmt=x=>x<0.005?"0":x.toFixed(x<10?2:1);
+const dstr=p=>p.map((q,i)=>(i?"L":"M")+q.x+" "+q.y).join("");
+function render(){
+  solve();
+  const showFlow=$("flowChk").checked, read=$("readChk").checked, names=$("lblChk").checked, n=joins();
+  let h="";
+  S.wires.forEach(w=>{
+    const d=dstr(w.p), s=sel===w.id;
+    h+=`<g data-wire="${w.id}" class="move" fill="none" stroke-linejoin="round" stroke-linecap="round">${s?`<path d="${d}" stroke="#ffe600" stroke-width="20"/>`:""}<path d="${d}" stroke="#2b1708" stroke-width="12"/><path d="${d}" stroke="${WIRES[w.color]}" stroke-width="9"/><path d="${d}" stroke="#fff" stroke-opacity=".28" stroke-width="2.5" transform="translate(0 -2)"/><path d="${d}" stroke="transparent" stroke-width="22"/></g>`;
+  });
+  S.comps.forEach(c=>{
+    const r=sim.comp[c.id];
+    h+=`<g class="move" data-comp="${c.id}" transform="translate(${c.x} ${c.y})">`;
+    if(sel===c.id)h+=`<rect x="-46" y="-44" width="92" height="82" rx="10" fill="none" stroke="#ffe600" stroke-width="5"/>`;
+    h+=`<rect x="-38" y="-34" width="76" height="66" fill="transparent"/>`+art(c,r);
+    const vert=c.rot%180!==0, x=vert?46:0;
+    let y=vert?-2:52;
+    const st=vert?` style="text-anchor:start"`:"";
+    if(names){
+      let name=PARTS[c.type].name;
+      if(c.type==="battery")name=c.V+" V battery";
+      if(c.type==="switch")name="Switch "+(c.closed?"on":"off");
+      if(c.type==="resistor")name=c.R+" Ω";
+      h+=`<text class="lbl"${st} x="${x}" y="${y}">${name}</text>`;y+=15;
+    }
+    if(read)h+=`<text class="rd num"${st} x="${x}" y="${y}">${fmt(r.V)} V · ${fmt(r.I)} A</text>`;
+    h+=`</g>`;
+  });
+  /* current dots sit above the wires */
+  if(showFlow)S.wires.forEach(w=>{
+    if(Math.abs(sim.wire[w.id])<=0.005)return;
+    const d=dstr(w.p), elec=$("elecChk").checked;
+    h+=`<g data-flow="${w.id}" fill="none" stroke-linecap="round" pointer-events="none" style="stroke-dasharray:0.1 22;stroke-dashoffset:${anim.offset[w.id]||0}">`+
+      (elec?`<path d="${d}" stroke="#08306b" stroke-width="10"/><path d="${d}" stroke="#4aa3ff" stroke-width="7.5"/><path d="${d}" stroke="#fff" stroke-width="2"/>`
+           :`<path d="${d}" stroke="#7a0008" stroke-width="9"/><path d="${d}" stroke="#ff3b30" stroke-width="6"/>`)+`</g>`;
+  });
+  /* connection points: dashed red ring = loose end, solid = connected */
+  const ring=p=>n[key(p)]>1
+    ?`<circle cx="${p.x}" cy="${p.y}" r="8" fill="url(#metal)" stroke="#222" stroke-width="1.5" pointer-events="none"/>`
+    :`<circle cx="${p.x}" cy="${p.y}" r="10" fill="#fff" fill-opacity=".35" stroke="#d3202f" stroke-width="2.5" stroke-dasharray="4 3" style="cursor:grab"/>`;
+  S.comps.forEach(c=>terms(c).forEach(p=>h+=ring(p)));
+  S.wires.forEach(w=>ends(w).forEach(p=>h+=ring(p)));
+  const sw=sel&&wire(sel);
+  if(sw){
+    for(let i=0;i<sw.p.length-1;i++){
+      const a=sw.p[i],b=sw.p[i+1];
+      if(dist(a,b)<44)continue;
+      h+=`<g transform="translate(${(a.x+b.x)/2} ${(a.y+b.y)/2})" style="cursor:crosshair"><circle r="9" fill="#ffe600" stroke="#222" stroke-width="1.5"/><path d="M-5 0h10M0-5v10" stroke="#222" stroke-width="2"/></g>`;
+    }
+    sw.p.slice(1,-1).forEach(p=>h+=`<rect x="${p.x-7}" y="${p.y-7}" width="14" height="14" transform="rotate(45 ${p.x} ${p.y})" fill="#fff" stroke="#222" stroke-width="2" style="cursor:grab"/>`);
+  }
+  world.innerHTML=h;
+  applyView();status();
+}
+function applyView(){world.setAttribute("transform",`translate(${view.x} ${view.y}) scale(${view.s})`);}
+function status(){
+  const el=$("status"), loads=S.comps.filter(c=>LOADS.includes(c.type));
+  const on=loads.filter(c=>sim.comp[c.id].on).length;
+  const flowing=S.comps.some(c=>c.type==="battery"&&sim.comp[c.id].I>0.005);
+  let text,cls="";
+  if(sim.short){text="Short circuit! Current is bypassing the appliances.";cls="short";}
+  else if(!S.comps.length&&!S.wires.length)text="Drag parts from the toolbox";
+  else if(!S.comps.some(c=>c.type==="battery"))text="Add a battery to power the circuit";
+  else if(flowing){
+    cls="live";
+    const weak=loads.filter(c=>!sim.comp[c.id].on&&sim.comp[c.id].I>0.005).map(c=>PARTS[c.type].name);
+    text=`Circuit complete: ${on} of ${loads.length} appliance${loads.length===1?"":"s"} on`+(weak.length?`. Not enough voltage for: ${weak.join(", ")}`:"");
+  }else text="Circuit open: no current is flowing";
+  el.textContent=text;el.className="card "+cls;
+}
+function inspect(){
+  const c=sel&&comp(sel), w=sel&&wire(sel);
+  inspector.hidden=!(c||w);
+  if(c){
+    let h=`<strong>${PARTS[c.type].name}</strong>`;
+    if(c.type==="battery")h+=`<label>Voltage <input type="range" id="pV" min="1.5" max="24" step="1.5" value="${c.V}"> <span class="num" id="pOut">${c.V} V</span></label>`;
+    if(c.R)h+=`<label>Resistance <input type="range" id="pR" min="5" max="200" step="5" value="${c.R}"> <span class="num" id="pOut">${c.R} Ω</span></label>`;
+    if(c.type==="switch")h+=`<button id="pSw">${c.closed?"Turn off":"Turn on"}</button>`;
+    h+=`<span class="num" id="live"></span><button id="pRot">Rotate</button><button id="pDel" class="yellow">Delete</button>`;
+    inspector.innerHTML=h;
+    const slide=(id,k,unit)=>{const i=$(id);if(!i)return;let saved=false;
+      i.oninput=()=>{if(!saved){push();saved=true;}c[k]=+i.value;$("pOut").textContent=i.value+" "+unit;render();live();save();};
+      i.onchange=()=>saved=false;};
+    slide("pV","V","V");slide("pR","R","Ω");
+    if($("pSw"))$("pSw").onclick=()=>{push();c.closed=!c.closed;commit();};
+    $("pRot").onclick=rotate;$("pDel").onclick=remove;
+    live();
+  }else if(w){
+    inspector.innerHTML=`<strong>Wire</strong><label>Colour <select id="pCol">${Object.keys(WIRES).map(k=>`<option${k===w.color?" selected":""}>${k}</option>`).join("")}</select></label><span class="num">${fmt(Math.abs(sim.wire[w.id]))} A</span><button id="pAuto">Straighten</button><button id="pDel" class="yellow">Delete</button><span>Drag ＋ to bend. Double-click a bend to remove it.</span>`;
+    $("pCol").onchange=e=>{push();w.color=e.target.value;commit();};
+    $("pAuto").onclick=()=>{push();w.p=ends(w);commit();};
+    $("pDel").onclick=remove;
+  }else inspector.innerHTML="";
+}
+function live(){
+  const el=$("live"),r=sel&&sim.comp[sel];
+  if(el&&r)el.textContent=`${fmt(r.V)} V · ${fmt(r.I)} A · ${fmt(r.P)} W`;
+}
+
+/* ---------- history and storage ---------- */
+function push(){history.push(JSON.stringify(S));if(history.length>60)history.shift();$("undo").disabled=false;}
+function save(){try{localStorage.setItem("circuit-bench-2",JSON.stringify(S));}catch(e){}}
+function commit(){render();inspect();save();}
+function undo(){if(!history.length)return;S=JSON.parse(history.pop());sel=drag=null;$("undo").disabled=!history.length;commit();}
+/* removes only the chosen item; everything else stays where it is */
+function removeId(id){S.comps=S.comps.filter(c=>c.id!==id);S.wires=S.wires.filter(w=>w.id!==id);if(sel===id)sel=null;}
+function remove(){if(!sel)return;push();removeId(sel);commit();}
+function rotate(){const c=sel&&comp(sel);if(!c)return;push();c.rot=(c.rot+90)%360;commit();}
+
+/* ---------- pointer handling ---------- */
+function toWorld(e){const r=bench.getBoundingClientRect();return{x:(e.clientX-r.left-view.x)/view.s,y:(e.clientY-r.top-view.y)/view.s};}
+const overToolbox=e=>{const r=$("palette").getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;};
+function wireEndAt(p,r){
+  for(let i=S.wires.length-1;i>=0;i--){
+    const w=S.wires[i];
+    for(const k of [w.p.length-1,0])if(dist(w.p[k],p)<=r)return{w,k};
+  }
+  return null;
+}
+/* two fingers on the bench = pinch to zoom */
+const touches=new Map();
+const pinchInfo=()=>{const [a,b]=[...touches.values()];return{d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),x:(a.x+b.x)/2,y:(a.y+b.y)/2};};
+bench.addEventListener("pointerdown",e=>{
+  touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(touches.size===2){
+    if(drag&&drag.kind!=="pinch"){S=JSON.parse(drag.before);}
+    const r=bench.getBoundingClientRect(), m=pinchInfo();
+    drag={kind:"pinch",d0:m.d,s0:view.s,wx:(m.x-r.left-view.x)/view.s,wy:(m.y-r.top-view.y)/view.s};
+    autoFit=false;render();return;
+  }
+  if(e.button>0||drag)return;
+  e.preventDefault();
+  if(document.activeElement)document.activeElement.blur();
+  const p=toWorld(e), r=Math.max(12,14/view.s), now=Date.now();
+  const base={sx:e.clientX,sy:e.clientY,p,moved:false,before:JSON.stringify(S)};
+  const sw=sel&&wire(sel);
+  if(sw){
+    for(let i=1;i<sw.p.length-1;i++)if(dist(sw.p[i],p)<=r){
+      if(lastTap.k===sw.id+":"+i&&now-lastTap.t<400){push();sw.p.splice(i,1);lastTap.t=0;commit();return;}
+      lastTap={t:now,k:sw.id+":"+i};
+      drag={...base,kind:"bend",w:sw,i};return;
+    }
+    for(let i=0;i<sw.p.length-1;i++){
+      const a=sw.p[i],b=sw.p[i+1];
+      if(dist(a,b)>=44&&dist({x:(a.x+b.x)/2,y:(a.y+b.y)/2},p)<=r){drag={...base,kind:"newbend",w:sw,i};return;}
+    }
+  }
+  const end=wireEndAt(p,r);
+  if(end){sel=end.w.id;drag={...base,kind:"end",w:end.w,k:end.k};inspect();render();return;}
+  const t=nearest(p,S.comps.flatMap(terms),r);
+  if(t){
+    /* pulling from a bare terminal draws out a new wire */
+    const w=addWire([t,{x:t.x,y:t.y}]);
+    sel=w.id;drag={...base,kind:"end",w,k:1,fresh:true};inspect();render();return;
+  }
+  const cEl=e.target.closest("[data-comp]"), wEl=e.target.closest("[data-wire]");
+  if(cEl){
+    const c=comp(cEl.dataset.comp);sel=c.id;
+    drag={...base,kind:"comp",c,ox:c.x,oy:c.y};inspect();render();return;
+  }
+  if(wEl){
+    const w=wire(wEl.dataset.wire);sel=w.id;
+    drag={...base,kind:"wire",w,orig:w.p.map(q=>({...q}))};inspect();render();return;
+  }
+  sel=null;drag={...base,kind:"pan",vx:view.x,vy:view.y};inspect();render();
+});
+window.addEventListener("pointermove",e=>{
+  if(touches.has(e.pointerId))touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(!drag)return;
+  if(drag.kind==="pinch"){
+    if(touches.size<2)return;
+    const r=bench.getBoundingClientRect(), m=pinchInfo(), s=Math.max(0.35,Math.min(2.5,drag.s0*m.d/drag.d0));
+    view={s,x:m.x-r.left-drag.wx*s,y:m.y-r.top-drag.wy*s};applyView();return;
+  }
+  if(!drag.moved){
+    if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<=5)return;
+    drag.moved=true;
+    if(drag.kind==="newbend"){
+      drag.i++;drag.w.p.splice(drag.i,0,{x:0,y:0});drag.kind="bend";
+    }
+  }
+  const p=toWorld(e), dx=snap(p.x-drag.p.x), dy=snap(p.y-drag.p.y);
+  if(drag.kind==="comp"){drag.c.x=drag.ox+dx;drag.c.y=drag.oy+dy;}
+  else if(drag.kind==="wire"){drag.w.p=drag.orig.map(q=>({x:q.x+dx,y:q.y+dy}));}
+  else if(drag.kind==="bend"){drag.w.p[drag.i]={x:snap(p.x),y:snap(p.y)};}
+  else if(drag.kind==="end"){
+    const w=drag.w, cur=w.p[drag.k], far=w.p[drag.k?0:w.p.length-1];
+    const hit=nearest(p,targets(w.id,null),SNAP);
+    const to=hit&&key(hit)!==key(far)?hit:{x:snap(p.x),y:snap(p.y)};
+    cur.x=to.x;cur.y=to.y;
+  }
+  else if(drag.kind==="pan"){view.x=drag.vx+e.clientX-drag.sx;view.y=drag.vy+e.clientY-drag.sy;applyView();return;}
+  render();
+});
+const lift=e=>touches.delete(e.pointerId);
+window.addEventListener("pointerup",e=>{
+  lift(e);
+  if(!drag)return;
+  if(drag.kind==="pinch"){if(!touches.size)drag=null;return;}
+  const d=drag;drag=null;
+  if(d.kind==="pan"){if(d.moved)autoFit=false;return;}
+  const record=()=>{history.push(d.before);if(history.length>60)history.shift();$("undo").disabled=false;};
+  if(!d.moved){
+    if(d.fresh){removeId(d.w.id);S.next--;}
+    else if(d.kind==="comp"&&d.c.type==="switch"){record();d.c.closed=!d.c.closed;}
+    commit();return;
+  }
+  record();
+  const item=d.c||d.w;
+  /* dropping something back on the toolbox puts it away */
+  if((d.kind==="comp"||d.kind==="wire")&&overToolbox(e)){removeId(item.id);commit();return;}
+  if(d.kind==="comp"){
+    const s=snapShift(terms(d.c),targets(d.c.id,null));
+    if(s){d.c.x+=s.x;d.c.y+=s.y;}
+  }else if(d.kind==="wire"){
+    const s=snapShift(ends(d.w),targets(d.w.id,null));
+    if(s)d.w.p.forEach(q=>{q.x+=s.x;q.y+=s.y;});
+  }
+  if(d.fresh&&d.w.p.length===2&&dist(d.w.p[0],d.w.p[1])<20)removeId(d.w.id);
+  commit();
+});
+window.addEventListener("pointercancel",e=>{lift(e);if(!drag)return;if(drag.kind==="pinch"){if(!touches.size)drag=null;return;}S=JSON.parse(drag.before);drag=null;sel=null;commit();});
+bench.addEventListener("wheel",e=>{
+  e.preventDefault();
+  const f=Math.exp(-Math.max(-60,Math.min(60,e.deltaY))*0.004);
+  zoom(f,e.clientX,e.clientY);
+},{passive:false});
+window.addEventListener("keydown",e=>{
+  if(/INPUT|SELECT/.test(e.target.tagName)&&e.key!=="Escape")return;
+  if(drag)return;
+  if(e.key==="Delete"||e.key==="Backspace"){e.preventDefault();remove();}
+  else if(e.key==="Escape"){sel=null;commit();}
+  else if(e.key.toLowerCase()==="r"&&!e.ctrlKey&&!e.metaKey)rotate();
+  else if(e.key.toLowerCase()==="z"&&(e.ctrlKey||e.metaKey)){e.preventDefault();undo();}
+});
+
+/* ---------- toolbox ---------- */
+Object.entries(PARTS).forEach(([type,d])=>{
+  const b=document.createElement("button");
+  b.className="part";b.dataset.type=type;
+  const icon=`<svg viewBox="-52 -40 104 70">${art({type,rot:0,closed:false},null)}</svg>`;
+  b.innerHTML=icon+`<span>${d.name}</span>`;
+  const place=(x,y)=>{
+    push();
+    if(type==="wire"){
+      const w=addWire([{x:snap(x)-50,y:snap(y)},{x:snap(x)+50,y:snap(y)}]);
+      const s=snapShift(ends(w),targets(w.id,null));
+      if(s)w.p.forEach(q=>{q.x+=s.x;q.y+=s.y;});
+      sel=w.id;
+    }else{
+      const c=addComp(type,x,y);
+      const s=snapShift(terms(c),targets(c.id,null));
+      if(s){c.x+=s.x;c.y+=s.y;}
+      sel=c.id;
+    }
+    commit();
+  };
+  const placeCentre=()=>{
+    const r=bench.getBoundingClientRect(), n=(S.comps.length+S.wires.length)%6;
+    place((r.width/2-view.x)/view.s+n*30-60,(r.height/2-view.y)/view.s+n*30-60);
+  };
+  b.addEventListener("pointerdown",e=>{
+    if(e.button>0)return;e.preventDefault();
+    const g=document.createElement("div");g.className="ghost";g.innerHTML=icon;document.body.appendChild(g);
+    const move=ev=>{g.style.left=ev.clientX+"px";g.style.top=ev.clientY+"px";};
+    const done=ev=>{
+      window.removeEventListener("pointermove",move);window.removeEventListener("pointerup",done);window.removeEventListener("pointercancel",done);
+      g.remove();
+      if(ev.type==="pointercancel")return;
+      const r=bench.getBoundingClientRect();
+      if(ev.clientX>r.left&&ev.clientX<r.right&&ev.clientY>r.top&&ev.clientY<r.bottom){const p=toWorld(ev);place(p.x,p.y);}
+      else if(Math.hypot(ev.clientX-e.clientX,ev.clientY-e.clientY)<6)placeCentre();
+    };
+    move(e);window.addEventListener("pointermove",move);window.addEventListener("pointerup",done);window.addEventListener("pointercancel",done);
+  });
+  b.addEventListener("click",e=>{if(e.detail===0)placeCentre();}); /* keyboard */
+  $("palette").appendChild(b);
+});
+
+/* ---------- examples ---------- */
+function example(kind){
+  S=empty();
+  const C=(t,x,y,o)=>addComp(t,x,y,o), W=(...pts)=>addWire(pts.map(([x,y])=>({x,y})));
+  if(kind==="pbulbs"){
+    /* two bulbs side by side: each gets the full battery voltage */
+    C("battery",100,300,{rot:90});C("switch",220,100,{closed:true});
+    C("bulb",380,210,{rot:90});C("bulb",580,210,{rot:90});
+    W([100,250],[100,100],[170,100]);W([270,100],[380,100]);W([380,100],[380,160]);
+    W([380,100],[580,100],[580,160]);
+    W([380,260],[380,320]);W([580,260],[580,320],[380,320]);W([380,320],[380,380],[100,380],[100,350]);
+  }else if(kind==="meters"){
+    /* ammeter in line with the bulb, voltmeter across it */
+    C("battery",240,360,{V:6});C("switch",400,360,{closed:true});C("ammeter",140,240,{rot:90});
+    C("bulb",320,140);C("voltmeter",320,20);
+    W([190,360],[140,360],[140,290]);W([140,190],[140,140],[270,140]);
+    W([290,360],[350,360]);W([370,140],[500,140],[500,360],[450,360]);
+    W([270,140],[270,20]);W([370,140],[370,20]);
+  }else if(kind==="short"){
+    /* a bare wire from + to − bypasses the bulb */
+    C("battery",240,320);C("bulb",320,140);
+    W([190,320],[140,320],[140,140],[270,140]);W([370,140],[460,140],[460,320],[290,320]);
+    W([190,320],[190,240],[290,240],[290,320]);
+  }else if(kind==="parallel"){
+    C("battery",100,300,{rot:90});C("switch",220,100);
+    C("bulb",380,210,{rot:90});C("fan",580,210,{rot:90});C("tv",780,210,{rot:90});
+    W([100,250],[100,100],[170,100]);W([270,100],[380,100]);W([380,100],[380,160]);
+    W([380,100],[580,100]);W([580,100],[580,160]);W([580,100],[780,100],[780,160]);
+    W([380,260],[380,320]);W([580,260],[580,320]);W([780,260],[780,320],[580,320]);
+    W([580,320],[380,320]);W([380,320],[380,380],[100,380],[100,350]);
+  }else if(kind==="series"){
+    C("battery",240,320);C("bulb",200,140);C("bulb",420,140);C("switch",400,320);
+    W([290,320],[350,320]);W([190,320],[100,320],[100,140],[150,140]);
+    W([250,140],[370,140]);W([470,140],[540,140],[540,320],[450,320]);
+  }else{
+    C("battery",240,320);C("bulb",320,140);
+    W([190,320],[140,320],[140,140],[270,140]);
+    if(kind==="noswitch")W([370,140],[460,140],[460,320],[290,320]);
+    else{C("switch",400,320);W([290,320],[350,320]);W([370,140],[500,140],[500,320],[450,320]);}
+  }
+}
+function fit(){
+  const r=bench.getBoundingClientRect();
+  const pts=[...S.comps,...S.wires.flatMap(w=>w.p)];
+  if(!pts.length){view={s:1,x:0,y:0};applyView();return;}
+  const xs=pts.map(p=>p.x), ys=pts.map(p=>p.y);
+  const x0=Math.min(...xs)-40,x1=Math.max(...xs)+(S.comps.some(c=>c.rot%180)?160:60),y0=Math.min(...ys)-60,y1=Math.max(...ys)+60;
+  const top=44, h=Math.max(100,r.height-top-110); /* keep clear of the message and controls */
+  const s=Math.min(1.5,r.width/(x1-x0),h/(y1-y0));
+  view={s,x:(r.width-(x0+x1)*s)/2,y:top+(h-(y0+y1)*s)/2};applyView();
+}
+function zoom(f,cx,cy){
+  const r=bench.getBoundingClientRect(), s=Math.max(0.35,Math.min(2.5,view.s*f)), k=s/view.s;
+  const px=cx==null?r.width/2:cx-r.left, py=cy==null?r.height/2:cy-r.top;
+  view={s,x:px-(px-view.x)*k,y:py-(py-view.y)*k};autoFit=false;applyView();
+}
+$("zin").onclick=()=>zoom(1.2);$("zout").onclick=()=>zoom(1/1.2);$("zfit").onclick=()=>{autoFit=true;fit();};
+let resizeT=0;
+window.addEventListener("resize",()=>{clearTimeout(resizeT);resizeT=setTimeout(()=>{if(autoFit)fit();},120);});
+$("undo").onclick=undo;
+$("example").onchange=e=>{if(!e.target.value)return;push();example(e.target.value);sel=null;e.target.value="";autoFit=true;commit();fit();};
+let armed=0;
+$("clear").onclick=()=>{
+  const b=$("clear"), rest=()=>{armed=0;b.textContent="↻";b.classList.remove("armed");};
+  if(!armed){b.textContent="Clear all?";b.classList.add("armed");armed=setTimeout(rest,3000);return;}
+  clearTimeout(armed);rest();
+  push();S=empty();sel=null;commit();
+};
+["flowChk","readChk","lblChk","elecChk","convChk"].forEach(id=>$(id).onchange=render);
+
+/* ---------- animation ---------- */
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function frame(t){
+  const dt=Math.min(0.05,(t-anim.t)/1000||0);anim.t=t;
+  if(!still){
+    world.querySelectorAll(".blades").forEach(g=>{
+      const id=g.dataset.id,r=sim.comp[id];
+      if(r&&r.on){anim.angle[id]=((anim.angle[id]||0)+dt*r.V*60)%360;g.setAttribute("transform",`rotate(${anim.angle[id]})`);}
+    });
+    const dir=$("elecChk").checked?-1:1;
+    world.querySelectorAll("[data-flow]").forEach(f=>{
+      const id=f.dataset.flow,I=sim.wire[id]||0;
+      const speed=Math.min(110,15+Math.abs(I)*60)*Math.sign(I)*dir;
+      anim.offset[id]=((anim.offset[id]||0)-speed*dt)%22.1;f.style.strokeDashoffset=anim.offset[id];
+    });
+    world.querySelectorAll(".sun").forEach(s=>s.setAttribute("cy",-9+Math.sin(t/700)*3));
+  }
+  /* meter needles swing towards their reading (jump straight there with reduced motion) */
+  world.querySelectorAll(".needle").forEach(g=>{
+    const id=g.dataset.id, target=+g.dataset.target, cur=anim.needle[id]!=null?anim.needle[id]:-55;
+    const next=still?target:cur+(target-cur)*Math.min(1,dt*7);
+    anim.needle[id]=next;g.setAttribute("transform",`translate(0 4) rotate(${next.toFixed(2)})`);
+  });
+  requestAnimationFrame(frame);
+}
+
+/* ---------- rotating tips in the footer ---------- */
+const TIPS=["Tip: pull from a metal end to draw a wire.","Tip: tap a switch to turn it on or off.","Tip: put an ammeter in line to measure current.","Tip: put a voltmeter across a part to measure its voltage.","Tip: in parallel, every branch gets the full battery voltage.","Tip: tick Values to see volts and amps on every part.","Tip: drop a part back on the toolbox to put it away.","Tip: press R to rotate, Delete to remove, Ctrl+Z to undo."];
+let tipN=0;
+setInterval(()=>{const el=$("tip");el.classList.add("fade");setTimeout(()=>{tipN=(tipN+1)%TIPS.length;el.textContent=TIPS[tipN];el.classList.remove("fade");},400);},9000);
+
+/* ---------- start ---------- */
+let loaded=false;
+try{const d=JSON.parse(localStorage.getItem("circuit-bench-2"));if(d&&Array.isArray(d.comps)&&(d.comps.length||d.wires.length)){S=d;render();loaded=true;}}catch(e){S=empty();}
+if(!loaded)example("simple");
+$("undo").disabled=true;
+commit();fit();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

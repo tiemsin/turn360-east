@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Bounce lasers off mirrors, bend light with Snell&#x27;s law, split white light and form images with lenses.">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brinkley-EAST">
+<meta property="og:title" content="Light Lab — Brinkley-EAST">
+<meta property="og:description" content="Bounce lasers off mirrors, bend light with Snell&#x27;s law, split white light and form images with lenses.">
+<meta property="og:url" content="https://jlt67x.com/com3Light_Lab.html">
+<meta property="og:image" content="https://jlt67x.com/com3Light_Lab.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Brinkley-EAST educational resource -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Light Lab — Free Interactive Physics Tool | Brinkley-EAST</title>
+<meta name="theme-color" content="#0b0d12">
+<style>
+:root{--bg:#0b0d12;--panel:#161a22;--panel2:#1c212b;--line:#2b303b;--text:#eef1f6;--muted:#9aa3b2;--gold:#e8c26a;--gold-hi:#f7e7b4;--gold-lo:#a9802f;--steel:#a9b3c2;--copper:#e0763a;
+--metal-gold:linear-gradient(135deg,#f7e7b4 0%,#d9b45a 45%,#a9802f 100%);--metal-steel:linear-gradient(135deg,#f1f4f9 0%,#aeb8c7 48%,#6f7a8b 100%);
+--ball-gold:radial-gradient(circle at 35% 30%,#fff6d6 0%,#e8c26a 38%,#8a6420 100%);--ball-steel:radial-gradient(circle at 35% 30%,#ffffff 0%,#b8c1ce 40%,#4a5466 100%);--ball-copper:radial-gradient(circle at 35% 30%,#ffd9c2 0%,#e0763a 42%,#6e2a0e 100%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;overflow:hidden;color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(700px 400px at 85% -10%,rgba(169,179,194,.14),transparent 60%),radial-gradient(600px 380px at -10% 110%,rgba(232,194,106,.10),transparent 60%),#0b0d12;
+user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.bar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:7px 12px;background:rgba(22,26,34,.92);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--steel),transparent);opacity:.5}
+.bar h1{margin:0;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.status{flex:1 1 150px;text-align:center;font-weight:600;color:var(--gold-hi);font-size:14px;min-height:20px}
+.scores{font-size:12px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.scores b{color:var(--text)}
+.ctrls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn,.sel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2}
+.sel{padding-right:12px}
+.btn:hover,.sel:hover{border-color:var(--gold)}
+.btn.gold{background:var(--metal-gold);color:#141109;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:10px;container-type:size}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(4,6,10,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:20;animation:fade .25s ease}
+.overlay[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.ov-card{background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.45);border-radius:18px;padding:22px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);max-width:86vw;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.ov-card h2{margin:0 0 6px;font-size:26px;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov-card p{margin:0 0 16px;color:var(--muted)}
+.ov-card .btn{margin:3px}
+@media (max-width:480px){.bar h1{display:none}.status{order:-1;flex-basis:100%}}
+.tool{display:flex;gap:12px;width:100%;height:100%;min-height:0;min-width:0}
+.view{flex:1;min-width:0;min-height:0;position:relative;border-radius:14px;overflow:hidden;border:3px solid #a9802f;box-shadow:0 0 0 2px #3a2c10,0 14px 34px rgba(0,0,0,.55);background:#0f131b}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.pane{position:absolute;inset:0;overflow:auto;padding:18px;background:linear-gradient(180deg,#151a24,#0f131b)}
+.pane[hidden]{display:none}
+.side{width:300px;flex:none;overflow:auto;background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.3);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+@container (orientation:portrait){.tool{flex-direction:column}.side{width:auto;height:42%}}
+@container (max-width:600px){.tool{flex-direction:column;gap:8px}.side{width:auto;height:44%;padding:10px}}
+@container (max-width:760px) and (orientation:landscape){.side{width:236px;padding:10px}}
+.side h3{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.ctl{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#cfd6df}
+.ctl span{display:flex;justify-content:space-between;gap:8px}.ctl b{color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.ctl input[type=range]{width:100%;accent-color:#e8c26a}
+.ctl select{background:#10131a;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px;font:inherit}
+.tg{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#cfd6df;cursor:pointer}
+.tg input{accent-color:#e8c26a;width:16px;height:16px;margin:0}
+.ro{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;font-size:13px;background:#10131a;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0}
+.ro dt{color:var(--muted)}.ro dd{margin:0;text-align:right;color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}
+.explain{font-size:13.5px;line-height:1.5;color:#cfd6df;background:rgba(232,194,106,.07);border:1px solid rgba(232,194,106,.22);border-radius:10px;padding:10px 12px}
+.explain b{color:var(--gold-hi)}.explain p{margin:0 0 6px}.explain p:last-child{margin:0}
+.formula{font:600 14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#f7e7b4;text-align:center;padding:8px;background:#10131a;border:1px solid var(--line);border-radius:8px}
+.btnrow{display:flex;flex-wrap:wrap;gap:6px}
+.seg{display:flex;flex-wrap:wrap;gap:3px;background:#10131a;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--muted);font:600 13px system-ui,sans-serif;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--metal-gold);color:#141109}
+.qz{max-width:680px;margin:0 auto}
+.qz .qp{color:var(--muted);font-size:13px;margin-bottom:6px;display:flex;justify-content:space-between}
+.qz h2{font-size:clamp(17px,2.6cqw,22px);margin:0 0 16px;line-height:1.35;color:var(--text)}
+.qz .opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#1c212b;color:var(--text);font:500 15px system-ui,sans-serif;cursor:pointer}
+.qz .opt:hover:not(:disabled){border-color:var(--gold)}
+.qz .opt:disabled{cursor:default}
+.qz .opt.ok{background:rgba(127,209,155,.16);border-color:#7fd19b}
+.qz .opt.no{background:rgba(224,118,58,.16);border-color:#e0763a}
+.qz .why{margin-top:12px}
+.qz .next{margin-top:14px}
+.qz input.ans{width:140px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#10131a;color:var(--text);font:600 16px system-ui;margin-right:6px}
+.qz .unit{color:var(--muted);margin-right:10px}
+.qz .ansrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.qz .ansrow label{min-width:90px;color:#cfd6df;font-size:14px}
+.badge-ok{color:#7fd19b;font-weight:700}.badge-no{color:#ff9a7a;font-weight:700}
+/* animations */
+@keyframes slideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes popIn{0%{transform:scale(.85);opacity:0}70%{transform:scale(1.04);opacity:1}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes bounce{30%{transform:translateY(-10px) scale(1.04)}60%{transform:translateY(2px)}100%{transform:none}}
+@keyframes glowOk{0%{box-shadow:0 0 0 0 rgba(127,209,155,.7)}100%{box-shadow:0 0 0 14px rgba(127,209,155,0)}}
+.qz>*{animation:slideIn .35s ease both}
+.qz .opt{animation:slideIn .35s ease both}
+.qz .opt:nth-of-type(1){animation-delay:.05s}.qz .opt:nth-of-type(2){animation-delay:.1s}.qz .opt:nth-of-type(3){animation-delay:.15s}.qz .opt:nth-of-type(4){animation-delay:.2s}
+.qz .opt.ok{animation:glowOk .7s ease}
+.qz .opt.no{animation:shake .4s ease}
+.qz .why .explain{animation:popIn .35s ease both}
+.side>div:not([hidden]){animation:slideIn .3s ease both}
+@media (prefers-reduced-motion:reduce){.qz>*,.qz .opt,.qz .why .explain,.side>div{animation:none!important}}
+
+.formula{text-align:left;line-height:1.65}
+.spec{height:10px;border-radius:99px;background:linear-gradient(90deg,#ff3b3b,#ff9a2e,#ffe23b,#3bdc5a,#3b8bff,#5a3bff,#b23bff)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7b4"/><stop offset=".5" stop-color="#d9b45a"/><stop offset="1" stop-color="#a9802f"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4f9"/><stop offset=".5" stop-color="#aeb8c7"/><stop offset="1" stop-color="#6f7a8b"/></linearGradient>
+</defs></svg>
+<header class="bar">
+  <h1>Light Lab</h1>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="scores" id="scores"></div>
+  <div class="ctrls"><div class="seg" role="tablist"><button data-mode="refl" aria-pressed="true">🪞 Reflection</button><button data-mode="refr" aria-pressed="false">🌊 Refraction</button><button data-mode="dev" aria-pressed="false">🌈 Deflection</button><button data-mode="prac" aria-pressed="false">✏️ Practice</button></div><button class="btn gold" id="newBtn" type="button">↺ Reset</button></div>
+</header>
+<main class="stage" id="stage">
+<div class="tool">
+  <div class="view"><canvas id="cv" aria-label="Light ray simulator"></canvas><div class="pane" id="pane" hidden></div></div>
+  <aside class="side">
+    <div data-side="refl">
+      <h3>Law of reflection</h3>
+      <label class="ctl"><span>Scene</span><select id="rScene"><option value="one">One flat mirror</option><option value="two">Periscope (two mirrors)</option><option value="puzzle">🎯 Puzzle: hit the star</option></select></label>
+      <dl class="ro"><dt>Angle of incidence i</dt><dd id="rI">—</dd><dt>Angle of reflection r</dt><dd id="rR">—</dd><dt>Bounces</dt><dd id="rB">0</dd></dl>
+      <label class="tg"><input type="checkbox" id="tImg"> Show the mirror image of the laser</label>
+      <div class="formula">angle of incidence = angle of reflection<br><b>i = r</b> (both measured from the <b>normal</b>)</div>
+      <div class="explain"><p>The <b>normal</b> (dashed line) is at 90° to the mirror where the ray hits.</p><p><b>Drag</b> the laser to move it, its <b>yellow tip</b> to aim, and the <b>round ends</b> of a mirror to turn it.</p></div>
+    </div>
+    <div data-side="refr">
+      <h3>Snell’s law</h3>
+      <label class="ctl"><span>Top material (laser side)</span><select id="m1"></select></label>
+      <label class="ctl"><span>Bottom material</span><select id="m2"></select></label>
+      <label class="ctl"><span>Angle of incidence θ₁ <b id="vA">40°</b></span><input type="range" id="ang" min="0" max="89" step="1" value="40"></label>
+      <div class="btnrow"><button class="btn" id="swap" type="button">⇅ Swap materials</button></div>
+      <dl class="ro" id="refrRO"></dl>
+      <div class="formula" id="snellF"></div>
+      <div class="explain" id="refrTip"></div>
+    </div>
+    <div data-side="dev">
+      <h3>Bending light</h3>
+      <label class="ctl"><span>Object</span><select id="dObj"><option value="prism">🔺 Glass prism (white light)</option><option value="block">🟦 Glass block</option><option value="convex">🔍 Convex lens</option><option value="concave">👓 Concave lens</option></select></label>
+      <div id="devCtl"></div>
+      <dl class="ro" id="devRO"></dl>
+      <div class="explain" id="devTip"></div>
+    </div>
+    <div data-side="prac">
+      <h3>Practice</h3>
+      <div class="explain"><p>Reflection, Snell’s law, critical angles, the speed of light and lenses. Give answers to <b>1 decimal place</b> (angles in degrees).</p><p>Use a calculator for sin and sin⁻¹ (degree mode!).</p></div>
+      <dl class="ro"><dt>Question</dt><dd id="pQ">1 / 8</dd><dt>Score</dt><dd id="pS">0</dd><dt>Best round</dt><dd id="pB">—</dd></dl>
+    </div>
+  </aside>
+</div>
+</main>
+<div class="overlay" id="overlay" hidden><div class="ov-card"><h2 id="ov-title"></h2><p id="ov-text"></p><button class="btn gold" id="ov-btn" type="button">OK</button><button class="btn" id="ov-close" type="button">View board</button></div></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+function setStatus(t){$('#status').textContent=t}
+function showResult(t,x){$('#ov-title').textContent=t;$('#ov-text').textContent=x;$('#overlay').hidden=false}
+function hideResult(){$('#overlay').hidden=true}
+const store={get(k,d){try{const v=localStorage.getItem('teamsin_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teamsin_'+k,JSON.stringify(v))}catch(e){}}};
+function bindDiff(key,def){const el=document.getElementById('diff');if(!el)return{value:def};el.value=store.get(key+'_diff',def);if(!el.value)el.value=def;el.onchange=()=>{store.set(key+'_diff',el.value);el.blur()};return el}
+function winsLine(s){return `You <b>${s.w}</b> · CPU <b>${s.l}</b>`+(s.d!=null?` · Draw <b>${s.d}</b>`:'')}
+$('#ov-btn').onclick=()=>{hideResult();newGame()};
+$('#ov-close').onclick=hideResult;
+$('#newBtn').onclick=()=>{hideResult();newGame()};
+/* ---- shared teaching-tool helpers ---- */
+function makeView(id,onFit){const cv=document.getElementById(id),ctx=cv.getContext('2d');const o={cv,ctx,W:1,H:1};
+  function fit(){const r=cv.getBoundingClientRect();if(!r.width||!r.height)return;const d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);o.W=r.width;o.H=r.height;ctx.setTransform(d,0,0,d,0,0);if(onFit)try{onFit()}catch(e){}}
+  if(window.ResizeObserver)new ResizeObserver(fit).observe(cv);else window.addEventListener('resize',fit);fit();
+  o.pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};o.fit=fit;return o}
+function arrowLine(ctx,x1,y1,x2,y2,col,w,head){const a=Math.atan2(y2-y1,x2-x1),L=Math.hypot(x2-x1,y2-y1),h=Math.min(head||12,L*.45);ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=w||3;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-Math.cos(a)*h*.6,y2-Math.sin(a)*h*.6);ctx.stroke();if(L<2)return;ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-Math.cos(a-.42)*h,y2-Math.sin(a-.42)*h);ctx.lineTo(x2-Math.cos(a+.42)*h,y2-Math.sin(a+.42)*h);ctx.closePath();ctx.fill()}
+function chevron(ctx,x,y,a,s,col){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(s,0);ctx.lineTo(-s*.7,-s*.7);ctx.lineTo(-s*.3,0);ctx.lineTo(-s*.7,s*.7);ctx.closePath();ctx.fill();ctx.restore()}
+function setModes(onChange){const btns=[...document.querySelectorAll('[data-mode]')];btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));b.blur();onChange(b.dataset.mode)}))}
+function showSide(mode){document.querySelectorAll('[data-side]').forEach(el=>{el.hidden=!el.dataset.side.split(' ').includes(mode)})}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* Multiple-choice quiz. bank: [{q, a:[correct, ...wrong], why}] */
+function runQuiz(pane,bank,n,key,title){const qs=shuffle(bank).slice(0,Math.min(n,bank.length));let i=0,right=0;
+  function show(){if(i>=qs.length)return done();const q=qs[i],opts=shuffle(q.a.map((t,k)=>({t,ok:k===0})));
+    pane.innerHTML=`<div class="qz"><div class="qp"><span>${escH(title)} · Question ${i+1} of ${qs.length}</span><span>Score ${right}</span></div><h2>${escH(q.q)}</h2>`+
+      opts.map((o,k)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+k)}. ${escH(o.t)}</button>`).join('')+`<div class="why"></div></div>`;
+    pane.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.k];pane.querySelectorAll('.opt').forEach((x,k)=>{x.disabled=true;if(opts[k].ok)x.classList.add('ok')});
+      if(o.ok)right++;else b.classList.add('no');
+      pane.querySelector('.why').innerHTML=`<div class="explain"><p><span class="${o.ok?'badge-ok':'badge-no'}">${o.ok?'✓ Correct!':'✗ Not quite.'}</span> ${escH(q.why)}</p></div><button class="btn gold next">${i+1<qs.length?'Next question →':'See my score'}</button>`;
+      pane.querySelector('.next').onclick=()=>{i++;show()};pane.querySelector('.next').focus()});pane.scrollTop=0}
+  function done(){const pct=Math.round(right/qs.length*100),b=store.get(key,0);if(pct>b)store.set(key,pct);
+    pane.innerHTML=`<div class="qz"><h2>Quiz complete!</h2><div class="explain"><p>You scored <b>${right} / ${qs.length}</b> (${pct}%). Best: <b>${Math.max(pct,b)}%</b>.</p><p>${pct===100?'Perfect — outstanding work! 🏆':pct>=70?'Great job! Review any you missed and try again.':'Keep practising — use the labs, then try again.'}</p></div><button class="btn gold next" id="again">Try another quiz</button></div>`;
+    pane.querySelector('#again').onclick=()=>runQuiz(pane,bank,n,key,title);
+    showResult(pct===100?'Perfect score! 🏆':'Quiz complete',`${right} out of ${qs.length} correct (${pct}%).`)}
+  show()}
+$('#ov-btn').onclick=hideResult;$('#ov-close').style.display='none';
+document.head.insertAdjacentHTML('beforeend','<style>.side>div{display:flex;flex-direction:column;gap:12px}.side>div[hidden]{display:none}</style>');
+function rrect(ctx,x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h)}
+/* Generated practice rounds. makeSet() -> [{q|qh, svg, ans:[[label,value,unit,tol]], hint, sol} or {mcq:true, q, opts:[{t,ok}], hint, sol}] */
+function runPractice(pane,makeSet,key,ids,doneMsg){let pq=makeSet(),pI=0,pScore=0,pBest=store.get(key,null);const N=()=>pq.length;
+  const upd=()=>{if(ids.q)$(ids.q).textContent=Math.min(pI+1,N())+' / '+N();if(ids.s)$(ids.s).textContent=pScore;if(ids.b)$(ids.b).textContent=pBest==null?'—':pBest+' / '+N()};
+  function render(){upd();
+    if(pI>=N()){if(pBest==null||pScore>pBest){pBest=pScore;store.set(key,pBest)}upd();pane.innerHTML=`<div class="qz"><h2>Round complete — ${pScore} / ${N()}</h2><div class="explain"><p>${pScore===N()?'Perfect! 🏆':pScore>=N()*.75?'Great work!':(doneMsg||'Keep practising — explore the other tabs, then try again.')}</p></div><button class="btn gold next" id="again">New round</button></div>`;pane.querySelector('#again').onclick=()=>{pq=makeSet();pI=0;pScore=0;render()};showResult(pScore===N()?'Perfect round! 🏆':'Round complete',`${pScore} of ${N()} correct.`);return}
+    const q=pq[pI];let body=`<div class="qz"><div class="qp"><span>Question ${pI+1} of ${N()}</span><span>Score ${pScore}</span></div><h2>${q.qh||escH(q.q)}</h2>${q.svg||''}`;
+    if(q.mcq)body+=q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${String.fromCharCode(65+i)}. ${o.h||escH(o.t)}</button>`).join('')+`<div class="btnrow" style="margin-top:8px"><button class="btn" id="hint">💡 Hint</button></div>`;
+    else body+=q.ans.map((a,i)=>`<div class="ansrow"><label for="a${i}">${a[0]}</label><input class="ans" id="a${i}" inputmode="decimal" autocomplete="off"><span class="unit">${a[2]||''}</span></div>`).join('')+`<div class="btnrow" style="margin-top:8px"><button class="btn gold" id="chk">Check</button><button class="btn" id="hint">💡 Hint</button><button class="btn" id="solb">📘 Show solution</button></div>`;
+    pane.innerHTML=body+`<div class="why"></div></div>`;pane.scrollTop=0;const why=pane.querySelector('.why');
+    const finish=ok=>{if(ok)pScore++;upd();why.innerHTML=`<div class="explain"><p><span class="${ok?'badge-ok':'badge-no'}">${ok?'✓ Correct!':'✗ Not quite.'}</span></p><p>${q.sol}</p></div><button class="btn gold next">${pI+1<N()?'Next question →':'See my score'}</button>`;why.querySelector('.next').onclick=()=>{pI++;render()};pane.querySelectorAll('input,#chk,#hint,#solb,.opt').forEach(x=>x.disabled=true);why.querySelector('.next').focus()};
+    pane.querySelector('#hint').onclick=()=>{why.innerHTML=`<div class="explain"><p>💡 ${q.hint}</p></div>`};
+    if(q.mcq)pane.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=q.opts[+b.dataset.i];pane.querySelectorAll('.opt').forEach((x,i)=>{if(q.opts[i].ok)x.classList.add('ok')});if(!o.ok)b.classList.add('no');finish(o.ok)});
+    else{const check=()=>{let all=true;q.ans.forEach((a,i)=>{const el=pane.querySelector('#a'+i),v=parseFloat(String(el.value).replace(',','.').replace('−','-'));const tol=a[3]!=null?a[3]:Math.max(0.15,Math.abs(a[1])*0.01);const ok=isFinite(v)&&Math.abs(v-a[1])<=tol;el.style.borderColor=ok?'#7fd19b':'#e0763a';if(!ok)all=false});finish(all)};
+      pane.querySelector('#chk').onclick=check;pane.querySelectorAll('.ans').forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter')check()}));pane.querySelector('#solb').onclick=()=>finish(false);setTimeout(()=>{const f=pane.querySelector('#a0');if(f)f.focus({preventScroll:true})},50)}}
+  render()}
+const pickR=a=>a[Math.floor(Math.random()*a.length)],rndI=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function makeLoopT(fn){let on=false,last=0;function f(t){if(!on)return;const dt=Math.min(.05,(t-(last||t))/1000);last=t;fn(dt);requestAnimationFrame(f)}return{start(){if(!on){on=true;last=0;requestAnimationFrame(f)}},stop(){on=false},get on(){return on}}}
+
+const V=makeView('cv',()=>draw(0)),ctx=V.ctx,pane=$('#pane'),cv=V.cv;
+let mode='refl',T=0;
+const DEG=180/Math.PI,R2D=x=>x*DEG,D2R=x=>x/DEG,f1=x=>(+x).toFixed(1),nf=x=>String(+(+x).toFixed(2));
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],mul=(a,k)=>[a[0]*k,a[1]*k],dotp=(a,b)=>a[0]*b[0]+a[1]*b[1],len=a=>Math.hypot(a[0],a[1]),norm=a=>{const l=len(a)||1;return[a[0]/l,a[1]/l]};
+function segHit(p,d,a,b){const e=sub(b,a),den=d[0]*e[1]-d[1]*e[0];if(Math.abs(den)<1e-9)return null;const w=sub(a,p),t=(w[0]*e[1]-w[1]*e[0])/den,u=(w[0]*d[1]-w[1]*d[0])/den;return t>1e-6&&u>=0&&u<=1?{t,u}:null}
+function boxExit(p,d){const W=V.W,H=V.H;let t=1e9;if(d[0]>1e-9)t=Math.min(t,(W+40-p[0])/d[0]);if(d[0]<-1e-9)t=Math.min(t,(-40-p[0])/d[0]);if(d[1]>1e-9)t=Math.min(t,(H+40-p[1])/d[1]);if(d[1]<-1e-9)t=Math.min(t,(-40-p[1])/d[1]);return t}
+function bg(){const g=ctx.createLinearGradient(0,0,0,V.H);g.addColorStop(0,'#0c1018');g.addColorStop(1,'#10141c');ctx.fillStyle=g;ctx.fillRect(0,0,V.W,V.H)}
+/* glowing ray + moving wave pulses. segs: [[p,q,n,alpha]] — dots spaced λ/n so light visibly slows in dense materials */
+function drawBeam(segs,col,w,pulse){ctx.lineCap='round';segs.forEach(([p,q,n,al])=>{ctx.globalAlpha=al==null?1:al;ctx.strokeStyle=col;ctx.shadowColor=col;ctx.shadowBlur=12;ctx.lineWidth=w||3;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke()});ctx.shadowBlur=0;
+  if(pulse!==false){const lam=26,ph=(T*70)%lam;let opl=0;segs.forEach(([p,q,n,al])=>{n=n||1;const L=len(sub(q,p)),d=norm(sub(q,p));let m=Math.ceil((opl-ph)/lam);for(;;m++){const s=(m*lam+ph-opl)/n;if(s>L)break;if(s<0)continue;const x=p[0]+d[0]*s,y=p[1]+d[1]*s;ctx.globalAlpha=(al==null?1:al);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,Math.max(1.6,(w||3)*.6),0,7);ctx.fill()}opl+=L*n})}ctx.globalAlpha=1}
+function arcAng(c,a0,a1,r,col,txt){let d=a1-a0;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.arc(c[0],c[1],r,a0,a0+d,d<0);ctx.stroke();if(txt){const m=a0+d/2;ctx.font='700 13px system-ui';ctx.fillStyle=col;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,c[0]+Math.cos(m)*(r+18),c[1]+Math.sin(m)*(r+18))}}
+function laserBody(p,d,active){ctx.save();ctx.translate(p[0],p[1]);ctx.rotate(Math.atan2(d[1],d[0]));const g=ctx.createLinearGradient(0,-9,0,9);g.addColorStop(0,'#cfd6df');g.addColorStop(.5,'#6f7a8b');g.addColorStop(1,'#2b303b');ctx.fillStyle=g;rrect(ctx,-44,-9,46,18,5);ctx.fill();ctx.strokeStyle=active?'#f7e7b4':'#3a2c10';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#ff4040';ctx.fillRect(-2,-4,5,8);ctx.restore()}
+function handle(p,col,r,act){ctx.fillStyle='#10141c';ctx.strokeStyle=col;ctx.lineWidth=3;ctx.beginPath();ctx.arc(p[0],p[1],(r||8)+(act?3:Math.sin(T*4)*1.2),0,7);ctx.fill();ctx.stroke()}
+/* ---------- reflection ---------- */
+let RS=null,rDrag=null,won=false,spark=[];
+function sceneRefl(k){won=false;if(k==='one')RS={laser:{x:.14,y:.22,a:D2R(38)},mirrors:[{x:.55,y:.78,l:.55,a:0}],walls:[],star:null};
+  if(k==='two')RS={laser:{x:.07,y:.22,a:0},mirrors:[{x:.38,y:.22,l:.2,a:D2R(45)},{x:.38,y:.8,l:.2,a:D2R(45)}],walls:[],star:{x:.9,y:.8},eye:true};
+  if(k==='puzzle'){const sy=.3+Math.random()*.4;RS={laser:{x:.08,y:.5,a:D2R(-35+Math.random()*10)},mirrors:[{x:.4,y:.1,l:.24,a:D2R(10)},{x:.62,y:.9,l:.24,a:D2R(-20)},{x:.84,y:.12,l:.2,a:D2R(70)}],walls:[[.5,.28,.5,.72]],star:{x:.9,y:sy}}}}
+const px=(x,y)=>[x*V.W,y*V.H];
+function mirrorEnds(m){const c=px(m.x,m.y),h=m.l*Math.min(V.W,V.H)/2,d=[Math.cos(m.a),Math.sin(m.a)];return[sub(c,mul(d,h)),add(c,mul(d,h)),c]}
+function traceRefl(){const L=RS.laser,p0=px(L.x,L.y),d0=[Math.cos(L.a),Math.sin(L.a)];let p=p0,d=d0,segs=[],hits=[],hitStar=false;
+  for(let b=0;b<24;b++){let best=null;RS.mirrors.forEach((m,i)=>{const[a,e]=mirrorEnds(m),h=segHit(p,d,a,e);if(h&&(!best||h.t<best.t))best={t:h.t,m:i,a,e}});
+    let wallT=1e9;RS.walls.forEach(w=>{const h=segHit(p,d,px(w[0],w[1]),px(w[2],w[3]));if(h)wallT=Math.min(wallT,h.t)});
+    let starT=1e9;if(RS.star){const s=px(RS.star.x,RS.star.y),w=sub(s,p),t=dotp(w,d);if(t>0&&len(sub(s,add(p,mul(d,t))))<18)starT=t}
+    const exT=boxExit(p,d),t=Math.min(best?best.t:1e9,wallT,starT,exT),q=add(p,mul(d,t));segs.push([p,q,1]);
+    if(t===starT){hitStar=true;break}if(!best||best.t!==t)break;
+    const e=norm(sub(best.e,best.a));let n=[-e[1],e[0]];if(dotp(n,d)>0)n=mul(n,-1);const d2=sub(d,mul(n,2*dotp(d,n)));hits.push({q,n,din:d,dout:d2});p=q;d=d2}
+  return{segs,hits,hitStar,p0,d0}}
+function drawRefl(dt){bg();const W=V.W,H=V.H;const tr=traceRefl();
+  RS.walls.forEach(w=>{const a=px(w[0],w[1]),b=px(w[2],w[3]);ctx.strokeStyle='#5b6577';ctx.lineWidth=14;ctx.lineCap='butt';ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();ctx.strokeStyle='#2b303b';ctx.lineWidth=2;for(let y=a[1];y<b[1];y+=14){ctx.beginPath();ctx.moveTo(a[0]-7,y);ctx.lineTo(a[0]+7,y+8);ctx.stroke()}});
+  if($('#tImg').checked&&RS.mirrors.length){const[a,e]=mirrorEnds(RS.mirrors[0]),en=norm(sub(e,a)),n=[-en[1],en[0]],L=tr.p0,dd=dotp(sub(L,a),n),im=sub(L,mul(n,2*dd));ctx.setLineDash([4,6]);ctx.strokeStyle='rgba(255,154,92,.6)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(...L);ctx.lineTo(...im);ctx.stroke();
+    if(tr.hits[0]){ctx.strokeStyle='rgba(255,110,110,.45)';ctx.beginPath();ctx.moveTo(...tr.hits[0].q);ctx.lineTo(...add(tr.hits[0].q,mul(norm(sub(tr.hits[0].q,im)),-len(sub(tr.hits[0].q,im)))));ctx.stroke()}ctx.setLineDash([]);
+    ctx.globalAlpha=.45;laserBody(im,sub(tr.hits[0]?tr.hits[0].q:L,im));ctx.globalAlpha=1;ctx.fillStyle='#ff9a5c';ctx.font='600 12px system-ui';ctx.textAlign='center';ctx.fillText('image (behind the mirror)',im[0],im[1]+26)}
+  RS.mirrors.forEach((m,i)=>{const[a,e]=mirrorEnds(m),en=norm(sub(e,a)),n=[-en[1],en[0]];ctx.strokeStyle='rgba(169,179,194,.35)';ctx.lineWidth=1;for(let s=0;s<=1;s+=.06){const p=add(a,mul(sub(e,a),s));ctx.beginPath();ctx.moveTo(...p);ctx.lineTo(...add(p,add(mul(n,-9),mul(en,-5))));ctx.stroke()}
+    const g=ctx.createLinearGradient(...a,...e);g.addColorStop(0,'#e6ebf2');g.addColorStop(.5,'#8fa3c0');g.addColorStop(1,'#e6ebf2');ctx.strokeStyle=g;ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...e);ctx.stroke();
+    handle(a,'#cfd6df',7,rDrag&&rDrag.m===i);handle(e,'#cfd6df',7,rDrag&&rDrag.m===i)});
+  if(RS.star){const s=px(RS.star.x,RS.star.y);if(RS.eye){ctx.font='34px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('👁️',s[0],s[1])}else{ctx.save();ctx.translate(...s);ctx.rotate(T*.8);ctx.fillStyle=tr.hitStar?'#fff3c8':'#e8c26a';ctx.shadowColor='#e8c26a';ctx.shadowBlur=tr.hitStar?30:10;ctx.beginPath();for(let i=0;i<10;i++){const r=i%2?7:17,a=i*Math.PI/5;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath();ctx.fill();ctx.restore()}}
+  drawBeam(tr.segs,'#ff4545',3.2);
+  tr.hits.slice(0,3).forEach((h,i)=>{const n=h.n,q=h.q;ctx.setLineDash([6,5]);ctx.strokeStyle='rgba(238,241,246,.6)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(...add(q,mul(n,-70)));ctx.lineTo(...add(q,mul(n,70)));ctx.stroke();ctx.setLineDash([]);
+    const ang=Math.acos(Math.min(1,Math.abs(dotp(h.din,n))));const an=Math.atan2(n[1],n[0]),ai=Math.atan2(-h.din[1],-h.din[0]),ao=Math.atan2(h.dout[1],h.dout[0]);
+    if(i===0||RS.star){arcAng(q,an,ai,30+i*0,'#ffb07a','i = '+f1(R2D(ang))+'°');arcAng(q,an,ao,40,'#8fb0ff','r = '+f1(R2D(ang))+'°')}
+    if(i===0){$('#rI').textContent=f1(R2D(ang))+'°';$('#rR').textContent=f1(R2D(ang))+'°'}});
+  if(!tr.hits.length){$('#rI').textContent='—';$('#rR').textContent='—'}$('#rB').textContent=tr.hits.length;
+  const L=RS.laser,lp=px(L.x,L.y),tip=add(lp,mul([Math.cos(L.a),Math.sin(L.a)],46));laserBody(lp,[Math.cos(L.a),Math.sin(L.a)],rDrag&&rDrag.k==='laser');handle(tip,'#e8c26a',7,rDrag&&rDrag.k==='aim');
+  if(tr.hitStar&&!won&&$('#rScene').value==='puzzle'){won=true;for(let i=0;i<60;i++)spark.push({x:px(RS.star.x,RS.star.y)[0],y:px(RS.star.x,RS.star.y)[1],vx:(Math.random()-.5)*360,vy:(Math.random()-.5)*360,l:1});setStatus('🎯 Bullseye! You bounced the light around the wall. Press Reset for a new puzzle.')}
+  if(tr.hitStar&&RS.eye)setStatus('👁️ The light reaches the eye — that is how a periscope lets you see over walls!');
+  spark=spark.filter(s=>(s.l-=dt*.8)>0);spark.forEach(s=>{s.x+=s.vx*dt;s.y+=s.vy*dt;s.vy+=200*dt;ctx.globalAlpha=s.l;ctx.fillStyle=pickR(['#f7e7b4','#ff9a5c','#8fb0ff','#7fd19b']);ctx.fillRect(s.x,s.y,4,4)});ctx.globalAlpha=1}
+$('#rScene').onchange=()=>{sceneRefl($('#rScene').value);setStatus(rStatus())};
+const rStatus=()=>({one:'Aim the laser at the mirror · compare i and r',two:'Turn the mirrors so the light reaches the eye',puzzle:'🎯 Turn the mirrors to bounce the beam onto the star'})[$('#rScene').value];
+/* ---------- refraction ---------- */
+const MAT=[['Air',1.00],['Water',1.33],['Ice',1.31],['Cooking oil',1.47],['Glass',1.50],['Diamond',2.42]];
+['m1','m2'].forEach((id,j)=>{$('#'+id).innerHTML=MAT.map((m,i)=>`<option value="${i}" ${i===(j?4:0)?'selected':''}>${m[0]} (n = ${m[1].toFixed(2)})</option>`).join('');$('#'+id).onchange=()=>{}});
+$('#swap').onclick=()=>{const a=$('#m1').value;$('#m1').value=$('#m2').value;$('#m2').value=a};
+$('#ang').oninput=()=>{$('#vA').textContent=$('#ang').value+'°'};
+const MCOL={0:'rgba(255,255,255,0)',1:'rgba(60,140,230,.32)',2:'rgba(190,225,255,.30)',3:'rgba(230,190,60,.28)',4:'rgba(140,210,200,.25)',5:'rgba(220,235,255,.38)'};
+function drawRefr(dt){bg();const W=V.W,H=V.H,cy=H*.52,cx=W/2;const i1=+$('#m1').value,i2=+$('#m2').value,n1=MAT[i1][1],n2=MAT[i2][1],th=D2R(+$('#ang').value);
+  ctx.fillStyle=MCOL[i1];ctx.fillRect(0,0,W,cy);ctx.fillStyle=MCOL[i2];ctx.fillRect(0,cy,W,H-cy);
+  if(i2===1||i1===1){ctx.strokeStyle='rgba(255,255,255,.15)';ctx.lineWidth=1.5;ctx.beginPath();for(let x=0;x<=W;x+=8)ctx.lineTo(x,cy+Math.sin(x/30+T*2)*2);ctx.stroke()}
+  ctx.strokeStyle='rgba(238,241,246,.45)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(W,cy);ctx.stroke();
+  ctx.fillStyle='#cfd6df';ctx.font='700 14px system-ui';ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(`${MAT[i1][0]}  n₁ = ${n1.toFixed(2)}`,12,10);ctx.textBaseline='bottom';ctx.fillText(`${MAT[i2][0]}  n₂ = ${n2.toFixed(2)}`,12,H-10);
+  const Rl=Math.min(cy-30,W*.42),hit=[cx,cy],src=[cx-Math.sin(th)*Rl,cy-Math.cos(th)*Rl],d=[Math.sin(th),Math.cos(th)];
+  ctx.setLineDash([6,6]);ctx.strokeStyle='rgba(238,241,246,.55)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(cx,cy-Rl);ctx.lineTo(cx,cy+Rl);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#9aa3b2';ctx.font='600 12px system-ui';ctx.textAlign='left';ctx.fillText('normal',cx+6,cy-Rl+14);
+  const s2=n1/n2*Math.sin(th),tir=s2>1,ci=Math.cos(th);let R=1,t2=0;if(!tir){t2=Math.asin(s2);const ct=Math.cos(t2),rs=((n1*ci-n2*ct)/(n1*ci+n2*ct))**2,rp=((n1*ct-n2*ci)/(n1*ct+n2*ci))**2;R=(rs+rp)/2}
+  const refl=[Math.sin(th),-Math.cos(th)],L2=Math.max(W,H);
+  drawBeam([[src,hit,n1,1]],'#ff4545',3.4);drawBeam([[hit,add(hit,mul(refl,Rl)),n1,Math.max(.12,R)]],'#ff4545',3,R>.05);
+  if(!tir){const dt2=[Math.sin(t2),Math.cos(t2)];drawBeam([[hit,add(hit,mul(dt2,L2)),n2,Math.max(.25,1-R)]],'#ff4545',3.4)}
+  laserBody(src,d,false);
+  arcAng(hit,-Math.PI/2,Math.atan2(src[1]-cy,src[0]-cx),46,'#ffb07a','θ₁ = '+Math.round(R2D(th))+'°');
+  if(!tir)arcAng(hit,Math.PI/2,Math.atan2(Math.cos(t2),Math.sin(t2)),52,'#7fd19b','θ₂ = '+f1(R2D(t2))+'°');
+  if(tir){ctx.fillStyle='#ff9a5c';ctx.font='800 18px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.globalAlpha=.75+.25*Math.sin(T*5);ctx.fillText('TOTAL INTERNAL REFLECTION!',W/2,cy+H*.22);ctx.globalAlpha=1}
+  const crit=n1>n2?R2D(Math.asin(n2/n1)):null,c=3.00;
+  const ro=`<dt>θ₁ (incidence)</dt><dd>${Math.round(R2D(th))}°</dd><dt>θ₂ (refraction)</dt><dd>${tir?'— (none)':f1(R2D(t2))+'°'}</dd><dt>Light reflected</dt><dd>${Math.round(R*100)}%</dd><dt>Speed in top</dt><dd>${(c/n1).toFixed(2)} ×10⁸ m/s</dd><dt>Speed in bottom</dt><dd>${(c/n2).toFixed(2)} ×10⁸ m/s</dd><dt>Critical angle</dt><dd>${crit==null?'none (n₁ ≤ n₂)':f1(crit)+'°'}</dd>`;
+  if($('#refrRO').dataset.h!==ro){$('#refrRO').innerHTML=ro;$('#refrRO').dataset.h=ro;
+    $('#snellF').innerHTML=`n₁ sin θ₁ = n₂ sin θ₂<br>${n1.toFixed(2)} × sin ${Math.round(R2D(th))}° = ${n2.toFixed(2)} × sin θ₂<br>sin θ₂ = ${s2.toFixed(3)}${tir?' &gt; 1 → <b>impossible: total internal reflection</b>':` → θ₂ = <b>${f1(R2D(t2))}°</b>`}`;
+    $('#refrTip').innerHTML='<p>'+(n2>n1?'Light <b>slows down</b> entering a denser material, so it bends <b>towards the normal</b> (θ₂ &lt; θ₁).':n2<n1?'Light <b>speeds up</b> entering a less dense material, so it bends <b>away from the normal</b>. Past the <b>critical angle</b> it cannot escape at all — <b>total internal reflection</b> (used in optical fibres!).':'Same material on both sides — the light goes straight on.')+'</p><p>Watch the white dots: they bunch up where light travels slower.</p>'}}
+cv.addEventListener('pointerdown',e=>{const p=V.pos(e),P=[p.x,p.y],near=(q,r)=>len(sub(q,P))<(r||24);
+  if(mode==='refl'){const L=RS.laser,lp=px(L.x,L.y),tip=add(lp,mul([Math.cos(L.a),Math.sin(L.a)],46));if(near(tip))rDrag={k:'aim'};else if(near(add(lp,mul([Math.cos(L.a),Math.sin(L.a)],-20)),30))rDrag={k:'laser'};else{RS.mirrors.forEach((m,i)=>{if(rDrag)return;const[a,b,c]=mirrorEnds(m);if(near(a)||near(b))rDrag={k:'rot',m:i};else if(near(c,30))rDrag={k:'move',m:i}})}}
+  else if(mode==='refr'){if(p.y<V.H*.52)rDrag={k:'ang'}}
+  else if(mode==='dev')rDrag=devDown(P);
+  if(rDrag){cv.setPointerCapture(e.pointerId);moveDrag(P)}});
+function moveDrag(P){if(!rDrag)return;const W=V.W,H=V.H,cl=v=>Math.max(.02,Math.min(.98,v));
+  if(mode==='refl'){const L=RS.laser;if(rDrag.k==='aim'){const lp=px(L.x,L.y);L.a=Math.atan2(P[1]-lp[1],P[0]-lp[0])}else if(rDrag.k==='laser'){L.x=cl(P[0]/W);L.y=cl(P[1]/H)}else{const m=RS.mirrors[rDrag.m];if(rDrag.k==='rot'){const c=px(m.x,m.y);let a=Math.atan2(P[1]-c[1],P[0]-c[0]);if(a>Math.PI/2)a-=Math.PI;if(a<-Math.PI/2)a+=Math.PI;m.a=Math.round(R2D(a))/DEG}else{m.x=cl(P[0]/W);m.y=cl(P[1]/H)}}}
+  if(mode==='refr'&&rDrag.k==='ang'){const a=Math.round(Math.min(89,R2D(Math.abs(Math.atan2(V.W/2-P[0],V.H*.52-P[1])))));$('#ang').value=a;$('#vA').textContent=a+'°'}
+  if(mode==='dev')devMove(P)}
+cv.addEventListener('pointermove',e=>{if(!rDrag)return;const p=V.pos(e);moveDrag([p.x,p.y])});
+const endR=()=>rDrag=null;cv.addEventListener('pointerup',endR);cv.addEventListener('pointercancel',endR);
+/* ---------- deflection: prism, block, lenses ---------- */
+const SPEC=[['#ff3b3b',1.500],['#ff9a2e',1.512],['#ffe23b',1.522],['#3bdc5a',1.534],['#3b8bff',1.548],['#5a3bff',1.560],['#b23bff',1.575]];
+let DV={y:.62,a:D2R(-12),u:30,h:6,f:12,obj:[-30,6]};
+function buildDev(){const o=$('#dObj').value;let h='';
+  if(o==='prism'||o==='block')h=`<label class="ctl"><span>Beam angle <b id="vBa">${Math.round(-R2D(DV.a))}°</b></span><input type="range" id="ba" min="-35" max="35" step="1" value="${Math.round(-R2D(DV.a))}"></label>`+(o==='prism'?`<div class="spec"></div><label class="tg"><input type="checkbox" id="tWhite" checked> White light (all colours)</label>`:'');
+  else h=`<label class="ctl"><span>Focal length f <b id="vF">${DV.f} cm</b></span><input type="range" id="fl" min="6" max="20" step="1" value="${DV.f}"></label><label class="tg"><input type="checkbox" id="tRays" checked> Show the 3 key rays</label>`;
+  $('#devCtl').innerHTML=h;const ba=$('#ba');if(ba)ba.oninput=()=>{DV.a=D2R(-ba.value);$('#vBa').textContent=ba.value+'°'};const fl=$('#fl');if(fl)fl.oninput=()=>{DV.f=+fl.value;$('#vF').textContent=fl.value+' cm'};
+  $('#devTip').innerHTML='<p>'+({prism:'A prism <b>deviates</b> (deflects) light twice — on the way in and on the way out. Each colour has a slightly different refractive index, so violet bends <b>most</b> and red <b>least</b>: white light spreads into a <b>spectrum</b> (dispersion — exaggerated here so you can see it). Drag the torch up and down.',block:'In a parallel-sided glass block the ray bends <b>towards</b> the normal going in and <b>away</b> from it coming out. It leaves <b>parallel</b> to the way it came in, just shifted sideways.',convex:'A <b>convex (converging) lens</b> bends parallel rays <b>inwards</b> to meet at the focal point F. Drag the object (orange arrow): outside F you get a <b>real, upside-down</b> image; inside F a <b>virtual, upright, magnified</b> one — a magnifying glass!',concave:'A <b>concave (diverging) lens</b> spreads rays <b>outwards</b>, as if they came from the focal point F. It always makes a <b>virtual, upright, smaller</b> image. Glasses for short-sighted people use concave lenses.'})[o]+'</p>'}
+$('#dObj').onchange=()=>{buildDev();setStatus(devStatus())};
+const devStatus=()=>({prism:'Drag the torch · watch white light split into a rainbow',block:'Drag the torch · the ray comes out parallel but shifted',convex:'Drag the orange object arrow · see where the image forms',concave:'Drag the orange object arrow · the image is always virtual'})[$('#dObj').value];
+function refractVec(d,N,n1,n2){if(dotp(d,N)>0)N=mul(N,-1);const eta=n1/n2,ci=-dotp(N,d),k=1-eta*eta*(1-ci*ci);if(k<0)return{d:sub(d,mul(N,2*dotp(d,N))),tir:true};return{d:norm(add(mul(d,eta),mul(N,eta*ci-Math.sqrt(k)))),tir:false}}
+function traceShape(poly,p,d,n){const segs=[];let inside=false;for(let k=0;k<8;k++){let best=null;for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],h=segHit(p,d,a,b);if(h&&(!best||h.t<best.t))best={t:h.t,a,b}}
+    if(!best){segs.push([p,add(p,mul(d,boxExit(p,d))),inside?n:1]);break}const q=add(p,mul(d,best.t));segs.push([p,q,inside?n:1]);const e=norm(sub(best.b,best.a)),N=[-e[1],e[0]];const r=inside?refractVec(d,N,n,1):refractVec(d,N,1,n);if(!r.tir)inside=!inside;p=q;d=r.d}return segs}
+function devGeom(){const W=V.W,H=V.H,cx=W*.52,cy=H*.5,S=Math.min(W*.42,H*.62);return{W,H,cx,cy,S}}
+function drawDev(dt){bg();const o=$('#dObj').value,{W,H,cx,cy,S}=devGeom();
+  if(o==='prism'||o==='block'){let poly;if(o==='prism'){const r=S*.62;poly=[[cx,cy-r],[cx+r*Math.sin(D2R(60))*1.0,cy+r*.5],[cx-r*Math.sin(D2R(60)),cy+r*.5]]}else{const w=S*.55,h=S*.75;poly=[[cx-w/2,cy-h/2],[cx+w/2,cy-h/2],[cx+w/2,cy+h/2],[cx-w/2,cy+h/2]]}
+    const g=ctx.createLinearGradient(poly[0][0]-60,poly[0][1],poly[1][0]+60,poly[2][1]);g.addColorStop(0,'rgba(170,220,255,.22)');g.addColorStop(1,'rgba(120,170,220,.10)');ctx.beginPath();poly.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='rgba(200,230,255,.7)';ctx.lineWidth=2;ctx.stroke();
+    const src=[W*.05,H*DV.y],d=[Math.cos(DV.a),Math.sin(DV.a)];const white=o==='prism'&&(!$('#tWhite')||$('#tWhite').checked);
+    const list=o==='block'?[['#ff4545',1.5]]:white?SPEC:[SPEC[0]];let outs=[];
+    ctx.globalCompositeOperation='lighter';list.forEach(([col,n])=>{const sg=traceShape(poly,src,d,n);const first=sg[0];drawBeam(sg.slice(1),col,white?2.4:3.2,!white);if(sg.length>1)outs.push({col,n,d:norm(sub(sg[sg.length-1][1],sg[sg.length-1][0])),p:sg[sg.length-1][0],segs:sg})});
+    const s0=traceShape(poly,src,d,1.5)[0];drawBeam([s0],white?'#ffffff':(o==='block'?'#ff4545':SPEC[0][0]),3.4);ctx.globalCompositeOperation='source-over';
+    laserBody(src,d,rDrag&&rDrag.k==='torch');
+    let ro='';if(outs.length){const dev=x=>{let a=R2D(Math.acos(Math.max(-1,Math.min(1,dotp(d,x.d)))));return a};
+      if(o==='prism'){const r=outs[0],v=outs[outs.length-1],mid=outs[Math.floor(outs.length/2)];ro=white?`<dt>Deviation of red</dt><dd>${f1(dev(r))}°</dd><dt>Deviation of violet</dt><dd>${f1(dev(v))}°</dd><dt>Spread of colours</dt><dd>${f1(dev(v)-dev(r))}°</dd>`:`<dt>Deviation (red)</dt><dd>${f1(dev(r))}°</dd>`;
+        const m=mid;ctx.setLineDash([5,6]);ctx.strokeStyle='rgba(238,241,246,.35)';ctx.lineWidth=1.5;const ext=segHit(src,d,m.p,add(m.p,mul(m.d,-2000)));ctx.beginPath();ctx.moveTo(...s0[1]);ctx.lineTo(...add(s0[1],mul(d,S*.9)));ctx.stroke();ctx.setLineDash([]);
+        const pv=add(s0[1],mul(d,S*.75));ctx.fillStyle='#cfd6df';ctx.font='600 12px system-ui';ctx.textAlign='left';ctx.fillText('original direction',pv[0]+6,pv[1]+4)}
+      else{const r=outs[0],L=r.segs.find(s=>s[2]>1);const shift=Math.abs((r.p[0]-src[0])*d[1]-(r.p[1]-src[1])*d[0]);ro=`<dt>Angle in</dt><dd>${Math.round(Math.abs(R2D(DV.a)))}° to horizontal</dd><dt>Angle out</dt><dd>${f1(Math.abs(R2D(Math.atan2(r.d[1],r.d[0]))))}° to horizontal</dd><dt>Sideways shift</dt><dd>${f1(shift/S*10)} cm</dd>`;
+        ctx.setLineDash([5,6]);ctx.strokeStyle='rgba(238,241,246,.35)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(...s0[1]);ctx.lineTo(...add(s0[1],mul(d,S*1.2)));ctx.stroke();ctx.setLineDash([])}}
+    if($('#devRO').dataset.h!==ro){$('#devRO').innerHTML=ro;$('#devRO').dataset.h=ro}}
+  else drawLens(o==='convex');}
+function lensScale(){const{W}=devGeom();return W/64}
+function drawLens(conv){const{W,H,cx,cy}=devGeom(),k=lensScale(),f=(conv?1:-1)*DV.f,LH=Math.min(H*.42,26*k);
+  ctx.strokeStyle='rgba(207,214,223,.45)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(W,cy);ctx.stroke();
+  // lens shape
+  ctx.beginPath();if(conv){const Tk=LH*.22;ctx.moveTo(cx,cy-LH);ctx.quadraticCurveTo(cx+Tk*2,cy,cx,cy+LH);ctx.quadraticCurveTo(cx-Tk*2,cy,cx,cy-LH)}else{const w=Math.max(10,LH*.12);ctx.moveTo(cx-w,cy-LH);ctx.quadraticCurveTo(cx+w*.2,cy,cx-w,cy+LH);ctx.lineTo(cx+w,cy+LH);ctx.quadraticCurveTo(cx-w*.2,cy,cx+w,cy-LH)}ctx.closePath();ctx.fillStyle='rgba(160,210,255,.25)';ctx.fill();ctx.strokeStyle='rgba(200,230,255,.8)';ctx.lineWidth=2;ctx.stroke();
+  [[-1,'F'],[1,'F'],[-2,'2F'],[2,'2F']].forEach(([s,t])=>{const x=cx+s*DV.f*k;if(x<0||x>W)return;ctx.fillStyle='#e8c26a';ctx.beginPath();ctx.arc(x,cy,4,0,7);ctx.fill();ctx.font='700 12px system-ui';ctx.textAlign='center';ctx.fillText(t,x,cy+18)});
+  const ox=DV.obj[0],oh=DV.obj[1],O=[cx+ox*k,cy],Ot=[cx+ox*k,cy-oh*k];const du=-ox;// object distance (cm, positive)
+  const inv=1/f-1/du;let di=Math.abs(inv)<1e-4?Infinity:1/inv,m=isFinite(di)?-di/du:Infinity;
+  const arrow=(x,y0,y1,col,dash,w)=>{ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=w||4;ctx.setLineDash(dash?[6,5]:[]);ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1);ctx.stroke();ctx.setLineDash([]);const s=y1<y0?1:-1;ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x-8,y1+12*s);ctx.lineTo(x+8,y1+12*s);ctx.closePath();ctx.fill()};
+  const showR=!$('#tRays')||$('#tRays').checked,I=isFinite(di)?[cx+di*k,cy-m*oh*k]:null;
+  if(showR){const hits=[[cx,Ot[1]],[cx,cy]];if(I&&conv&&Math.abs(I[1]-cy)<LH*1.6)hits.push([cx,I[1]]);if(!conv){const Fn=[cx-DV.f*k*-1,cy];/* aim at far F */const dd=norm(sub([cx+DV.f*k,cy],Ot));const t=(cx-Ot[0])/dd[0];hits.push(add(Ot,mul(dd,t)))}
+    const cols=['#ff4545','#ffe23b','#3bdc5a'];hits.forEach((L,i)=>{let out;if(I){out=di>0?norm(sub(I,L)):norm(sub(L,I))}else out=norm(sub([cx,cy],Ot));if(i===1)out=norm(sub(L,Ot));
+      const segs=[[Ot,L,1],[L,add(L,mul(out,W*1.5)),1]];drawBeam(segs,cols[i],2.4);if(I&&di<0){ctx.setLineDash([5,6]);ctx.strokeStyle=cols[i];ctx.globalAlpha=.5;ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(...L);ctx.lineTo(...I);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1}})}
+  arrow(O[0],cy,Ot[1],'#ff9a5c',false,5);handle(Ot,'#ff9a5c',7,rDrag&&rDrag.k==='obj');ctx.fillStyle='#ffb07a';ctx.font='700 12px system-ui';ctx.textAlign='center';ctx.fillText('object',O[0],cy+(oh>0?18:-10));
+  if(I&&Math.abs(I[1]-cy)<H*1.5){arrow(I[0],cy,I[1],di>0?'#7fd19b':'rgba(127,209,155,.75)',di<0,4);ctx.fillStyle='#7fd19b';ctx.fillText(di>0?'real image':'virtual image',I[0],cy+(I[1]<cy?18:-10))}
+  const ro=`<dt>Object distance</dt><dd>${f1(du)} cm</dd><dt>Image distance</dt><dd>${isFinite(di)?f1(Math.abs(di))+' cm '+(di>0?'(other side)':'(same side)'):'∞ (no image)'}</dd><dt>Magnification</dt><dd>${isFinite(m)?'×'+f1(Math.abs(m)):'—'}</dd><dt>Image is</dt><dd>${isFinite(di)?(di>0?'real':'virtual')+', '+(m<0?'inverted':'upright')+', '+(Math.abs(m)>1.02?'bigger':Math.abs(m)<.98?'smaller':'same size'):'at infinity'}</dd>`;
+  if($('#devRO').dataset.h!==ro){$('#devRO').innerHTML=ro;$('#devRO').dataset.h=ro}}
+function devDown(P){const o=$('#dObj').value,{W,H,cx,cy}=devGeom();if(o==='prism'||o==='block'){const src=[W*.05,H*DV.y];return P[0]<W*.3?{k:'torch'}:null}const k=lensScale(),Ot=[cx+DV.obj[0]*k,cy-DV.obj[1]*k];return(len(sub(P,Ot))<40||Math.abs(P[0]-Ot[0])<20&&P[0]<cx)?{k:'obj'}:null}
+function devMove(P){const o=$('#dObj').value,{W,H,cx,cy}=devGeom();if(rDrag.k==='torch'){DV.y=Math.max(.1,Math.min(.9,P[1]/H))}if(rDrag.k==='obj'){const k=lensScale();let x=(P[0]-cx)/k,h=(cy-P[1])/k;x=Math.max(-(cx-12)/k,Math.min(-1.5,Math.round(x*2)/2));h=Math.max(-12,Math.min(12,Math.round(h)));if(h===0)h=1;DV.obj=[x,h]}}
+/* ---------- practice ---------- */
+const s=x=>Math.sin(D2R(x)),as=x=>R2D(Math.asin(x));
+const LQ=[
+ ()=>{const i=rndI(10,80);return{q:`A ray hits a plane mirror with an angle of incidence of ${i}°. What is the angle of reflection?`,ans:[['r',i,'°']],hint:'The law of reflection: i = r.',sol:`Angle of reflection = angle of incidence = <b>${i}°</b>.`}},
+ ()=>{const g=rndI(15,75);return{q:`A ray makes an angle of ${g}° with the SURFACE of a mirror. What is the angle of reflection?`,ans:[['r',90-g,'°']],hint:'Angles are measured from the NORMAL, which is at 90° to the surface. Subtract from 90°.',sol:`Angle to the normal = 90° − ${g}° = ${90-g}°, so i = r = <b>${90-g}°</b>.`}},
+ ()=>{const[n1,a,b]=[1.00,...pickR([['water',1.33],['glass',1.50],['diamond',2.42],['oil',1.47]])],t1=rndI(20,70),t2=as(n1*s(t1)/b);return{q:`Light in air (n = 1.00) enters ${a} (n = ${b.toFixed(2)}) at an angle of incidence of ${t1}°. Find the angle of refraction. (1 d.p.)`,ans:[['θ₂',+t2.toFixed(1),'°',.15]],hint:'n₁ sin θ₁ = n₂ sin θ₂ → sin θ₂ = n₁ sin θ₁ ÷ n₂, then use sin⁻¹.',sol:`sin θ₂ = 1.00 × sin ${t1}° ÷ ${b.toFixed(2)} = ${(s(t1)/b).toFixed(4)}<br>θ₂ = sin⁻¹(${(s(t1)/b).toFixed(4)}) = <b>${t2.toFixed(1)}°</b> (smaller — it bends towards the normal)`}},
+ ()=>{const n=pickR([1.33,1.5,1.6,1.4,2.42]),t1=rndI(30,70),t2=+as(s(t1)/n).toFixed(1),nn=s(t1)/s(t2);return{q:`A ray in air hits a clear material at ${t1}° and refracts at ${t2}°. Find the refractive index of the material. (2 d.p.)`,ans:[['n',+nn.toFixed(2),'',.02]],hint:'n = sin θ₁ ÷ sin θ₂ (when the first medium is air).',sol:`n = sin ${t1}° ÷ sin ${t2}° = ${s(t1).toFixed(4)} ÷ ${s(t2).toFixed(4)} = <b>${nn.toFixed(2)}</b>`}},
+ ()=>{const[m,n]=pickR([['water',1.33],['glass',1.50],['diamond',2.42],['acrylic',1.49]]),c=as(1/n);return{q:`Find the critical angle for light going from ${m} (n = ${n.toFixed(2)}) into air. (1 d.p.)`,ans:[['Critical angle',+c.toFixed(1),'°',.15]],hint:'sin c = 1 ÷ n (for a boundary with air).',sol:`sin c = 1 ÷ ${n.toFixed(2)} = ${(1/n).toFixed(4)} → c = <b>${c.toFixed(1)}°</b>. Beyond this angle there is total internal reflection.`}},
+ ()=>{const[m,n]=pickR([['water',1.33],['glass',1.50],['diamond',2.42],['ice',1.31]]),v=3.00/n;return{q:`The speed of light in a vacuum is 3.00 × 10⁸ m/s. Find the speed of light in ${m} (n = ${n.toFixed(2)}), in units of 10⁸ m/s. (2 d.p.)`,ans:[['v',+v.toFixed(2),'× 10⁸ m/s',.015]],hint:'v = c ÷ n.',sol:`v = 3.00 ÷ ${n.toFixed(2)} = <b>${v.toFixed(2)} × 10⁸ m/s</b>`}},
+ ()=>{const f=pickR([5,10,12,15,20]),dO=f*pickR([1.5,2,3,4]),di=1/(1/f-1/dO);return{q:`A convex lens has a focal length of ${f} cm. An object is ${dO} cm from the lens. How far from the lens is the image? (1 d.p.)`,ans:[['Image distance',+di.toFixed(1),'cm',.15]],hint:'Lens equation: 1/f = 1/d₀ + 1/dᵢ → 1/dᵢ = 1/f − 1/d₀.',sol:`1/dᵢ = 1/${f} − 1/${dO} = ${(1/f-1/dO).toFixed(4)}<br>dᵢ = <b>${di.toFixed(1)} cm</b> (a real image on the far side)`}},
+ ()=>pickR([
+   {mcq:true,q:'When light passes from air into glass, it…',opts:shuffle([{t:'slows down and bends towards the normal',ok:true},{t:'speeds up and bends away from the normal',ok:false},{t:'slows down and bends away from the normal',ok:false},{t:'does not change direction at any angle',ok:false}]),hint:'Glass is optically denser than air.',sol:'Glass is denser, so light <b>slows down</b> and bends <b>towards the normal</b>.'},
+   {mcq:true,q:'Which colour is bent (deviated) the most by a glass prism?',opts:shuffle([{t:'Violet',ok:true},{t:'Red',ok:false},{t:'Green',ok:false},{t:'They all bend the same',ok:false}]),hint:'Remember the order of the spectrum leaving a prism.',sol:'<b>Violet</b> has the highest refractive index in glass, so it bends most; red bends least.'},
+   {mcq:true,q:'Total internal reflection can only happen when light…',opts:shuffle([{t:'goes from a denser to a less dense material, beyond the critical angle',ok:true},{t:'goes from a less dense to a denser material',ok:false},{t:'hits a mirror at 90°',ok:false},{t:'passes through a convex lens',ok:false}]),hint:'Think about which way light bends when it speeds up.',sol:'TIR needs light going from <b>denser → less dense</b> material at more than the <b>critical angle</b>.'},
+   {mcq:true,q:'An object is placed beyond 2F of a convex lens. The image is…',opts:shuffle([{t:'real, inverted and smaller',ok:true},{t:'virtual, upright and bigger',ok:false},{t:'real, upright and bigger',ok:false},{t:'virtual, inverted and smaller',ok:false}]),hint:'This is how a camera works.',sol:'Beyond 2F the image forms between F and 2F on the other side: <b>real, inverted, smaller</b>.'},
+   {mcq:true,q:'A concave (diverging) lens always produces an image that is…',opts:shuffle([{t:'virtual, upright and smaller',ok:true},{t:'real, inverted and bigger',ok:false},{t:'real, upright and the same size',ok:false},{t:'virtual, inverted and bigger',ok:false}]),hint:'A diverging lens spreads rays out.',sol:'A concave lens always gives a <b>virtual, upright, smaller</b> image.'}])];
+function makeSet(){return shuffle([0,1,2,3,4,5,6,7]).map(i=>LQ[i]())}
+/* ---------- modes ---------- */
+function draw(dt){dt=dt||0;T+=dt;if(!RS)sceneRefl('one');if(mode==='refl')drawRefl(dt);else if(mode==='refr')drawRefr(dt);else if(mode==='dev')drawDev(dt)}
+const loop=makeLoopT(draw);
+function setMode(m){mode=m;showSide(m);const cvm=m!=='prac';pane.hidden=cvm;cv.style.visibility=cvm?'visible':'hidden';
+  if(m==='refl')setStatus(rStatus());if(m==='refr')setStatus('Drag above the surface (or use the slider) to change the angle');if(m==='dev'){buildDev();setStatus(devStatus())}
+  if(cvm){V.fit();loop.start()}else{loop.stop();setStatus('Light practice');runPractice(pane,makeSet,'li_best',{q:'#pQ',s:'#pS',b:'#pB'})}}
+setModes(setMode);
+function newGame(){if(mode==='refl')sceneRefl($('#rScene').value);else if(mode==='refr'){$('#m1').value=0;$('#m2').value=4;$('#ang').value=40;$('#vA').textContent='40°'}else if(mode==='dev'){DV={y:.62,a:D2R(-12),u:30,h:6,f:12,obj:[-30,6]};buildDev()}else runPractice(pane,makeSet,'li_best',{q:'#pQ',s:'#pS',b:'#pB'})}
+sceneRefl('one');setMode('refl');
+</script>
+</body>
+</html>

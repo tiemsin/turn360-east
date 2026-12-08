@@ -1,0 +1,1 @@
+User-agent: *\nAllow: /\nSitemap: https://tiemsin.github.io/Brinkley-EAST/sitemap.xml\n

@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Explore the field around a wire, build an electromagnet and induce a current with a magnet.">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brinkley-EAST">
+<meta property="og:title" content="Electromagnet Lab — Brinkley-EAST">
+<meta property="og:description" content="Explore the field around a wire, build an electromagnet and induce a current with a magnet.">
+<meta property="og:url" content="https://jlt67x.com/com3Electromagnet_Lab.html">
+<meta property="og:image" content="https://jlt67x.com/com3Electromagnet_Lab.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Brinkley-EAST educational resource -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Electromagnet Lab — Free Interactive Physics Tool | Brinkley-EAST</title>
+<meta name="theme-color" content="#0b0d12">
+<style>
+:root{--bg:#0b0d12;--panel:#161a22;--panel2:#1c212b;--line:#2b303b;--text:#eef1f6;--muted:#9aa3b2;--gold:#e8c26a;--gold-hi:#f7e7b4;--gold-lo:#a9802f;--steel:#a9b3c2;--copper:#e0763a;
+--metal-gold:linear-gradient(135deg,#f7e7b4 0%,#d9b45a 45%,#a9802f 100%);--metal-steel:linear-gradient(135deg,#f1f4f9 0%,#aeb8c7 48%,#6f7a8b 100%);
+--ball-gold:radial-gradient(circle at 35% 30%,#fff6d6 0%,#e8c26a 38%,#8a6420 100%);--ball-steel:radial-gradient(circle at 35% 30%,#ffffff 0%,#b8c1ce 40%,#4a5466 100%);--ball-copper:radial-gradient(circle at 35% 30%,#ffd9c2 0%,#e0763a 42%,#6e2a0e 100%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;overflow:hidden;color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(700px 400px at 85% -10%,rgba(169,179,194,.14),transparent 60%),radial-gradient(600px 380px at -10% 110%,rgba(232,194,106,.10),transparent 60%),#0b0d12;
+user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.bar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:7px 12px;background:rgba(22,26,34,.92);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--steel),transparent);opacity:.5}
+.bar h1{margin:0;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.status{flex:1 1 150px;text-align:center;font-weight:600;color:var(--gold-hi);font-size:14px;min-height:20px}
+.scores{font-size:12px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.scores b{color:var(--text)}
+.ctrls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn,.sel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2}
+.sel{padding-right:12px}
+.btn:hover,.sel:hover{border-color:var(--gold)}
+.btn.gold{background:var(--metal-gold);color:#141109;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:10px;container-type:size}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(4,6,10,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:20;animation:fade .25s ease}
+.overlay[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.ov-card{background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.45);border-radius:18px;padding:22px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);max-width:86vw;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.ov-card h2{margin:0 0 6px;font-size:26px;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov-card p{margin:0 0 16px;color:var(--muted)}
+.ov-card .btn{margin:3px}
+@media (max-width:480px){.bar h1{display:none}.status{order:-1;flex-basis:100%}}
+.tool{display:flex;gap:12px;width:100%;height:100%;min-height:0;min-width:0}
+.view{flex:1;min-width:0;min-height:0;position:relative;border-radius:14px;overflow:hidden;border:3px solid #a9802f;box-shadow:0 0 0 2px #3a2c10,0 14px 34px rgba(0,0,0,.55);background:#0f131b}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.pane{position:absolute;inset:0;overflow:auto;padding:18px;background:linear-gradient(180deg,#151a24,#0f131b)}
+.pane[hidden]{display:none}
+.side{width:300px;flex:none;overflow:auto;background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.3);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+@container (orientation:portrait){.tool{flex-direction:column}.side{width:auto;height:42%}}
+@container (max-width:600px){.tool{flex-direction:column;gap:8px}.side{width:auto;height:44%;padding:10px}}
+@container (max-width:760px) and (orientation:landscape){.side{width:236px;padding:10px}}
+.side h3{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.ctl{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#cfd6df}
+.ctl span{display:flex;justify-content:space-between;gap:8px}.ctl b{color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.ctl input[type=range]{width:100%;accent-color:#e8c26a}
+.ctl select{background:#10131a;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px;font:inherit}
+.tg{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#cfd6df;cursor:pointer}
+.tg input{accent-color:#e8c26a;width:16px;height:16px;margin:0}
+.ro{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;font-size:13px;background:#10131a;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0}
+.ro dt{color:var(--muted)}.ro dd{margin:0;text-align:right;color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}
+.explain{font-size:13.5px;line-height:1.5;color:#cfd6df;background:rgba(232,194,106,.07);border:1px solid rgba(232,194,106,.22);border-radius:10px;padding:10px 12px}
+.explain b{color:var(--gold-hi)}.explain p{margin:0 0 6px}.explain p:last-child{margin:0}
+.formula{font:600 14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#f7e7b4;text-align:center;padding:8px;background:#10131a;border:1px solid var(--line);border-radius:8px}
+.btnrow{display:flex;flex-wrap:wrap;gap:6px}
+.seg{display:flex;flex-wrap:wrap;gap:3px;background:#10131a;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--muted);font:600 13px system-ui,sans-serif;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--metal-gold);color:#141109}
+.qz{max-width:680px;margin:0 auto}
+.qz .qp{color:var(--muted);font-size:13px;margin-bottom:6px;display:flex;justify-content:space-between}
+.qz h2{font-size:clamp(17px,2.6cqw,22px);margin:0 0 16px;line-height:1.35;color:var(--text)}
+.qz .opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#1c212b;color:var(--text);font:500 15px system-ui,sans-serif;cursor:pointer}
+.qz .opt:hover:not(:disabled){border-color:var(--gold)}
+.qz .opt:disabled{cursor:default}
+.qz .opt.ok{background:rgba(127,209,155,.16);border-color:#7fd19b}
+.qz .opt.no{background:rgba(224,118,58,.16);border-color:#e0763a}
+.qz .why{margin-top:12px}
+.qz .next{margin-top:14px}
+.qz input.ans{width:140px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#10131a;color:var(--text);font:600 16px system-ui;margin-right:6px}
+.qz .unit{color:var(--muted);margin-right:10px}
+.qz .ansrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.qz .ansrow label{min-width:90px;color:#cfd6df;font-size:14px}
+.badge-ok{color:#7fd19b;font-weight:700}.badge-no{color:#ff9a7a;font-weight:700}
+/* animations */
+@keyframes slideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes popIn{0%{transform:scale(.85);opacity:0}70%{transform:scale(1.04);opacity:1}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes bounce{30%{transform:translateY(-10px) scale(1.04)}60%{transform:translateY(2px)}100%{transform:none}}
+@keyframes glowOk{0%{box-shadow:0 0 0 0 rgba(127,209,155,.7)}100%{box-shadow:0 0 0 14px rgba(127,209,155,0)}}
+.qz>*{animation:slideIn .35s ease both}
+.qz .opt{animation:slideIn .35s ease both}
+.qz .opt:nth-of-type(1){animation-delay:.05s}.qz .opt:nth-of-type(2){animation-delay:.1s}.qz .opt:nth-of-type(3){animation-delay:.15s}.qz .opt:nth-of-type(4){animation-delay:.2s}
+.qz .opt.ok{animation:glowOk .7s ease}
+.qz .opt.no{animation:shake .4s ease}
+.qz .why .explain{animation:popIn .35s ease both}
+.side>div:not([hidden]){animation:slideIn .3s ease both}
+@media (prefers-reduced-motion:reduce){.qz>*,.qz .opt,.qz .why .explain,.side>div{animation:none!important}}
+
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7b4"/><stop offset=".5" stop-color="#d9b45a"/><stop offset="1" stop-color="#a9802f"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4f9"/><stop offset=".5" stop-color="#aeb8c7"/><stop offset="1" stop-color="#6f7a8b"/></linearGradient>
+</defs></svg>
+<header class="bar">
+  <h1>Electromagnet Lab</h1>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="scores" id="scores"></div>
+  <div class="ctrls"><div class="seg" role="tablist"><button data-mode="wire" aria-pressed="true">⚡ Wire</button><button data-mode="coil" aria-pressed="false">🧲 Electromagnet</button><button data-mode="ind" aria-pressed="false">🔄 Induction</button><button data-mode="quiz" aria-pressed="false">❓ Quiz</button></div><button class="btn gold" id="newBtn" type="button">↺ Reset</button></div>
+</header>
+<main class="stage" id="stage">
+<div class="tool">
+  <div class="view"><canvas id="cv" aria-label="Electromagnetism simulation"></canvas><div class="pane" id="pane" hidden></div></div>
+  <aside class="side">
+    <div data-side="wire">
+      <h3>Current in a straight wire</h3>
+      <label class="ctl"><span>Current I <b id="vI">+4.0 A (out of screen)</b></span><input type="range" id="sI" min="-10" max="10" step="0.5" value="4"></label>
+      <label class="tg"><input type="checkbox" id="tRing" checked> Compass ring</label>
+      <div class="formula">B = μ₀ I / (2π r)</div>
+      <dl class="ro"><dt>Probe distance r</dt><dd id="wR">—</dd><dt>Field B at probe</dt><dd id="wB">—</dd><dt>Field direction</dt><dd id="wD">—</dd></dl>
+      <div class="explain"><p>A current makes a <b>circular magnetic field</b> around the wire. Drag the yellow probe to measure it.</p>
+      <p><b>Right-hand grip rule:</b> point your right thumb along the current — your fingers curl the way the field goes.</p>
+      <p>⊙ = current coming <b>out of</b> the screen, ⊗ = going <b>into</b> it. Double the current → double the field. Double the distance → half the field.</p></div>
+    </div>
+    <div data-side="coil">
+      <h3>Build an electromagnet</h3>
+      <label class="ctl"><span>Number of turns N <b id="vN">100</b></span><input type="range" id="sN" min="10" max="300" step="10" value="100"></label>
+      <label class="ctl"><span>Current I <b id="vC">2.0 A</b></span><input type="range" id="sC" min="0" max="5" step="0.1" value="2"></label>
+      <label class="ctl"><span>Core</span><select id="core"><option value="air">Air (no core)</option><option value="iron">Soft iron core</option></select></label>
+      <div class="btnrow"><button class="btn" id="rev" type="button">⇄ Reverse current</button></div>
+      <div class="formula">B = μ₀ μᵣ N I / L</div>
+      <dl class="ro"><dt>Coil length L</dt><dd>10 cm</dd><dt>Field inside B</dt><dd id="cB">—</dd><dt>Right end is</dt><dd id="cP">—</dd><dt>Paper clips lifted</dt><dd id="cK">—</dd></dl>
+      <div class="explain"><p>An electromagnet is a coil of wire that becomes a magnet <b>only when current flows</b>. Grip the coil with your right hand, fingers along the current arrows — your <b>thumb points to the N pole</b>.</p>
+      <p>Make it stronger with <b>more turns</b>, <b>more current</b>, or a <b>soft iron core</b>. Reverse the current and the <b>poles swap</b>.</p>
+      <p>Iron multiplies the field hundreds of times, but it <b>saturates</b> at about 1.6 T. (This model uses μᵣ ≈ 200 for a simple core.)</p></div>
+    </div>
+    <div data-side="ind">
+      <h3>Electromagnetic induction</h3>
+      <label class="ctl"><span>Turns on coil N <b id="vT">200</b></span><input type="range" id="sT" min="50" max="500" step="50" value="200"></label>
+      <label class="ctl"><span>Magnet strength <b id="vM">Normal</b></span><input type="range" id="sM" min="0.5" max="2" step="0.5" value="1"></label>
+      <label class="ctl"><span>Auto speed <b id="vA">Medium</b></span><input type="range" id="sA" min="0.5" max="3" step="0.5" value="1.5"></label>
+      <div class="btnrow"><button class="btn" id="auto" type="button">▶ Auto move</button><button class="btn" id="flipM" type="button">⇄ Flip magnet</button></div>
+      <dl class="ro"><dt>Induced voltage</dt><dd id="iE">0.0 mV</dd><dt>Magnet speed</dt><dd id="iV">0 cm/s</dd><dt>Coil face (left)</dt><dd id="iP">—</dd></dl>
+      <div class="explain"><p><b>Drag the magnet</b> in and out of the coil. A <b>changing</b> magnetic field through the coil induces a voltage — this is <b>Faraday’s law</b>.</p>
+      <p>No movement → no voltage. Move <b>faster</b>, use a <b>stronger magnet</b> or <b>more turns</b> for a bigger voltage. Reversing the motion reverses the current.</p>
+      <p><b>Lenz’s law:</b> the induced current makes the coil a magnet that <b>opposes</b> the motion.</p></div>
+    </div>
+    <div data-side="quiz">
+      <h3>Quiz</h3>
+      <div class="explain"><p>Eight questions on currents, electromagnets and induction — with explanations.</p></div>
+    </div>
+  </aside>
+</div>
+</main>
+<div class="overlay" id="overlay" hidden><div class="ov-card"><h2 id="ov-title"></h2><p id="ov-text"></p><button class="btn gold" id="ov-btn" type="button">OK</button><button class="btn" id="ov-close" type="button">View board</button></div></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+function setStatus(t){$('#status').textContent=t}
+function showResult(t,x){$('#ov-title').textContent=t;$('#ov-text').textContent=x;$('#overlay').hidden=false}
+function hideResult(){$('#overlay').hidden=true}
+const store={get(k,d){try{const v=localStorage.getItem('teamsin_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teamsin_'+k,JSON.stringify(v))}catch(e){}}};
+function bindDiff(key,def){const el=document.getElementById('diff');if(!el)return{value:def};el.value=store.get(key+'_diff',def);if(!el.value)el.value=def;el.onchange=()=>{store.set(key+'_diff',el.value);el.blur()};return el}
+function winsLine(s){return `You <b>${s.w}</b> · CPU <b>${s.l}</b>`+(s.d!=null?` · Draw <b>${s.d}</b>`:'')}
+$('#ov-btn').onclick=()=>{hideResult();newGame()};
+$('#ov-close').onclick=hideResult;
+$('#newBtn').onclick=()=>{hideResult();newGame()};
+/* ---- shared teaching-tool helpers ---- */
+function makeView(id,onFit){const cv=document.getElementById(id),ctx=cv.getContext('2d');const o={cv,ctx,W:1,H:1};
+  function fit(){const r=cv.getBoundingClientRect();if(!r.width||!r.height)return;const d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);o.W=r.width;o.H=r.height;ctx.setTransform(d,0,0,d,0,0);if(onFit)try{onFit()}catch(e){}}
+  if(window.ResizeObserver)new ResizeObserver(fit).observe(cv);else window.addEventListener('resize',fit);fit();
+  o.pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};o.fit=fit;return o}
+function arrowLine(ctx,x1,y1,x2,y2,col,w,head){const a=Math.atan2(y2-y1,x2-x1),L=Math.hypot(x2-x1,y2-y1),h=Math.min(head||12,L*.45);ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=w||3;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-Math.cos(a)*h*.6,y2-Math.sin(a)*h*.6);ctx.stroke();if(L<2)return;ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-Math.cos(a-.42)*h,y2-Math.sin(a-.42)*h);ctx.lineTo(x2-Math.cos(a+.42)*h,y2-Math.sin(a+.42)*h);ctx.closePath();ctx.fill()}
+function chevron(ctx,x,y,a,s,col){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(s,0);ctx.lineTo(-s*.7,-s*.7);ctx.lineTo(-s*.3,0);ctx.lineTo(-s*.7,s*.7);ctx.closePath();ctx.fill();ctx.restore()}
+function setModes(onChange){const btns=[...document.querySelectorAll('[data-mode]')];btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));b.blur();onChange(b.dataset.mode)}))}
+function showSide(mode){document.querySelectorAll('[data-side]').forEach(el=>{el.hidden=!el.dataset.side.split(' ').includes(mode)})}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* Multiple-choice quiz. bank: [{q, a:[correct, ...wrong], why}] */
+function runQuiz(pane,bank,n,key,title){const qs=shuffle(bank).slice(0,Math.min(n,bank.length));let i=0,right=0;
+  function show(){if(i>=qs.length)return done();const q=qs[i],opts=shuffle(q.a.map((t,k)=>({t,ok:k===0})));
+    pane.innerHTML=`<div class="qz"><div class="qp"><span>${escH(title)} · Question ${i+1} of ${qs.length}</span><span>Score ${right}</span></div><h2>${escH(q.q)}</h2>`+
+      opts.map((o,k)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+k)}. ${escH(o.t)}</button>`).join('')+`<div class="why"></div></div>`;
+    pane.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.k];pane.querySelectorAll('.opt').forEach((x,k)=>{x.disabled=true;if(opts[k].ok)x.classList.add('ok')});
+      if(o.ok)right++;else b.classList.add('no');
+      pane.querySelector('.why').innerHTML=`<div class="explain"><p><span class="${o.ok?'badge-ok':'badge-no'}">${o.ok?'✓ Correct!':'✗ Not quite.'}</span> ${escH(q.why)}</p></div><button class="btn gold next">${i+1<qs.length?'Next question →':'See my score'}</button>`;
+      pane.querySelector('.next').onclick=()=>{i++;show()};pane.querySelector('.next').focus()});pane.scrollTop=0}
+  function done(){const pct=Math.round(right/qs.length*100),b=store.get(key,0);if(pct>b)store.set(key,pct);
+    pane.innerHTML=`<div class="qz"><h2>Quiz complete!</h2><div class="explain"><p>You scored <b>${right} / ${qs.length}</b> (${pct}%). Best: <b>${Math.max(pct,b)}%</b>.</p><p>${pct===100?'Perfect — outstanding work! 🏆':pct>=70?'Great job! Review any you missed and try again.':'Keep practising — use the labs, then try again.'}</p></div><button class="btn gold next" id="again">Try another quiz</button></div>`;
+    pane.querySelector('#again').onclick=()=>runQuiz(pane,bank,n,key,title);
+    showResult(pct===100?'Perfect score! 🏆':'Quiz complete',`${right} out of ${qs.length} correct (${pct}%).`)}
+  show()}
+$('#ov-btn').onclick=hideResult;$('#ov-close').style.display='none';
+document.head.insertAdjacentHTML('beforeend','<style>.side>div{display:flex;flex-direction:column;gap:12px}.side>div[hidden]{display:none}</style>');
+function rrect(ctx,x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h)}
+
+const V=makeView('cv',()=>draw()),ctx=V.ctx,pane=$('#pane'),cv=V.cv;
+const MU0=4*Math.PI*1e-7,PXCM=40;
+let mode='wire',I=4,probe=null,drag=null;
+let N=100,Ic=2,core='air',dir=1;
+let tW=0,tC=0,ringN=[],endN=[{a:-1.57,w:0},{a:-1.57,w:0}],clipShow=0,clipT=0;
+const wrapA=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a};
+function spring(n,target,dt){const d=wrapA(target-n.a);n.w+=(d*70-n.w*8)*dt;n.a+=n.w*dt}
+let T=200,Mstr=1,mag=null,mDir=1,auto=false,autoT=0,lastX=null,emf=0,vel=0,hist=[],loopOn=false,lastTime=0;
+function bg(){const W=V.W,H=V.H,g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1a2030');g.addColorStop(1,'#10141c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.strokeStyle='rgba(169,179,194,.06)';ctx.lineWidth=1;ctx.beginPath();for(let x=0;x<W;x+=PXCM){ctx.moveTo(x,0);ctx.lineTo(x,H)}for(let y=0;y<H;y+=PXCM){ctx.moveTo(0,y);ctx.lineTo(W,y)}ctx.stroke()}
+function needle(x,y,ang,len,a){ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.globalAlpha=a==null?1:a;ctx.fillStyle='#d6453a';ctx.beginPath();ctx.moveTo(len,0);ctx.lineTo(0,-len*.24);ctx.lineTo(0,len*.24);ctx.fill();ctx.fillStyle='#e6ebf2';ctx.beginPath();ctx.moveTo(-len,0);ctx.lineTo(0,-len*.24);ctx.lineTo(0,len*.24);ctx.fill();ctx.restore()}
+function compassAt(x,y,ang,on,st,dt){ctx.save();ctx.fillStyle='#dfe5ee';ctx.strokeStyle='#a9802f';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,17,0,7);ctx.fill();ctx.stroke();ctx.restore();const tgt=on?ang:-Math.PI/2;if(st){spring(st,tgt,dt||0);needle(x,y,st.a,13,on?1:.6)}else needle(x,y,tgt,13,on?1:.5)}
+const fmtB=t=>t>=1?t.toFixed(2)+' T':t>=1e-3?(t*1e3).toFixed(t<1e-2?2:1)+' mT':(t*1e6).toFixed(1)+' μT';
+/* ---------- straight wire ---------- */
+function drawWire(dt){dt=dt||0;tW+=dt*Math.abs(I)/4;bg();const W=V.W,H=V.H,cx=W/2,cy=H/2;if(!probe)probe={x:cx+3*PXCM,y:cy-2*PXCM};const out=I>0,mag=Math.abs(I);
+  if(mag>0){for(let r=40;r<Math.max(W,H);r+=40){const a=Math.min(.85,(mag/10)*(60/r)*1.6+.08);ctx.strokeStyle=`rgba(232,194,106,${a})`;ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke();
+      for(let k=0;k<4;k++){const th=k*Math.PI/2+r*.013-(out?1:-1)*tW*(60/r),x=cx+r*Math.cos(th),y=cy+r*Math.sin(th),tx=Math.sin(th)*(out?1:-1),ty=-Math.cos(th)*(out?1:-1);ctx.globalAlpha=a;chevron(ctx,x,y,Math.atan2(ty,tx),7,'#f7e7b4');ctx.globalAlpha=1}}}
+  if($('#tRing').checked){for(let k=0;k<8;k++){const th=k*Math.PI/4,R=4*PXCM,x=cx+R*Math.cos(th),y=cy+R*Math.sin(th);if(!ringN[k])ringN[k]={a:-Math.PI/2+(Math.random()-.5),w:0};compassAt(x,y,Math.atan2(-Math.cos(th)*(out?1:-1),Math.sin(th)*(out?1:-1)),mag>0,ringN[k],dt)}}
+  if(mag>0){const gl=ctx.createRadialGradient(cx,cy,10,cx,cy,60);gl.addColorStop(0,`rgba(255,170,110,${.25+.15*Math.sin(tW*6)})`);gl.addColorStop(1,'rgba(255,170,110,0)');ctx.fillStyle=gl;ctx.beginPath();ctx.arc(cx,cy,60,0,7);ctx.fill()}
+  const g=ctx.createRadialGradient(cx-6,cy-6,2,cx,cy,22);g.addColorStop(0,'#ffd9c2');g.addColorStop(.5,'#e0763a');g.addColorStop(1,'#6e2a0e');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,20,0,7);ctx.fill();
+  ctx.strokeStyle='#1c212b';ctx.fillStyle='#1c212b';ctx.lineWidth=4;if(mag>0){if(out){ctx.beginPath();ctx.arc(cx,cy,5,0,7);ctx.fill()}else{ctx.beginPath();ctx.moveTo(cx-8,cy-8);ctx.lineTo(cx+8,cy+8);ctx.moveTo(cx+8,cy-8);ctx.lineTo(cx-8,cy+8);ctx.stroke()}}
+  ctx.fillStyle='#cfd6df';ctx.font='600 13px system-ui';ctx.textAlign='center';ctx.fillText(mag?(out?'current OUT of screen ⊙':'current INTO screen ⊗'):'no current',cx,cy+44);
+  const dx=probe.x-cx,dy=probe.y-cy,rpx=Math.max(Math.hypot(dx,dy),20),rM=rpx/PXCM/100,B=MU0*mag/(2*Math.PI*rM);
+  ctx.setLineDash([5,6]);ctx.strokeStyle='rgba(247,231,180,.5)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(probe.x,probe.y);ctx.stroke();ctx.setLineDash([]);
+  if(mag>0){const th=Math.atan2(dy,dx),tx=Math.sin(th)*(out?1:-1),ty=-Math.cos(th)*(out?1:-1),L=Math.min(80,14+B*1e6*0.6);arrowLine(ctx,probe.x,probe.y,probe.x+tx*L,probe.y+ty*L,'#7fd19b',4,14)}
+  ctx.fillStyle='#f7e7b4';ctx.strokeStyle='#1c212b';ctx.lineWidth=3;ctx.beginPath();ctx.arc(probe.x,probe.y,9,0,7);ctx.fill();ctx.stroke();
+  $('#wR').textContent=(rpx/PXCM).toFixed(1)+' cm';$('#wB').textContent=mag?fmtB(B):'0';$('#wD').textContent=mag?(out?'anticlockwise ↺':'clockwise ↻'):'—'}
+/* ---------- electromagnet ---------- */
+function coilB(){const L=0.1,Bair=MU0*N*Ic/L;if(core==='air')return Bair;return 1.6*Math.tanh(200*Bair/1.6)}
+function drawCoil(dt){dt=dt||0;tC+=dt*Math.min(3,Ic)/2;bg();const W=V.W,H=V.H,cx=W/2,cy=H*.42,len=Math.min(W*.5,4*PXCM*2.5),rad=Math.min(H*.13,52),B=coilB(),on=Ic>0;
+  const rightN=dir>0;const strength=on?Math.min(1,Math.log10(1+B*1e4)/4.2):0;
+  // field lines outside: dipole model
+  if(on){const q=1,poleR={x:cx+len/2,y:cy,q:rightN?1:-1},poleL={x:cx-len/2,y:cy,q:rightN?-1:1};const P=[poleR,poleL];
+    const f=(x,y)=>{let bx=0,by=0;for(const p of P){const dx=x-p.x,dy=y-p.y,r2=dx*dx+dy*dy+100,r=Math.sqrt(r2);bx+=p.q*dx/(r2*r);by+=p.q*dy/(r2*r)}return[bx,by]};
+    const Np=rightN?poleR:poleL,Sp=rightN?poleL:poleR,nl=Math.round(6+strength*10);ctx.strokeStyle=`rgba(232,194,106,${.25+strength*.6})`;ctx.lineWidth=1.6;
+    for(let k=0;k<nl*2;k++){const back=k>=nl,P0=back?Sp:Np,sd=back?-1:1;const a=((k%nl)+.5)/nl*Math.PI*2;let x=P0.x+Math.cos(a)*16,y=P0.y+Math.sin(a)*16;if(Math.abs(y-cy)<rad&&Math.abs(x-cx)<len/2)continue;const pts=[[x,y]];
+      for(let i=0;i<500;i++){const[bx,by]=f(x,y),b=Math.hypot(bx,by);x+=sd*5*bx/b;y+=sd*5*by/b;pts.push([x,y]);if(x<-40||x>W+40||y<-40||y>H+40)break;if(Math.abs(y-cy)<rad*.9&&Math.abs(x-cx)<len/2-4&&i>3)break}
+      ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(const p of pts)ctx.lineTo(p[0],p[1]);ctx.stroke();ctx.save();ctx.setLineDash([8,16]);ctx.lineDashOffset=-sd*tC*60;ctx.strokeStyle=`rgba(255,236,170,${.35+strength*.55})`;ctx.lineWidth=2.2;ctx.stroke();ctx.restore();if(pts.length>30){const p=pts[22],q=pts[23];chevron(ctx,p[0],p[1],Math.atan2((q[1]-p[1])*sd,(q[0]-p[0])*sd),6,'#f7e7b4')}}
+    for(let k=-2;k<=2;k++){const y=cy+k*rad*.32;arrowLine(ctx,cx-len/2+10,y,cx+len/2-10,y,`rgba(232,194,106,${.3+strength*.6})`,1.6,0);const span=len-30;for(let s=0;s<3;s++){const ph=((tC*60+s*span/3)%span),x=rightN?cx-len/2+15+ph:cx+len/2-15-ph;chevron(ctx,x,y,rightN?0:Math.PI,6,'#f7e7b4')}}}
+  if(core==='iron'){const g=ctx.createLinearGradient(0,cy-rad*.6,0,cy+rad*.6);g.addColorStop(0,'#8d98aa');g.addColorStop(.5,'#4a5466');g.addColorStop(1,'#2b303b');ctx.fillStyle=g;rrect(ctx,cx-len/2-24,cy-rad*.55,len+48,rad*1.1,6);ctx.fill();ctx.fillStyle='#cfd6df';ctx.font='600 11px system-ui';ctx.textAlign='center';ctx.fillText('iron core',cx,cy+3)}
+  const loops=Math.max(6,Math.min(28,Math.round(N/10)));ctx.lineWidth=Math.max(3,Math.min(7,len/loops*.45));
+  for(let k=0;k<loops;k++){const x=cx-len/2+(k+.5)*len/loops;ctx.strokeStyle='rgba(176,90,40,.55)';ctx.beginPath();ctx.ellipse(x,cy,6,rad,0,-Math.PI/2,Math.PI/2,true);ctx.stroke()}
+  for(let k=0;k<loops;k++){const x=cx-len/2+(k+.5)*len/loops;const g=ctx.createLinearGradient(x-6,0,x+6,0);g.addColorStop(0,'#ffd9c2');g.addColorStop(.5,'#e0763a');g.addColorStop(1,'#8a3a14');ctx.strokeStyle=g;ctx.beginPath();ctx.ellipse(x,cy,6,rad,0,-Math.PI/2,Math.PI/2);ctx.stroke()}
+  if(on){const up=dir>0,span=rad*1.7;for(let k=0;k<loops;k+=Math.max(1,Math.floor(loops/6))){const x=cx-len/2+(k+.5)*len/loops+6;for(let j=0;j<2;j++){const ph=(tC*80+j*span/2+k*7)%span;const y=up?cy-span/2+ph:cy+span/2-ph;chevron(ctx,x+2,y,up?Math.PI/2:-Math.PI/2,6,'#fff6d6')}}}
+  ctx.font='800 26px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+  if(on){ctx.fillStyle=rightN?'#ff8a7d':'#8fb0ff';ctx.fillText(rightN?'N':'S',cx+len/2+42,cy);ctx.fillStyle=rightN?'#8fb0ff':'#ff8a7d';ctx.fillText(rightN?'S':'N',cx-len/2-42,cy)}
+  const by=cy+rad+46;ctx.strokeStyle='#cfd6df';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx-len/2+6,cy+rad);ctx.lineTo(cx-len/2+6,by);ctx.lineTo(cx-30,by);ctx.moveTo(cx+30,by);ctx.lineTo(cx+len/2-6,by);ctx.lineTo(cx+len/2-6,cy+rad);ctx.stroke();
+  ctx.fillStyle='#1c212b';ctx.fillRect(cx-30,by-18,60,36);const lp=dir>0;ctx.strokeStyle='#e8c26a';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(cx-8,by-16);ctx.lineTo(cx-8,by+16);ctx.stroke();ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx+8,by-9);ctx.lineTo(cx+8,by+9);ctx.stroke();
+  ctx.fillStyle='#cfd6df';ctx.font='700 12px system-ui';ctx.fillText(lp?'+':'−',cx-20,by-22);ctx.fillText(lp?'−':'+',cx+20,by-22);ctx.font='600 12px system-ui';ctx.fillText(on?Ic.toFixed(1)+' A':'switched off',cx,by+32);
+  const clips=on?Math.min(20,Math.floor(B*1e3/3)):0,px=cx+len/2+(core==='iron'?24:4);clipT+=dt;if(clipT>.09){clipT=0;if(clipShow<clips)clipShow++;else if(clipShow>clips)clipShow--}for(let i=0;i<clipShow;i++){const y=cy+rad*.4+i*13,sway=Math.sin(i*.9)*3;ctx.strokeStyle='#c9d1dc';ctx.lineWidth=2;rrect(ctx,px-5+sway,y,10,15,4);ctx.stroke()}
+  if(clipShow<1){ctx.strokeStyle='#8d98aa';ctx.lineWidth=2;for(let i=0;i<8;i++){rrect(ctx,px-30+i*9,H-26-(i%2)*4,10,15,4);ctx.stroke()}}
+  compassAt(cx+len/2+110,cy,on?(rightN?0:Math.PI):0,on,endN[0],dt);compassAt(cx-len/2-110,cy,on?(rightN?0:Math.PI):0,on,endN[1],dt);
+  $('#cB').textContent=on?fmtB(B):'0 (switched off)';$('#cP').textContent=on?(rightN?'North pole':'South pole'):'not a magnet';$('#cK').textContent=clips}
+/* ---------- induction ---------- */
+function indGeom(){const W=V.W,H=V.H;return{cx:W*.58,cy:H*.4,len:Math.min(W*.22,160),rad:Math.min(H*.16,70),gx:W*.83,gy:H*.15}}
+function flux(x){const g=indGeom(),w=Math.max(55,g.len*.45);return mDir*Mstr/Math.pow(1+((x-g.cx)/w)**2,1.5)}
+function stepInd(dt){const g=indGeom();if(!mag)mag={x:V.W*.18};if(auto){autoT+=dt*(+$('#sA').value)*1.2;mag.x=g.cx+Math.sin(autoT)*Math.min(V.W*.4,g.cx-60)}
+  if(lastX==null)lastX=mag.x;const dx=mag.x-lastX;lastX=mag.x;const v=dt>0?dx/dt:0;vel=vel*.6+v*.4;
+  const dphi=flux(mag.x)-flux(mag.x-dx);const e=dt>0?-T*dphi/dt*0.05:0;emf=emf*.5+e*.5;if(Math.abs(emf)<0.05)emf=0;
+  hist.push(emf);if(hist.length>360)hist.shift()}
+function drawInd(){bg();const W=V.W,H=V.H,g=indGeom();if(!mag)mag={x:W*.18};const loops=Math.max(5,Math.min(20,Math.round(T/25)));
+  for(let k=0;k<loops;k++){const x=g.cx-g.len/2+(k+.5)*g.len/loops;ctx.strokeStyle='rgba(176,90,40,.5)';ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(x,g.cy,8,g.rad,0,-Math.PI/2,Math.PI/2,true);ctx.stroke()}
+  const ml=150,mw=40,mx=mag.x,my=g.cy;ctx.save();ctx.translate(mx,my);let gr=ctx.createLinearGradient(0,-mw/2,0,mw/2);gr.addColorStop(0,'#ff8a7d');gr.addColorStop(.5,'#d6453a');gr.addColorStop(1,'#8a2018');ctx.fillStyle=gr;const nRight=mDir>0;rrect(ctx,nRight?0:-ml/2,-mw/2,ml/2,mw,6);ctx.fill();
+  gr=ctx.createLinearGradient(0,-mw/2,0,mw/2);gr.addColorStop(0,'#8fb0ff');gr.addColorStop(.5,'#3d6fd6');gr.addColorStop(1,'#1d3a80');ctx.fillStyle=gr;rrect(ctx,nRight?-ml/2:0,-mw/2,ml/2,mw,6);ctx.fill();
+  ctx.fillStyle='#fff';ctx.font='800 20px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('N',nRight?ml/4:-ml/4,1);ctx.fillText('S',nRight?-ml/4:ml/4,1);ctx.restore();
+  ctx.fillStyle='rgba(207,214,223,.7)';ctx.font='600 12px system-ui';ctx.textAlign='center';ctx.fillText(auto?'auto-moving':'⇆ drag the magnet',mx,my+mw/2+18);
+  for(let k=0;k<loops;k++){const x=g.cx-g.len/2+(k+.5)*g.len/loops;const gg=ctx.createLinearGradient(x-8,0,x+8,0);gg.addColorStop(0,'#ffd9c2');gg.addColorStop(.5,'#e0763a');gg.addColorStop(1,'#8a3a14');ctx.strokeStyle=gg;ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(x,g.cy,8,g.rad,0,-Math.PI/2,Math.PI/2);ctx.stroke()}
+  const lx=g.cx-g.len/2,rx=g.cx+g.len/2,top=g.cy-g.rad;ctx.strokeStyle='#cfd6df';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(lx,top);ctx.lineTo(lx,g.gy+40);ctx.lineTo(g.gx-48,g.gy+40);ctx.moveTo(rx,top);ctx.lineTo(rx,top-14);ctx.lineTo(g.gx+48,top-14);ctx.lineTo(g.gx+48,g.gy+40);ctx.stroke();
+  const R=46;ctx.fillStyle='#e6ebf2';ctx.strokeStyle='#a9802f';ctx.lineWidth=4;ctx.beginPath();ctx.arc(g.gx,g.gy+40,R,Math.PI,0);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.strokeStyle='#1c212b';ctx.lineWidth=1.5;for(let k=-4;k<=4;k++){const a=-Math.PI/2+k*.3;ctx.beginPath();ctx.moveTo(g.gx+Math.cos(a)*(R-10),g.gy+40+Math.sin(a)*(R-10));ctx.lineTo(g.gx+Math.cos(a)*(R-3),g.gy+40+Math.sin(a)*(R-3));ctx.stroke()}
+  const ang=-Math.PI/2+Math.max(-1.2,Math.min(1.2,emf/40*1.2));ctx.strokeStyle='#d6453a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(g.gx,g.gy+40);ctx.lineTo(g.gx+Math.cos(ang)*(R-8),g.gy+40+Math.sin(ang)*(R-8));ctx.stroke();ctx.fillStyle='#1c212b';ctx.font='700 11px system-ui';ctx.fillText('mV',g.gx,g.gy+28);
+  const glow=Math.min(1,Math.abs(emf)/35);const bx=g.gx,byy=g.gy+120;ctx.fillStyle=`rgba(255,226,140,${glow*.45})`;ctx.beginPath();ctx.arc(bx,byy,18+glow*30,0,7);ctx.fill();ctx.fillStyle=`rgb(${120+glow*135|0},${110+glow*120|0},${70+glow*60|0})`;ctx.beginPath();ctx.arc(bx,byy,14,0,7);ctx.fill();ctx.fillStyle='#9aa3b2';ctx.fillRect(bx-7,byy+12,14,10);ctx.font='600 11px system-ui';ctx.fillText('bulb',bx,byy+34);
+  const gx0=16,gy0=H-110,gw=W-32,gh=90;ctx.fillStyle='rgba(16,19,26,.85)';rrect(ctx,gx0,gy0,gw,gh,10);ctx.fill();ctx.strokeStyle='rgba(232,194,106,.35)';ctx.lineWidth=1;ctx.stroke();
+  ctx.strokeStyle='rgba(169,179,194,.25)';ctx.beginPath();ctx.moveTo(gx0+8,gy0+gh/2);ctx.lineTo(gx0+gw-8,gy0+gh/2);ctx.stroke();ctx.strokeStyle='#e8c26a';ctx.lineWidth=2;ctx.beginPath();
+  hist.forEach((e,i)=>{const x=gx0+8+i/359*(gw-16),y=gy0+gh/2-Math.max(-1,Math.min(1,e/50))*(gh/2-8);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();ctx.fillStyle='#9aa3b2';ctx.font='600 11px system-ui';ctx.textAlign='left';ctx.fillText('induced voltage vs time',gx0+10,gy0+14);
+  $('#iE').textContent=(emf>=0?'+':'')+emf.toFixed(1)+' mV';$('#iV').textContent=Math.round(Math.abs(vel)/PXCM)+' cm/s';
+  const leftOf=mag.x<g.cx,approach=leftOf?vel>8:vel<-8,leave=leftOf?vel<-8:vel>8,inCoil=Math.abs(mag.x-g.cx)<g.len/2+ml/2-10;
+  const facing=leftOf?(mDir>0?'N':'S'):(mDir>0?'S':'N');let txt='—';
+  if(!inCoil&&(approach||leave)&&leftOf){txt=approach?`${facing} — repels the approaching ${facing} pole`:`${facing==='N'?'S':'N'} — attracts the leaving ${facing} pole`}else if(Math.abs(vel)>8)txt='current flows · opposing the motion';else txt='no change → no current';$('#iP').textContent=txt}
+/* ---------- loop / input ---------- */
+function frame(t){if(!loopOn)return;const dt=lastTime?Math.min(.05,(t-lastTime)/1000):0;lastTime=t;if(mode==='ind'){stepInd(dt);drawInd()}else if(mode==='wire')drawWire(dt);else if(mode==='coil')drawCoil(dt);requestAnimationFrame(frame)}
+function startLoop(){if(loopOn)return;loopOn=true;lastTime=0;requestAnimationFrame(frame)}
+function stopLoop(){loopOn=false}
+function draw(){if(loopOn)return;if(mode==='wire')drawWire();else if(mode==='coil')drawCoil();else if(mode==='ind')drawInd()}
+cv.addEventListener('pointerdown',e=>{const p=V.pos(e);cv.setPointerCapture(e.pointerId);if(mode==='wire'){probe=p;drag='probe';draw()}
+  else if(mode==='ind'){const g=indGeom();if(mag&&Math.abs(p.x-mag.x)<90&&Math.abs(p.y-g.cy)<40){drag={t:'mag',ox:p.x-mag.x};auto=false;$('#auto').textContent='▶ Auto move'}}});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const p=V.pos(e);if(drag==='probe'){probe=p;draw()}else if(drag.t==='mag'){mag.x=Math.max(60,Math.min(V.W-60,p.x-drag.ox))}});
+cv.addEventListener('pointerup',()=>{drag=null});
+$('#sI').oninput=e=>{I=+e.target.value;$('#vI').textContent=(I>0?'+':'')+I.toFixed(1)+' A'+(I>0?' (out of screen)':I<0?' (into screen)':'');draw()};
+$('#tRing').onchange=draw;
+$('#sN').oninput=e=>{N=+e.target.value;$('#vN').textContent=N;draw()};
+$('#sC').oninput=e=>{Ic=+e.target.value;$('#vC').textContent=Ic.toFixed(1)+' A';draw()};
+$('#core').onchange=e=>{core=e.target.value;draw()};
+$('#rev').onclick=()=>{dir=-dir;draw()};
+$('#sT').oninput=e=>{T=+e.target.value;$('#vT').textContent=T};
+$('#sM').oninput=e=>{Mstr=+e.target.value;$('#vM').textContent={0.5:'Weak',1:'Normal',1.5:'Strong',2:'Very strong'}[Mstr]};
+$('#sA').oninput=e=>{$('#vA').textContent={0.5:'Very slow',1:'Slow',1.5:'Medium',2:'Fast',2.5:'Faster',3:'Very fast'}[e.target.value]};
+$('#auto').onclick=()=>{auto=!auto;$('#auto').textContent=auto?'⏸ Stop':'▶ Auto move';if(auto){const g=indGeom();autoT=Math.asin(Math.max(-1,Math.min(1,(mag.x-g.cx)/Math.min(V.W*.4,g.cx-60))))}};
+$('#flipM').onclick=()=>{mDir=-mDir};
+const QUIZ=[
+ {q:'What is produced around a wire carrying an electric current?',a:['A magnetic field','A gravitational field only','Nothing','Static charge'],why:'Oersted discovered that any electric current produces a magnetic field around it.'},
+ {q:'The magnetic field lines around a straight current-carrying wire are…',a:['circles around the wire','straight lines parallel to the wire','straight lines pointing away from the wire','only at the ends of the wire'],why:'The field forms concentric circles centred on the wire.'},
+ {q:'If the current in a wire is doubled, the magnetic field at the same distance…',a:['doubles','halves','stays the same','becomes four times bigger'],why:'B = μ₀I/(2πr) — the field is directly proportional to the current.'},
+ {q:'Moving twice as far from a straight wire makes the magnetic field…',a:['half as strong','twice as strong','four times weaker','unchanged'],why:'B is inversely proportional to the distance r.'},
+ {q:'Which change would make an electromagnet stronger?',a:['Adding more turns of wire','Using fewer turns','Removing the iron core','Reducing the current'],why:'More turns, more current, or a soft iron core all increase the field.'},
+ {q:'Why is a soft iron core used in an electromagnet?',a:['It greatly increases the magnetic field and loses its magnetism quickly when switched off','It stops current flowing','It is a good insulator','It makes the coil lighter'],why:'Soft iron magnetises strongly and demagnetises easily, so the magnet can be switched on and off.'},
+ {q:'What happens to the poles of an electromagnet if the current is reversed?',a:['The north and south poles swap','Nothing changes','It stops being a magnet','Both ends become north'],why:'The direction of the field depends on the direction of the current.'},
+ {q:'Which rule gives the direction of the field around a wire?',a:['The right-hand grip rule','The left-hand rule for motors only','Ohm’s law','The law of reflection'],why:'Thumb along the current; curled fingers show the field direction.'},
+ {q:'A magnet is held still inside a coil connected to a meter. The meter reads…',a:['zero','a steady large voltage','a voltage that keeps increasing','the magnet’s mass'],why:'Only a CHANGING magnetic field induces a voltage. No movement means no change.'},
+ {q:'Which would NOT increase the voltage induced in a coil?',a:['Moving the magnet more slowly','Moving the magnet faster','Using a stronger magnet','Using more turns on the coil'],why:'Moving more slowly makes the field change more slowly, so the induced voltage is smaller.'},
+ {q:'Pushing a magnet into a coil gives a positive reading. Pulling it out gives…',a:['a negative reading (opposite direction)','a positive reading','no reading','the same reading as pushing in'],why:'Reversing the motion reverses the direction of the induced current.'},
+ {q:'Lenz’s law says the induced current…',a:['opposes the change that caused it','helps the magnet move faster','always flows clockwise','is always zero'],why:'The coil becomes a magnet that pushes back against the motion — energy is conserved.'},
+ {q:'Which device uses electromagnetic induction to generate electricity?',a:['A generator (dynamo)','A light bulb','A battery','A thermometer'],why:'Generators spin coils and magnets relative to each other to induce a voltage.'},
+ {q:'Which everyday device uses an electromagnet?',a:['An electric doorbell or scrap-yard crane','A wooden chair','A glass window','A rubber band'],why:'Electromagnets can be switched on and off, making them useful in bells, relays, cranes and speakers.'},
+ {q:'The unit of magnetic field strength (magnetic flux density) is the…',a:['tesla (T)','volt (V)','newton (N)','ampere (A)'],why:'Magnetic flux density B is measured in teslas.'},
+ {q:'Inside a long current-carrying coil (solenoid), the magnetic field is…',a:['strong and nearly uniform','zero','strongest at the very centre of each wire','pointing randomly'],why:'The fields from all the turns add up to a strong, nearly uniform field inside.'}];
+function setMode(m){mode=m;showSide(m);const isQuiz=m==='quiz';pane.hidden=!isQuiz;cv.style.visibility=isQuiz?'hidden':'visible';stopLoop();
+  if(m==='wire'){setStatus('Change the current · drag the probe to measure B');startLoop()}
+  if(m==='coil'){setStatus('Change turns, current and core — how many clips can it lift?');startLoop()}
+  if(m==='ind'){setStatus('Drag the magnet through the coil — or press Auto move');hist=[];startLoop()}
+  if(isQuiz){setStatus('Electromagnetism quiz');runQuiz(pane,QUIZ,8,'em_quiz','Electromagnetism quiz')}}
+setModes(setMode);
+function newGame(){if(mode==='wire'){probe=null;I=4;$('#sI').value=4;$('#sI').oninput({target:$('#sI')})}else if(mode==='coil'){N=100;Ic=2;core='air';dir=1;$('#sN').value=100;$('#sC').value=2;$('#core').value='air';$('#vN').textContent=100;$('#vC').textContent='2.0 A';draw()}else if(mode==='ind'){mag=null;lastX=null;auto=false;$('#auto').textContent='▶ Auto move';hist=[];emf=0;vel=0}else setMode('quiz')}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopLoop();else if(mode!=='quiz')startLoop()});
+setMode('wire');
+</script>
+</body>
+</html>

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Force Lab: F = ma — Free Interactive Science Tool | Brinkley-EAST</title>
+<meta name="description" content="Free interactive F = ma simulator. Push a cart with different forces, masses and friction, watch the velocity-time graph, record results and practise force, mass and acceleration problems.">
+<meta name="theme-color" content="#0b1220">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brinkley-EAST">
+<meta property="og:title" content="Force Lab: F = ma — Brinkley-EAST">
+<meta property="og:description" content="Free interactive F = ma simulator. Push a cart with different forces, masses and friction, watch the velocity-time graph, record results and practise force, mass and acceleration problems.">
+<meta property="og:url" content="https://jlt67x.com/com3Force_Lab.html">
+<meta property="og:image" content="https://jlt67x.com/com3Force_Lab.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Force Lab: F = ma", "description": "Free interactive F = ma simulator. Push a cart with different forces, masses and friction, watch the velocity-time graph, record results and practise force, mass and acceleration problems.", "url": "https://jlt67x.com/com3Force_Lab.html", "learningResourceType": "Interactive simulation", "educationalLevel": "Middle school, High school", "teaches": ["Newton's second law", "F = ma", "Net force", "Friction", "Acceleration", "Velocity-time graphs"], "inLanguage": "en", "isAccessibleForFree": true, "isPartOf": {"@type": "WebSite", "name": "Brinkley-EAST", "url": "https://jlt67x.com/"}}</script>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131c2e;--panel2:#18233a;--line:#26324d;--text:#e8eefc;--muted:#9aa8c7;--gold:#e8c26a;--gold2:#f7e7b4;--cyan:#38bdf8;--green:#4ade80;--red:#f87171;--violet:#a78bfa;--orange:#fb923c;--pink:#f472b6}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(900px 500px at 85% -10%,rgba(56,189,248,.10),transparent 60%),radial-gradient(700px 420px at -10% 10%,rgba(232,194,106,.08),transparent 60%),var(--bg)}
+.app{max-width:1280px;margin:0 auto;padding:14px 16px 72px}
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;min-width:0}
+.brand .logo{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;font-size:23px;background:linear-gradient(135deg,#f7e7b4,#d9b45a 50%,#a9802f);box-shadow:0 6px 18px rgba(232,194,106,.25)}
+.brand h1{margin:0;font-size:22px;line-height:1.15}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font:600 14px system-ui,sans-serif;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer}
+.tabs button:hover{border-color:var(--gold)}
+.tabs button[aria-selected=true]{background:linear-gradient(135deg,#f7e7b4,#d9b45a);color:#1a1405;border-color:transparent}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:14px}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.stage{padding:8px;position:relative}
+.stage canvas{display:block;width:100%;border-radius:10px;background:#0a1020;touch-action:manipulation}
+.stage .tag{position:absolute;left:18px;bottom:14px;font-size:12px;color:var(--muted);pointer-events:none}
+.side{display:flex;flex-direction:column;gap:12px;min-width:0}
+h2{font-size:16px;margin:0 0 10px;color:var(--gold2)}
+h3{font-size:15px;margin:14px 0 6px;color:var(--gold2)}
+.ctl{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
+.ctl .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ctl label,.lbl{font-weight:600;font-size:14px}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--gold2);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--gold);margin:4px 0}
+input[type=number],input[type=text]{font:600 16px system-ui,sans-serif;color:var(--text);background:#0c1426;border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;margin:4px 0}
+.chk input{width:17px;height:17px;accent-color:var(--gold)}
+.btn{font:700 14px system-ui,sans-serif;color:var(--text);background:#1d2944;border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn:hover{border-color:var(--gold)}
+.btn{text-decoration:none}
+.btn.gold{background:linear-gradient(135deg,#f7e7b4,#d9b45a);color:#1a1405;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns .btn{flex:1 1 auto}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:600 13px system-ui,sans-serif;color:var(--text);background:#0c1426;border:1px solid var(--line);border-radius:999px;padding:6px 11px;cursor:pointer;flex:1 1 auto}
+.seg button[aria-pressed=true]{background:rgba(232,194,106,.16);border-color:var(--gold);color:var(--gold2)}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.read div{background:#0c1426;border:1px solid var(--line);border-radius:10px;padding:7px 10px;min-width:0}
+.read small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.read b{font-size:17px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.read .wide{grid-column:1/-1}
+.note{color:var(--muted);font-size:13.5px;margin:6px 0 0}
+.msg{border-radius:10px;padding:8px 12px;background:rgba(56,189,248,.10);border:1px solid rgba(56,189,248,.35);font-size:14px}
+.msg.warn{background:rgba(248,113,113,.12);border-color:rgba(248,113,113,.45)}
+.msg.good{background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.45)}
+.formula{font:700 20px "Cambria Math",Georgia,serif;color:var(--gold2);text-align:center;padding:8px;background:#0c1426;border:1px solid var(--line);border-radius:12px;margin:6px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card p{margin:6px 0}
+.card ul{margin:6px 0;padding-left:20px}.card li{margin:3px 0}
+table.data{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+table.data th,table.data td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+table.data tr.tot td{font-weight:800;color:var(--gold2);border-top:2px solid var(--line)}
+.scroll{overflow-x:auto}
+.steps{margin:0;padding-left:22px}.steps li{margin:7px 0}
+.steps .eq{display:block;font-family:"Cambria Math",Georgia,serif;font-size:16px;color:var(--gold2);margin-top:2px;overflow-wrap:anywhere}
+.ok{color:var(--green)}.bad{color:var(--red)}
+.k{color:var(--gold2);font-weight:700}
+/* practice */
+.pq{max-width:880px;margin:0 auto}
+.pq-top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:12px}
+.pq-top .seg{flex:0 1 320px}
+.score{display:flex;gap:14px;font-size:14px;color:var(--muted)}.score b{color:var(--gold2);font-size:17px}
+.pq-tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1a1405;background:var(--gold);border-radius:999px;padding:2px 10px}
+.pq-q{font-size:17px;margin:10px 0}
+.pq-fig{display:flex;justify-content:center}.pq-fig svg{max-width:100%;height:auto}
+.pq-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.pq-form input{flex:1 1 160px;max-width:260px}
+.pq-unit{font-weight:700;color:var(--muted)}
+.pq-choices{display:grid;gap:8px;width:100%}
+.pq-choices button{text-align:left;font:600 15px system-ui,sans-serif;color:var(--text);background:#0c1426;border:1px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer}
+.pq-choices button:hover{border-color:var(--gold)}
+.pq-choices button.right{border-color:var(--green);background:rgba(74,222,128,.14)}
+.pq-choices button.wrong{border-color:var(--red);background:rgba(248,113,113,.14)}
+.pq-fb{min-height:24px;font-weight:700;margin:6px 0}
+.pq-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pq-more{margin-top:10px}
+.pq-more:empty{display:none}
+.hintbox{border-left:4px solid var(--gold);background:rgba(232,194,106,.08);padding:8px 12px;border-radius:0 10px 10px 0;margin-top:8px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+@media (max-width:920px){.lab{grid-template-columns:minmax(0,1fr)}
+  /* phones/tablets: animation first, then the controls, then the explanations */
+  .lab>.col{display:contents}.lab>.col>*{order:2}.lab>.col>.stage:first-child{order:0}.lab>.side{order:1}}
+@media (max-width:560px){.app{padding:10px 10px 72px}.brand h1{font-size:19px}.tabs{width:100%}.tabs button{flex:1 1 auto;padding:8px 10px}.read b{font-size:16px}.card{padding:12px}.formula{font-size:17px}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="brand"><div class="logo" aria-hidden="true">🛒</div><div><h1>Force Lab: F = ma</h1><p>Push a cart, change the mass and friction, and discover Newton’s second law</p></div></div>
+  <nav class="tabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-tab="lab" aria-controls="pane-lab" aria-selected="true" tabindex="0">🧪 Experiment</button><button type="button" role="tab" data-tab="formula" aria-controls="pane-formula" aria-selected="false" tabindex="-1">🔺 Formula</button><button type="button" role="tab" data-tab="practice" aria-controls="pane-practice" aria-selected="false" tabindex="-1">✏️ Practice</button></nav>
+</header>
+<main>
+<section class="pane" id="pane-lab" role="tabpanel" aria-label="Experiment">
+  <div class="lab">
+    <div class="col">
+      <div class="card stage"><canvas id="fCan" aria-label="A cart on a 30 metre track with force arrows"></canvas></div>
+      <div class="card stage"><canvas id="gCan" aria-label="Velocity against time graph"></canvas></div>
+      <div class="card scroll">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2 style="margin:0">Results table</h2><button type="button" class="btn" id="fClear">Clear table</button></div>
+        <table class="data" style="margin-top:8px"><thead><tr><th>Run</th><th>Force F</th><th>Mass m</th><th>Friction</th><th>Net force</th><th>Acceleration a</th><th>Time to 30 m</th></tr></thead><tbody id="fRows"><tr><td colspan="7" class="note">Press ▶ Go to run the cart. Each run is added here.</td></tr></tbody></table>
+        <p class="note">Spot the pattern: keep the mass the same and double the force — what happens to <i>a</i>? Now keep the force the same and double the mass.</p>
+      </div>
+    </div>
+    <div class="side">
+      <div class="card">
+        <h2>Controls</h2>
+        <div class="ctl"><div class="row"><label for="fF">Pushing force F</label><output id="fF-o"></output></div><input type="range" id="fF" min="0" max="50" step="1" value="20"></div>
+        <div class="ctl"><div class="row"><label for="fM">Mass of cart m</label><output id="fM-o"></output></div><input type="range" id="fM" min="1" max="20" step="1" value="5"></div>
+        <div class="lbl">Friction</div>
+        <div class="seg" id="fMu" style="margin:6px 0 12px"><button type="button" data-v="0" aria-pressed="true">None</button><button type="button" data-v="0.05" aria-pressed="false">Low</button><button type="button" data-v="0.2" aria-pressed="false">High</button></div>
+        <div class="btns"><button type="button" class="btn gold" id="fGo">▶ Go</button><button type="button" class="btn" id="fReset">↺ Reset</button></div>
+        <p class="note">You can change the force while the cart is moving. Try setting it to 0 — with no friction the cart keeps going forever!</p>
+      </div>
+      <div class="card">
+        <div class="read">
+          <div><small>Friction force</small><b id="fRf"></b></div>
+          <div><small>Net force</small><b id="fRn"></b></div>
+          <div class="wide"><small>Acceleration a = F<sub>net</sub> ÷ m</small><b id="fRa"></b></div>
+          <div><small>Velocity</small><b id="fRv"></b></div>
+          <div><small>Distance</small><b id="fRd"></b></div>
+          <div><small>Time</small><b id="fRt"></b></div>
+        </div>
+        <div id="fMsg" class="msg" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pane" id="pane-formula" role="tabpanel" aria-label="Formula" hidden>
+  <div class="lab">
+    <div class="col">
+      <div class="card">
+        <h2>The F = ma triangle</h2>
+        <p class="note">Choose what you want to find. Cover it in the triangle and the other two show you what to do.</p>
+        <div class="seg" id="tFind" style="margin:10px 0"><button type="button" data-v="F" aria-pressed="true">Find F</button><button type="button" data-v="m" aria-pressed="false">Find m</button><button type="button" data-v="a" aria-pressed="false">Find a</button></div>
+        <div style="display:flex;justify-content:center"><svg id="tri" viewBox="0 0 300 230" width="300" style="max-width:100%;height:auto" aria-label="Formula triangle"></svg></div>
+        <div id="tCtl"></div>
+        <div class="formula" id="tOut"></div>
+        <ol class="steps" id="tSteps"></ol>
+      </div>
+    </div>
+    <div class="side">
+      <div class="card">
+        <h2>What the letters mean</h2>
+        <ul>
+          <li><b>F</b> — net (resultant) force in <b>newtons (N)</b></li>
+          <li><b>m</b> — mass in <b>kilograms (kg)</b></li>
+          <li><b>a</b> — acceleration in <b>metres per second squared (m/s²)</b></li>
+        </ul>
+        <p class="note">1 newton is the force that makes a 1 kg mass speed up by 1 m/s every second: 1 N = 1 kg·m/s².</p>
+      </div>
+      <div class="card">
+        <h2>Three big ideas</h2>
+        <ul>
+          <li><b>Bigger force → bigger acceleration.</b> Double the force, double the acceleration.</li>
+          <li><b>Bigger mass → smaller acceleration.</b> Double the mass, half the acceleration.</li>
+          <li><b>Only the net force counts.</b> If forces are balanced (net force = 0) the object does not speed up or slow down.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Worked example</h2>
+        <p>A 1200 kg car speeds up at 2.5 m/s². What net force acts on it?</p>
+        <ol class="steps"><li><span class="eq">F = m × a</span></li><li><span class="eq">F = 1200 × 2.5 = 3000 N</span></li></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pane" id="pane-practice" role="tabpanel" aria-label="Practice questions" hidden>
+  <div id="practice"></div>
+</section>
+</main>
+
+</div>
+<script>
+(()=>{
+
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const STILL=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* number helpers */
+function sig(x,n=3){if(!isFinite(x))return"—";if(x===0)return"0";return String(+x.toPrecision(n));}
+function fx(x,d=2){if(!isFinite(x))return"—";return(Math.abs(x)<5e-10?0:x).toFixed(d);}
+function sci(x,n=3){ /* HTML: 5.45 × 10<sup>14</sup> */
+  if(!isFinite(x))return"—";if(x===0)return"0";const a=Math.abs(x);
+  if(a>=0.01&&a<1e5)return sig(x,n);
+  const e=Math.floor(Math.log10(a));let m=x/Math.pow(10,e);m=+m.toPrecision(n);
+  if(Math.abs(m)>=10){m/=10;return sig(m,n)+" × 10<sup>"+(e+1)+"</sup>";}
+  return sig(m,n)+" × 10<sup>"+e+"</sup>";}
+function sciTxt(x,n=3){return sci(x,n).replace(/<sup>/g,"^").replace(/<\/sup>/g,"");}
+function parseNum(s){ /* accepts 5e14, 5x10^14, 5×10^14, 5*10^14, 1,234.5, ½ */
+  s=String(s).trim().replace(/\s+/g,"").replace(/,/g,"").replace(/−/g,"-");
+  const m=s.match(/^([-+]?\d*\.?\d+)(?:[x×*]10\^?([-+]?\d+))?$/i);
+  if(m)return parseFloat(m[1])*(m[2]!=null?Math.pow(10,+m[2]):1);
+  const v=Number(s);return s!==""&&isFinite(v)?v:NaN;}
+const rnd=(a,b)=>a+Math.random()*(b-a), ri=(a,b)=>Math.floor(rnd(a,b+1)), pick=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+
+/* segmented buttons: <div class="seg" data-seg="name"> */
+function seg(el,onChange){const bs=[...el.querySelectorAll("button")];
+  const set=v=>{bs.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===String(v))));};
+  bs.forEach(b=>b.addEventListener("click",()=>{set(b.dataset.v);onChange(b.dataset.v);}));
+  return{set,get:()=>{const b=bs.find(b=>b.getAttribute("aria-pressed")==="true");return b?b.dataset.v:null;}};}
+/* slider with live output */
+function slider(id,onInput,show){const i=$("#"+id),o=$("#"+id+"-o");
+  const up=()=>{if(o)o.textContent=show?show(+i.value):i.value;onInput&&onInput(+i.value);};
+  i.addEventListener("input",up);up();return i;}
+
+/* tabs */
+const TAB_HOOKS={};
+function showTab(id,focus){
+  const btn=$(`.tabs button[data-tab="${id}"]`);if(!btn)return;
+  $$(".tabs button").forEach(b=>{const on=b===btn;b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1;});
+  $$("section.pane").forEach(s=>s.hidden=s.id!=="pane-"+id);
+  if(focus)btn.focus();
+  (TAB_HOOKS[id]||(()=>{}))();
+  window.dispatchEvent(new Event("resize"));
+}
+$$(".tabs button").forEach((b,i,all)=>{
+  b.addEventListener("click",()=>showTab(b.dataset.tab));
+  b.addEventListener("keydown",e=>{const k=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!k)return;e.preventDefault();showTab(all[(i+k+all.length)%all.length].dataset.tab,true);});
+});
+
+/* responsive, crisp canvases */
+function stage(canvas,aspect,opts={}){
+  const ctx=canvas.getContext("2d"),st={ctx,canvas,w:0,h:0};
+  const fit=()=>{const w=canvas.parentElement.clientWidth-(opts.pad==null?16:opts.pad);if(w<=0)return;
+    let h=w/aspect;const maxH=Math.max(opts.minH||200,innerHeight*(opts.maxVH||0.6));if(h>maxH)h=maxH;if(opts.minH&&h<opts.minH)h=opts.minH;
+    h=Math.round(h);const d=Math.min(devicePixelRatio||1,2.5);
+    if(st.w===w&&st.h===h&&st.d===d)return;
+    canvas.style.height=h+"px";canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);st.w=w;st.h=h;st.d=d;
+    opts.onResize&&opts.onResize(st);};
+  addEventListener("resize",fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(canvas.parentElement);fit();
+  st.visible=()=>{const p=canvas.closest("section.pane");return st.w>0&&(!p||!p.hidden)&&!document.hidden;};
+  st.pos=e=>{const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};};
+  return st;}
+/* one animation clock for everything */
+const LOOPS=new Set();let _last=0;
+function _tick(t){const dt=Math.min(0.05,Math.max(0,(t-_last)/1000));_last=t;LOOPS.forEach(f=>{try{f(dt,t/1000);}catch(e){console.error(e);}});requestAnimationFrame(_tick);}
+requestAnimationFrame(_tick);
+
+/* drawing helpers */
+function arrow(ctx,x1,y1,x2,y2,col,w=4,head=12){const a=Math.atan2(y2-y1,x2-x1),L=Math.hypot(x2-x1,y2-y1);if(L<2)return;head=Math.min(head,L*0.6);
+  ctx.save();ctx.strokeStyle=ctx.fillStyle=col;ctx.lineWidth=w;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-Math.cos(a)*head*0.8,y2-Math.sin(a)*head*0.8);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-Math.cos(a-0.45)*head,y2-Math.sin(a-0.45)*head);ctx.lineTo(x2-Math.cos(a+0.45)*head,y2-Math.sin(a+0.45)*head);ctx.closePath();ctx.fill();ctx.restore();}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h);}
+function label(ctx,t,x,y,col="#e8eefc",size=13,align="center",weight=700,bg){ctx.save();ctx.font=`${weight} ${size}px system-ui,sans-serif`;ctx.textAlign=align;ctx.textBaseline="middle";
+  if(bg){const w=ctx.measureText(t).width+12;const bx=align==="center"?x-w/2:align==="left"?x-6:x-w+6;ctx.fillStyle=bg;rr(ctx,bx,y-size*0.8,w,size*1.6,6);ctx.fill();}
+  ctx.fillStyle=col;ctx.fillText(t,x,y);ctx.restore();}
+
+/* practice engine: gen(level) -> {tag,q,fig?,answer,unit,tol?,hint,steps[]} or {tag,q,choices[],correct,explain} */
+function Practice(root,key,gen){
+  root.innerHTML=`<div class="pq">
+  <div class="pq-top"><div class="seg" aria-label="Difficulty"><button type="button" data-v="0" aria-pressed="true">Easy</button><button type="button" data-v="1" aria-pressed="false">Medium</button><button type="button" data-v="2" aria-pressed="false">Hard</button></div>
+  <div class="score"><span>Score <b class="sc">0</b></span><span>Streak <b class="sk">0</b></span><span>Best streak <b class="bs">0</b></span></div></div>
+  <div class="card"><span class="pq-tag"></span><div class="pq-q"></div><div class="pq-fig"></div>
+  <form class="pq-form" autocomplete="off"></form><div class="pq-fb" role="status" aria-live="polite"></div>
+  <div class="pq-acts"><button type="button" class="btn hint">💡 Hint</button><button type="button" class="btn sol">📘 Show working</button><button type="button" class="btn gold next">Next question →</button></div>
+  <div class="pq-more"></div></div></div>`;
+  const q=s=>root.querySelector(s);let level=0,cur=null,state={},score=0,streak=0,best=store.get(key+"-best",0);
+  q(".bs").textContent=best;
+  seg(q(".seg"),v=>{level=+v;next();});
+  const fb=(t,c)=>{const e=q(".pq-fb");e.innerHTML=t;e.className="pq-fb "+(c||"");};
+  const win=()=>{if(state.done)return;state.done=true;score+=state.hint?5:10;streak++;if(streak>best){best=streak;store.set(key+"-best",best);}upd();};
+  const lose=()=>{streak=0;upd();};
+  const upd=()=>{q(".sc").textContent=score;q(".sk").textContent=streak;q(".bs").textContent=best;};
+  function next(){cur=gen(level);state={};fb("");q(".pq-more").innerHTML="";q(".pq-tag").textContent=cur.tag||"Question";q(".pq-q").innerHTML=cur.q;q(".pq-fig").innerHTML=cur.fig||"";
+    const f=q(".pq-form");
+    if(cur.choices){f.innerHTML=`<div class="pq-choices">${cur.choices.map((c,i)=>`<button type="button" data-i="${i}">${c}</button>`).join("")}</div>`;
+      f.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(state.done)return;const i=+b.dataset.i;
+        if(i===cur.correct){b.classList.add("right");fb("✔ Correct! "+(cur.explain||""),"ok");win();}
+        else{b.classList.add("wrong");state.wrong=(state.wrong||0)+1;fb("✘ Not quite — try another answer.","bad");lose();}});
+      q(".sol").textContent="📘 Explain";}
+    else{f.innerHTML=`<input type="text" inputmode="decimal" aria-label="Your answer" placeholder="Your answer"><span class="pq-unit">${cur.unit||""}</span><button class="btn gold" type="submit">Check</button>`;
+      q(".sol").textContent="📘 Show working";
+      if(matchMedia("(hover:hover) and (pointer:fine)").matches)f.querySelector("input").focus({preventScroll:true});}
+  }
+  q(".pq-form").addEventListener("submit",e=>{e.preventDefault();if(!cur||cur.choices)return;const v=parseNum(q(".pq-form input").value);
+    if(isNaN(v)){fb("Type a number first (you can write 5e14 or 5×10^14).","bad");return;}
+    const tol=cur.tol==null?0.02:cur.tol, ok=Math.abs(v-cur.answer)<=Math.max(Math.abs(cur.answer)*tol,1e-12);
+    if(ok){fb(`✔ Correct! ${cur.show||sig(cur.answer,4)} ${cur.unit||""}`,"ok");win();}
+    else{state.wrong=(state.wrong||0)+1;fb(state.wrong>=2?"✘ Not yet — try the hint or show the working.":"✘ Not quite — check your numbers and try again.","bad");lose();}});
+  q(".hint").onclick=()=>{state.hint=true;q(".pq-more").innerHTML=`<div class="hintbox">${cur.hint||"Write down what you know, pick the formula, then substitute."}</div>`;};
+  q(".sol").onclick=()=>{state.done=true;
+    if(cur.choices){const b=q(`.pq-choices button[data-i="${cur.correct}"]`);b&&b.classList.add("right");q(".pq-more").innerHTML=`<div class="hintbox">${cur.explain||""}</div>`;return;}
+    q(".pq-more").innerHTML=`<div class="hintbox"><b>Worked solution</b><ol class="steps">${cur.steps.map(s=>`<li>${s}</li>`).join("")}</ol><p>Answer: <span class="k">${cur.show||sig(cur.answer,4)} ${cur.unit||""}</span></p></div>`;};
+  q(".next").onclick=next;
+  next();
+}
+/* tiny WebAudio helper (sound starts only after a tap) */
+const AudioKit={ctx:null,get(){if(!this.ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;this.ctx=new A();}if(this.ctx.state==="suspended")this.ctx.resume();return this.ctx;}};
+
+const G=9.8, TRACK=30;
+const K={F:20,m:5,mu:0,x:0,v:0,t:0,run:false,done:false,pts:[],runs:[],n:0,logged:false};
+const COLS=["#38bdf8","#a78bfa","#f472b6","#4ade80","#fb923c"];
+const fSt=stage($("#fCan"),16/5,{minH:200,maxVH:0.4});
+const gSt=stage($("#gCan"),16/5,{minH:150,maxVH:0.3});
+slider("fF",v=>{K.F=v;fRead();},v=>v+" N");
+slider("fM",v=>{K.m=v;fRead();},v=>v+" kg");
+seg($("#fMu"),v=>{K.mu=+v;fRead();});
+function forces(){const fr=K.mu*K.m*G;let net,frAct;
+  if(K.v>1e-9){frAct=fr;net=K.F-fr;}
+  else if(K.F>fr){frAct=fr;net=K.F-fr;}
+  else{frAct=K.F;net=0;}           /* static friction just balances the push */
+  return{fr:frAct,net,a:net/K.m,stuck:K.v<=1e-9&&K.F<=fr&&K.F>0};}
+function fRead(){const f=forces();
+  $("#fRf").textContent=fx(f.fr,1)+" N";$("#fRn").textContent=fx(f.net,1)+" N";
+  $("#fRa").textContent=`${fx(f.net,1)} ÷ ${K.m} = ${fx(f.a,2)} m/s²`;
+  $("#fRv").textContent=fx(K.v,2)+" m/s";$("#fRd").textContent=fx(K.x,1)+" m";$("#fRt").textContent=fx(K.t,1)+" s";
+  const m=$("#fMsg");m.className="msg";
+  if(K.done)m.innerHTML=`🏁 Finished 30 m in <b>${fx(K.t,2)} s</b>, reaching ${fx(K.v,1)} m/s.`;
+  else if(f.stuck)m.innerHTML=`Friction (up to ${fx(K.mu*K.m*G,1)} N) is holding the cart still. Push harder than that to make it move!`,m.className="msg warn";
+  else if(K.F===0&&K.v<=1e-9)m.innerHTML="No force, no movement. Give the cart a push!";
+  else if(K.run&&f.net<0)m.innerHTML="The push is smaller than friction, so the net force points backwards and the cart <b>slows down</b>.";
+  else if(K.run&&Math.abs(f.net)<1e-9)m.innerHTML="Forces are balanced (net force = 0), so the cart moves at a <b>steady speed</b>.";
+  else m.innerHTML=`Net force ${fx(f.net,1)} N on ${K.m} kg gives a = <b>${fx(f.a,2)} m/s²</b>: the cart gains ${fx(f.a,2)} m/s of speed every second.`;}
+function logRun(){if(K.logged||K.t<0.3)return;K.logged=true;K.n++;const f=forces();
+  const tb=$("#fRows");if(K.n===1)tb.innerHTML="";
+  const tr=document.createElement("tr");tr.innerHTML=`<td><span style="color:${COLS[(K.n-1)%5]}">●</span> ${K.n}</td><td>${K.F} N</td><td>${K.m} kg</td><td>${fx(K.mu*K.m*G,1)} N</td><td>${fx(K.F-K.mu*K.m*G,1)} N</td><td>${fx(Math.max(0,(K.F-K.mu*K.m*G)/K.m),2)} m/s²</td><td>${K.done?fx(K.t,2)+" s":"—"}</td>`;tb.prepend(tr);}
+function reset(){logRun();if(K.pts.length>1){K.runs.push({pts:K.pts,col:K.col||COLS[0]});if(K.runs.length>4)K.runs.shift();}
+  Object.assign(K,{x:0,v:0,t:0,run:false,done:false,pts:[],logged:false});$("#fGo").textContent="▶ Go";fRead();}
+$("#fGo").onclick=()=>{if(K.done)reset();K.run=!K.run;$("#fGo").textContent=K.run?"⏸ Pause":"▶ Go";if(K.run&&!K.pts.length){K.pts.push([0,0]);K.col=COLS[K.n%5];}fRead();};
+$("#fReset").onclick=reset;
+$("#fClear").onclick=()=>{K.n=0;K.runs=[];$("#fRows").innerHTML='<tr><td colspan="7" class="note">Press ▶ Go to run the cart. Each run is added here.</td></tr>';};
+fRead();
+let wheel=0;
+function step(dt){
+  if(K.run&&!K.done){const f=forces();let v=K.v+f.a*dt;if(v<0)v=0;K.x+=(K.v+v)/2*dt;K.v=v;K.t+=dt;wheel+=K.v*dt;
+    if(!K.pts.length||K.t-K.pts[K.pts.length-1][0]>0.05)K.pts.push([K.t,K.v]);
+    if(K.x>=TRACK){K.x=TRACK;K.done=true;K.run=false;$("#fGo").textContent="↺ Again";K.pts.push([K.t,K.v]);logRun();}
+    if(K.v===0&&f.net<=0&&K.t>0.2&&!K.done){K.run=false;$("#fGo").textContent="▶ Go";logRun();}
+    fRead();}
+  drawTrack();drawGraph();}
+LOOPS.add(step);
+function drawTrack(){if(!fSt.visible())return;const {ctx,w:W,h:H}=fSt,f=forces();
+  ctx.fillStyle="#0c1426";ctx.fillRect(0,0,W,H);
+  const L=104,R=W-36,gy=H*0.7,px=(R-L)/TRACK;
+  /* floor & markers */
+  const fl=ctx.createLinearGradient(0,gy,0,H);fl.addColorStop(0,"#334155");fl.addColorStop(1,"#1e293b");ctx.fillStyle=fl;ctx.fillRect(0,gy,W,H-gy);
+  ctx.fillStyle=K.mu===0?"#7dd3fc":K.mu<0.1?"#94a3b8":"#a16207";ctx.globalAlpha=0.5;ctx.fillRect(0,gy,W,4);ctx.globalAlpha=1;
+  for(let m=0;m<=TRACK;m+=5){const x=L+m*px;ctx.fillStyle="#64748b";ctx.fillRect(x-1,gy+4,2,10);label(ctx,m+" m",x,gy+24,"#9aa8c7",11);}
+  const flx=L+TRACK*px;ctx.fillStyle="#e2e8f0";ctx.fillRect(flx,gy-70,3,70);for(let i=0;i<4;i++)for(let j=0;j<3;j++){ctx.fillStyle=(i+j)%2?"#0c1426":"#e2e8f0";ctx.fillRect(flx+3+i*7,gy-70+j*7,7,7);}
+  label(ctx,K.mu===0?"Surface: frictionless":K.mu<0.1?"Surface: low friction":"Surface: high friction",L,16,"#9aa8c7",12,"left",600);
+  /* cart */
+  const cw=74,ch=30,cx=L+K.x*px-cw/2-2,by=gy-14-ch; /* cart front sits on the distance mark */
+  if(K.v>0.5){ctx.strokeStyle="rgba(232,238,252,.25)";ctx.lineWidth=2;for(let i=0;i<3;i++){const l=Math.min(60,K.v*4);ctx.beginPath();ctx.moveTo(cx-cw/2-8-i*4,by+6+i*9);ctx.lineTo(cx-cw/2-8-l-i*4,by+6+i*9);ctx.stroke();}}
+  const blocks=Math.max(1,Math.round(K.m/2));for(let i=0;i<blocks;i++){const r=Math.floor(i/5),c=i%5;ctx.fillStyle=r%2?"#94a3b8":"#cbd5e1";rr(ctx,cx-cw/2+6+c*13,by-12-r*11,12,10,2);ctx.fill();}
+  ctx.fillStyle="#e8c26a";rr(ctx,cx-cw/2,by,cw,ch,6);ctx.fill();ctx.fillStyle="#a9802f";ctx.fillRect(cx-cw/2,by+ch-6,cw,6);
+  label(ctx,K.m+" kg",cx,by+ch/2-2,"#1a1405",13,"center",800);
+  [-cw/2+15,cw/2-15].forEach(o=>{const wx=cx+o,wy=gy-9;ctx.fillStyle="#111827";ctx.beginPath();ctx.arc(wx,wy,9,0,7);ctx.fill();ctx.strokeStyle="#9aa8c7";ctx.lineWidth=2;ctx.beginPath();const a=wheel/0.09;ctx.moveTo(wx+Math.cos(a)*7,wy+Math.sin(a)*7);ctx.lineTo(wx-Math.cos(a)*7,wy-Math.sin(a)*7);ctx.stroke();});
+  /* force arrows */
+  const sc=2.6, ay=by+ch/2;
+  if(K.F>0){arrow(ctx,cx-cw/2-6-K.F*sc,ay,cx-cw/2-4,ay,"#e8c26a",5,13);label(ctx,`push ${K.F} N`,cx-cw/2-6-K.F*sc/2,ay-16,"#f7e7b4",12,"center",800,"rgba(12,20,38,.75)");}
+  if(f.fr>0.05){arrow(ctx,cx+cw/2-4,gy-3,cx+cw/2-4-f.fr*sc,gy-3,"#f87171",4,11);label(ctx,`friction ${fx(f.fr,1)} N`,cx+cw/2+4,gy+40,"#fca5a5",11,"left",700,"rgba(12,20,38,.75)");}
+  if(Math.abs(f.net)>0.05){const ny=by-40;arrow(ctx,cx,ny,Math.max(8,Math.min(W-8,cx+f.net*sc)),ny,"#4ade80",5,13);label(ctx,`net ${fx(f.net,1)} N`,Math.min(W-50,Math.max(50,cx+f.net*sc/2)),ny-15,"#86efac",12,"center",800,"rgba(12,20,38,.75)");}
+  else label(ctx,"net force = 0",cx,by-40,"#9aa8c7",12,"center",700,"rgba(12,20,38,.75)");}
+function niceMax(v){const p=[2,5,10,15,20,30,40,60,80,100];return p.find(x=>x>=v)||Math.ceil(v/20)*20;}
+function drawGraph(){if(!gSt.visible())return;const {ctx,w:W,h:H}=gSt;ctx.fillStyle="#0c1426";ctx.fillRect(0,0,W,H);
+  const all=[...K.runs.flatMap(r=>r.pts),...K.pts];const tMax=niceMax(Math.max(5,...all.map(p=>p[0]))),vMax=niceMax(Math.max(4,...all.map(p=>p[1])));
+  const L=46,R=W-12,T=12,B=H-28,X=t=>L+(R-L)*t/tMax,Y=v=>B-(B-T)*v/vMax;
+  ctx.strokeStyle="#26324d";ctx.lineWidth=1;ctx.font="11px system-ui";ctx.fillStyle="#9aa8c7";
+  for(let i=0;i<=5;i++){const y=B-(B-T)*i/5;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(R,y);ctx.stroke();label(ctx,sig(vMax*i/5,3),L-6,y,"#9aa8c7",10,"right",500);}
+  for(let i=0;i<=5;i++){const x=L+(R-L)*i/5;label(ctx,sig(tMax*i/5,3),x,B+10,"#9aa8c7",10,"center",500);}
+  label(ctx,"velocity (m/s)",L+4,T+2,"#9aa8c7",11,"left",700);label(ctx,"time (s)",R,B+22,"#9aa8c7",11,"right",700);
+  const line=(pts,col,w,a)=>{if(pts.length<2)return;ctx.globalAlpha=a;ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));ctx.stroke();ctx.globalAlpha=1;};
+  K.runs.forEach(r=>line(r.pts,r.col,2,0.5));line(K.pts,K.col||COLS[K.n%5],3.5,1);
+  if(K.pts.length>1){const p=K.pts[K.pts.length-1];ctx.fillStyle=K.col||COLS[K.n%5];ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),4.5,0,7);ctx.fill();}
+  label(ctx,"slope of the line = acceleration",R,T+2,"#64748b",11,"right",600);}
+
+/* ---------- formula triangle ---------- */
+const TR={find:"F",F:12,m:4,a:3};
+const tri=$("#tri");
+function drawTri(){const R={F:"M150 12 L242 146 L58 146 Z",m:"M58 146 L150 146 L150 214 L12 214 Z",a:"M150 146 L242 146 L288 214 L150 214 Z"};
+  const col=k=>TR.find===k?"#1a1405":"#f7e7b4";
+  tri.innerHTML=`<path d="M150 12 L288 214 L12 214 Z" fill="#18233a"/><path d="${R[TR.find]}" fill="#e8c26a"/><path d="M150 12 L288 214 L12 214 Z" fill="none" stroke="#e8c26a" stroke-width="3"/><path d="M58 146 H242 M150 146 V214" stroke="#e8c26a" stroke-width="3"/>
+  <text x="150" y="112" text-anchor="middle" font-size="46" font-weight="800" fill="${col("F")}">F</text>
+  <text x="96" y="196" text-anchor="middle" font-size="40" font-weight="800" fill="${col("m")}">m</text>
+  <text x="204" y="196" text-anchor="middle" font-size="40" font-weight="800" fill="${col("a")}">a</text>
+  <text x="150" y="168" text-anchor="middle" font-size="12" fill="#9aa8c7">×</text>`;}
+const TDEF={F:["Force F","N",1,100,1],m:["Mass m","kg",1,50,1],a:["Acceleration a","m/s²",0.5,20,0.5]};
+function triCtl(){const ks=["F","m","a"].filter(k=>k!==TR.find);
+  $("#tCtl").innerHTML=ks.map(k=>`<div class="ctl"><div class="row"><label for="t${k}">${TDEF[k][0]}</label><output id="t${k}-o"></output></div><input type="range" id="t${k}" min="${TDEF[k][2]}" max="${TDEF[k][3]}" step="${TDEF[k][4]}" value="${TR[k]}"></div>`).join("");
+  ks.forEach(k=>slider("t"+k,v=>{TR[k]=v;triCalc();},v=>v+" "+TDEF[k][1]));drawTri();triCalc();}
+function triCalc(){let out,st;
+  if(TR.find==="F"){TR.F=TR.m*TR.a;out=`F = m × a = ${TR.m} × ${TR.a} = ${sig(TR.F,4)} N`;st=["Cover F: m and a sit side by side, so <b>multiply</b>.",`<span class="eq">F = ${TR.m} kg × ${TR.a} m/s² = ${sig(TR.F,4)} N</span>`];}
+  else if(TR.find==="m"){TR.m=TR.F/TR.a;out=`m = F ÷ a = ${TR.F} ÷ ${TR.a} = ${sig(TR.m,4)} kg`;st=["Cover m: F is above a, so <b>divide</b> F by a.",`<span class="eq">m = ${TR.F} N ÷ ${TR.a} m/s² = ${sig(TR.m,4)} kg</span>`];}
+  else{TR.a=TR.F/TR.m;out=`a = F ÷ m = ${TR.F} ÷ ${TR.m} = ${sig(TR.a,4)} m/s²`;st=["Cover a: F is above m, so <b>divide</b> F by m.",`<span class="eq">a = ${TR.F} N ÷ ${TR.m} kg = ${sig(TR.a,4)} m/s²</span>`];}
+  $("#tOut").textContent=out;$("#tSteps").innerHTML=st.map(s=>`<li>${s}</li>`).join("");}
+seg($("#tFind"),v=>{TR.find=v;triCtl();});triCtl();
+
+/* ---------- practice ---------- */
+Practice($("#practice"),"forcelab",lv=>{
+  const pool=[[findF,findA,findM],[grams,twoForces,findF,findA],[friction,vAfter,carForce,distQ]][lv];return pick(pool)();
+  function findF(){const m=pick([2,4,5,8,10,25,60,1200]),a=pick([0.5,1.5,2,3,4,6]);const F=m*a;
+    return{tag:"Find the force",q:`What net force is needed to give a <b>${m} kg</b> object an acceleration of <b>${a} m/s²</b>?`,answer:F,unit:"N",hint:"F = m × a",steps:[`<span class="eq">F = m × a</span>`,`<span class="eq">F = ${m} × ${a} = ${sig(F,5)} N</span>`]};}
+  function findA(){const m=pick([2,4,5,8,10,20,50]),F=pick([10,20,30,40,60,100,150]);const a=F/m;
+    return{tag:"Find the acceleration",q:`A net force of <b>${F} N</b> acts on a <b>${m} kg</b> trolley. What is its acceleration?`,answer:a,unit:"m/s²",hint:"a = F ÷ m",steps:[`<span class="eq">a = F ÷ m</span>`,`<span class="eq">a = ${F} ÷ ${m} = ${sig(a,4)} m/s²</span>`]};}
+  function findM(){const a=pick([2,2.5,4,5,8]),F=pick([20,40,60,100,200,500]);const m=F/a;
+    return{tag:"Find the mass",q:`A net force of <b>${F} N</b> makes an object accelerate at <b>${a} m/s²</b>. What is its mass?`,answer:m,unit:"kg",hint:"m = F ÷ a",steps:[`<span class="eq">m = F ÷ a</span>`,`<span class="eq">m = ${F} ÷ ${a} = ${sig(m,4)} kg</span>`]};}
+  function grams(){const g=pick([200,250,400,500,750]),a=pick([2,3,4,6,8]);const F=g/1000*a;
+    return{tag:"Watch the units",q:`A <b>${g} g</b> toy car accelerates at <b>${a} m/s²</b>. What net force acts on it?`,answer:F,unit:"N",hint:"Change grams to kilograms first: divide by 1000.",steps:[`Convert: <span class="eq">${g} g = ${g/1000} kg</span>`,`<span class="eq">F = m × a = ${g/1000} × ${a} = ${sig(F,4)} N</span>`]};}
+  function twoForces(){const m=pick([2,4,5,10]),F1=pick([30,40,50,60]),F2=pick([10,15,20]);const a=(F1-F2)/m;
+    return{tag:"Net force",q:`A <b>${m} kg</b> box is pushed right with <b>${F1} N</b> while friction pulls left with <b>${F2} N</b>. What is the box’s acceleration?`,answer:a,unit:"m/s²",hint:"Find the net force first: subtract the opposing force.",steps:[`Net force: <span class="eq">F = ${F1} − ${F2} = ${F1-F2} N</span>`,`<span class="eq">a = F ÷ m = ${F1-F2} ÷ ${m} = ${sig(a,4)} m/s²</span>`]};}
+  function friction(){const m=pick([5,10,20]),mu=pick([0.1,0.2,0.25]),F=pick([60,80,100,120]);const fr=mu*m*G,a=(F-fr)/m;
+    return{tag:"Friction",q:`A <b>${m} kg</b> crate is pushed with <b>${F} N</b>. The friction force is μ × m × g with μ = ${mu} and g = 9.8 N/kg. What is its acceleration?`,answer:a,unit:"m/s²",hint:"Friction = μ × m × g. Net force = push − friction. Then a = net ÷ m.",
+      steps:[`<span class="eq">friction = ${mu} × ${m} × 9.8 = ${sig(fr,4)} N</span>`,`<span class="eq">net force = ${F} − ${sig(fr,4)} = ${sig(F-fr,4)} N</span>`,`<span class="eq">a = ${sig(F-fr,4)} ÷ ${m} = ${sig(a,4)} m/s²</span>`]};}
+  function vAfter(){const m=pick([2,4,5,10]),F=pick([10,20,30,40]),t=pick([2,3,4,5]);const a=F/m,v=a*t;
+    return{tag:"Speed after a push",q:`A <b>${F} N</b> net force acts on a <b>${m} kg</b> cart that starts at rest. How fast is it going after <b>${t} s</b>?`,answer:v,unit:"m/s",hint:"Find a = F ÷ m, then v = a × t (it starts from rest).",steps:[`<span class="eq">a = ${F} ÷ ${m} = ${sig(a,4)} m/s²</span>`,`<span class="eq">v = a × t = ${sig(a,4)} × ${t} = ${sig(v,4)} m/s</span>`]};}
+  function carForce(){const m=pick([800,1000,1200,1500]),v=pick([10,15,20,25]),t=pick([5,8,10]);const a=v/t,F=m*a;
+    return{tag:"Car acceleration",q:`A <b>${m} kg</b> car goes from 0 to <b>${v} m/s</b> in <b>${t} s</b>. What average net force does the engine provide?`,answer:F,unit:"N",hint:"a = change in velocity ÷ time, then F = m × a.",steps:[`<span class="eq">a = ${v} ÷ ${t} = ${sig(a,4)} m/s²</span>`,`<span class="eq">F = ${m} × ${sig(a,4)} = ${sig(F,5)} N</span>`]};}
+  function distQ(){const m=pick([2,5,10]),F=pick([10,20,40]),t=pick([2,3,4]);const a=F/m,s=0.5*a*t*t;
+    return{tag:"Distance",q:`A <b>${m} kg</b> cart starts at rest and a <b>${F} N</b> net force pushes it for <b>${t} s</b>. How far does it travel? (s = ½ a t²)`,answer:s,unit:"m",hint:"Find a first, then use s = ½ × a × t².",steps:[`<span class="eq">a = ${F} ÷ ${m} = ${sig(a,4)} m/s²</span>`,`<span class="eq">s = ½ × ${sig(a,4)} × ${t}² = ${sig(s,4)} m</span>`]};}
+});
+
+})();
+</script>
+</body>
+</html>

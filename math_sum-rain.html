@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Sum Rain turns arithmetic practice into a fast, fun arcade game. Math answers rain down — pop the right one before it hits the floor.">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brinkley-EAST">
+<meta property="og:title" content="Sum Rain — Brinkley-EAST">
+<meta property="og:description" content="Math answers rain down — pop the right one before it hits the floor.">
+<meta property="og:url" content="https://jlt67x.com/com3Sum_Rain.html">
+<meta property="og:image" content="https://jlt67x.com/com3Sum_Rain.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Brinkley-EAST educational resource -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sum Rain — Free Interactive Math Tool | Brinkley-EAST</title>
+<style>
+  /* Layout: score strip, equation line, then a graph-paper field where answer bubbles fall toward a hatched floor. */
+  :root {
+    --bg: #e9eff5;
+    --paper: #f8fafc;
+    --grid: #d3dfeb;
+    --ink: #13233d;
+    --muted: #55688a;
+    --pen: #1f4fd8;
+    --good: #12803c;
+    --bad: #c1121f;
+    --bubble: #ffffff;
+    --veil: rgba(248, 250, 252, 0.93);
+    --font-ui: ui-rounded, "SF Pro Rounded", "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-num: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0a1424; --paper: #0f1d33; --grid: #1b2f4d; --ink: #e7eefb; --muted: #8ea3c2;
+      --pen: #6ea3ff; --good: #4ade80; --bad: #ff6b6b; --bubble: #15294a; --veil: rgba(15, 29, 51, 0.93);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0a1424; --paper: #0f1d33; --grid: #1b2f4d; --ink: #e7eefb; --muted: #8ea3c2;
+    --pen: #6ea3ff; --good: #4ade80; --bad: #ff6b6b; --bubble: #15294a; --veil: rgba(15, 29, 51, 0.93);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { height: 100%; }
+  body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    padding-inline: 16px;
+    padding-block: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .app { width: 100%; max-width: 680px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 1.7rem; font-weight: 800; letter-spacing: -0.01em; text-wrap: balance; }
+  h1 span { color: var(--pen); }
+  .stats { display: flex; gap: 18px; align-items: baseline; font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+  .stat { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; }
+  .stat small { font-family: var(--font-ui); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .stat b { font-size: 1.25rem; font-weight: 700; }
+
+  .hud { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 0.9rem; color: var(--muted); }
+  .hud-left, .hud-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .hud b { color: var(--ink); font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+  .lives { display: flex; gap: 6px; }
+  .pip { width: 16px; height: 16px; border-radius: 50%; background: var(--pen); border: 2px solid var(--ink); }
+  .pip.lost { background: transparent; border-style: dashed; border-color: var(--muted); }
+
+  .prompt-wrap { text-align: center; padding-block: 4px; }
+  .prompt {
+    margin: 0;
+    font-family: var(--font-num);
+    font-weight: 700;
+    font-size: clamp(2.1rem, 9vw, 3.4rem);
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+    min-height: 1.2em;
+    overflow-wrap: anywhere;
+  }
+  .prompt.reveal { color: var(--bad); }
+  .prompt.solved { color: var(--good); }
+  .hint { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); }
+
+  .field {
+    position: relative;
+    height: clamp(360px, 60vh, 520px);
+    overflow: hidden;
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    touch-action: manipulation;
+  }
+  .field.shake { animation: shake 0.3s; }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .floor {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 12px;
+    border-top: 2px solid var(--bad);
+    background: repeating-linear-gradient(135deg, var(--bad) 0 6px, transparent 6px 12px);
+    opacity: 0.6;
+  }
+
+  .b { position: absolute; left: 0; top: 0; will-change: transform; }
+  .bubble {
+    position: relative;
+    display: grid; place-items: center;
+    width: var(--size); height: var(--size);
+    border-radius: 50%;
+    border: 3px solid var(--pen);
+    background: var(--bubble);
+    color: var(--ink);
+    font-family: var(--font-num);
+    font-weight: 700;
+    font-size: calc(var(--size) * 0.36);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    padding: 0;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .bubble:hover { border-color: var(--ink); }
+  .bubble:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .bubble .k {
+    position: absolute; top: 5px; left: 50%; transform: translateX(-50%);
+    font-family: var(--font-ui); font-size: 0.6rem; font-weight: 700; color: var(--muted); opacity: 0.9;
+  }
+  .bubble.good { background: var(--good); border-color: var(--good); color: var(--paper); animation: pop 0.3s forwards; }
+  .bubble.bad { background: var(--bad); border-color: var(--bad); color: var(--paper); animation: pop 0.3s forwards; }
+  .bubble.gone { animation: fade 0.25s forwards; }
+  .bubble.reveal { background: var(--good); border-color: var(--good); color: var(--paper); }
+  .bubble.reveal .k, .bubble.good .k, .bubble.bad .k { color: var(--paper); }
+  @keyframes pop { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
+  @keyframes fade { to { opacity: 0; transform: scale(0.8); } }
+
+  .float {
+    position: absolute; z-index: 2; pointer-events: none;
+    font-family: var(--font-num); font-weight: 800; font-size: 1.3rem;
+    transform: translateX(-50%);
+    animation: rise 0.8s forwards;
+  }
+  .float.good { color: var(--good); }
+  .float.bad { color: var(--bad); }
+  @keyframes rise { from { opacity: 1; margin-top: 0; } to { opacity: 0; margin-top: -48px; } }
+
+  .overlay {
+    position: absolute; inset: 0; z-index: 5;
+    background: var(--veil);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px; padding: 20px; text-align: center;
+  }
+  .overlay h2 { margin: 0; font-size: 1.6rem; text-wrap: balance; }
+  .overlay p { margin: 0; color: var(--muted); max-width: 42ch; line-height: 1.5; font-size: 0.92rem; }
+  .overlay .big { font-family: var(--font-num); font-size: 2.4rem; font-weight: 800; color: var(--ink); }
+  .modes { display: flex; flex-direction: column; gap: 10px; width: min(100%, 360px); }
+
+  button.btn {
+    font-family: var(--font-ui);
+    font-size: 1rem; font-weight: 700;
+    color: var(--ink);
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    padding: 12px 16px;
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    touch-action: manipulation;
+  }
+  button.btn small { font-family: var(--font-num); font-weight: 500; font-size: 0.78rem; color: var(--muted); }
+  button.btn:hover { background: var(--pen); border-color: var(--pen); color: var(--paper); }
+  button.btn:hover small { color: var(--paper); }
+  button.btn:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+  button.btn.solid { background: var(--pen); border-color: var(--pen); color: var(--paper); justify-content: center; }
+  button.btn.quiet { border-color: var(--grid); color: var(--muted); padding: 8px 12px; font-size: 0.85rem; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  [hidden] { display: none !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .field.shake, .float { animation: none; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Sum Rain — Free Interactive Math Tool | Brinkley-EAST",
+  "description": "Sum Rain turns arithmetic practice into a fast, fun arcade game. Math answers rain down — pop the right one before it hits the floor.",
+  "url": "https://jlt67x.com/com3Sum_Rain.html",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Brinkley-EAST",
+    "url": "https://jlt67x.com/"
+  },
+  "learningResourceType": "Interactive educational tool"
+}
+</script>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Sum <span>Rain</span></h1>
+    <div class="stats">
+      <div class="stat"><small>Best</small><b id="best">0</b></div>
+      <div class="stat"><small>Score</small><b id="score">0</b></div>
+    </div>
+  </header>
+
+  <div class="hud">
+    <div class="hud-left">
+      <span class="lives" id="lives" aria-label="Lives"></span>
+      <span>Level <b id="level">1</b></span>
+      <span>Streak <b id="streak">0</b> <b id="mult"></b></span>
+    </div>
+    <div class="hud-right">
+      <button class="btn quiet" id="btnPause" type="button">Pause</button>
+      <button class="btn quiet" id="btnSound" type="button" aria-pressed="true">Sound on</button>
+    </div>
+  </div>
+
+  <div class="prompt-wrap">
+    <p class="prompt" id="prompt" aria-live="polite">Pick a mode</p>
+    <p class="hint">Tap the bubble with the right answer, or press 1 to 4. Don't let it touch the floor.</p>
+  </div>
+
+  <div class="field" id="field">
+    <div class="floor"></div>
+
+    <div class="overlay" id="menu">
+      <h2>Catch the right answer</h2>
+      <p>Answers rain down. Pop the correct one before it lands. Wrong pops and missed answers cost a life. You have three.</p>
+      <div class="modes">
+        <button class="btn" type="button" data-mode="add">Add and Subtract <small id="bestAdd"></small></button>
+        <button class="btn" type="button" data-mode="mul">Times Tables <small id="bestMul"></small></button>
+        <button class="btn" type="button" data-mode="mix">Mixed, with Division <small id="bestMix"></small></button>
+      </div>
+      <p>Keys 1, 2, 3 start a mode.</p>
+    </div>
+
+    <div class="overlay" id="paused" hidden>
+      <h2>Paused</h2>
+      <div class="row">
+        <button class="btn solid" id="btnResume" type="button">Resume</button>
+        <button class="btn" id="btnQuit" type="button">Change mode</button>
+      </div>
+    </div>
+
+    <div class="overlay" id="over" hidden>
+      <h2 id="overTitle">Out of lives</h2>
+      <div class="big" id="overScore">0</div>
+      <p id="overNote"></p>
+      <div class="row">
+        <button class="btn solid" id="btnAgain" type="button">Play again</button>
+        <button class="btn" id="btnMenu" type="button">Change mode</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var FLOOR = 12;
+  var field = document.getElementById('field');
+  var promptEl = document.getElementById('prompt');
+  var scoreEl = document.getElementById('score');
+  var bestEl = document.getElementById('best');
+  var levelEl = document.getElementById('level');
+  var streakEl = document.getElementById('streak');
+  var multEl = document.getElementById('mult');
+  var livesEl = document.getElementById('lives');
+  var menu = document.getElementById('menu');
+  var pausedEl = document.getElementById('paused');
+  var over = document.getElementById('over');
+  var btnPause = document.getElementById('btnPause');
+  var btnSound = document.getElementById('btnSound');
+
+  var MODE_NAMES = { add: 'Add and Subtract', mul: 'Times Tables', mix: 'Mixed' };
+  var state = 'menu';            // menu | playing | paused | over
+  var mode = 'add', score = 0, lives = 3, level = 1, solved = 0, streak = 0;
+  var problem = null, bubbles = [], roundOpen = false, lastT = 0, nextTimer = null;
+  var best = { add: 0, mul: 0, mix: 0 };
+  var soundOn = true, audioCtx = null;
+
+  try {
+    var saved = JSON.parse(localStorage.getItem('sum-rain-best') || '{}');
+    ['add', 'mul', 'mix'].forEach(function (m) { if (typeof saved[m] === 'number') best[m] = saved[m]; });
+  } catch (e) {}
+  function saveBest() { try { localStorage.setItem('sum-rain-best', JSON.stringify(best)); } catch (e) {} }
+
+  // ---------- helpers ----------
+  function rand(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function pick(arr) { return arr[rand(0, arr.length - 1)]; }
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) { var j = rand(0, i); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
+    return arr;
+  }
+  function mult() { return 1 + Math.min(3, Math.floor(streak / 4)); }
+
+  // ---------- sound ----------
+  function beep(freq, dur, type, vol, to) {
+    if (!soundOn) return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain(), n = audioCtx.currentTime;
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(freq, n);
+      if (to) o.frequency.exponentialRampToValueAtTime(to, n + dur);
+      g.gain.setValueAtTime(vol || 0.05, n);
+      g.gain.exponentialRampToValueAtTime(0.0001, n + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(n); o.stop(n + dur);
+    } catch (e) {}
+  }
+  var sfx = {
+    good: function () { beep(660, 0.1, 'triangle', 0.06); setTimeout(function () { beep(990, 0.14, 'triangle', 0.06); }, 70); },
+    bad: function () { beep(200, 0.28, 'sawtooth', 0.05, 90); },
+    level: function () { beep(523, 0.1, 'triangle', 0.06); setTimeout(function () { beep(659, 0.1, 'triangle', 0.06); }, 90); setTimeout(function () { beep(784, 0.18, 'triangle', 0.06); }, 180); }
+  };
+  btnSound.addEventListener('click', function () {
+    soundOn = !soundOn;
+    btnSound.textContent = soundOn ? 'Sound on' : 'Sound off';
+    btnSound.setAttribute('aria-pressed', String(soundOn));
+  });
+
+  // ---------- problems ----------
+  function makeProblem() {
+    var kind = mode === 'add' ? (Math.random() < 0.5 ? 'add' : 'sub')
+             : mode === 'mul' ? 'mul'
+             : pick(['add', 'sub', 'mul', 'div']);
+    var top = 10 + level * 8, a, b, ans, text, m;
+    if (kind === 'add') { a = rand(2, top); b = rand(2, top); ans = a + b; text = a + ' + ' + b; }
+    else if (kind === 'sub') { a = rand(5, top + 10); b = rand(2, a - 1); ans = a - b; text = a + ' − ' + b; }
+    else if (kind === 'mul') {
+      m = Math.min(12, 3 + level); a = rand(2, m); b = rand(2, 12);
+      if (Math.random() < 0.5) { var t = a; a = b; b = t; }
+      ans = a * b; text = a + ' × ' + b;
+    } else {
+      m = Math.min(12, 3 + level); b = rand(2, m); ans = rand(2, 12); a = b * ans; text = a + ' ÷ ' + b;
+    }
+    return { text: text, answer: ans };
+  }
+
+  function distractors(ans) {
+    var offsets = shuffle([-10, -5, -3, -2, -1, 1, 2, 3, 5, 10]);
+    var out = [];
+    for (var i = 0; i < offsets.length && out.length < 3; i++) {
+      var v = ans + offsets[i];
+      if (v >= 0 && v !== ans && out.indexOf(v) === -1) out.push(v);
+    }
+    var extra = ans + 11;
+    while (out.length < 3) { out.push(extra++); }
+    return out;
+  }
+
+  // ---------- HUD ----------
+  function hud() {
+    scoreEl.textContent = score;
+    bestEl.textContent = best[mode] || 0;
+    levelEl.textContent = level;
+    streakEl.textContent = streak;
+    multEl.textContent = mult() > 1 ? '×' + mult() : '';
+    var html = '';
+    for (var i = 0; i < 3; i++) html += '<span class="pip' + (i >= lives ? ' lost' : '') + '"></span>';
+    livesEl.innerHTML = html;
+  }
+  function menuBest() {
+    document.getElementById('bestAdd').textContent = 'best ' + best.add;
+    document.getElementById('bestMul').textContent = 'best ' + best.mul;
+    document.getElementById('bestMix').textContent = 'best ' + best.mix;
+  }
+
+  // ---------- rounds ----------
+  function clearBubbles() {
+    bubbles.forEach(function (b) { if (b.wrap.parentNode) b.wrap.parentNode.removeChild(b.wrap); });
+    bubbles = [];
+  }
+
+  function startRound() {
+    if (state === 'over' || state === 'menu') return;
+    clearBubbles();
+    problem = makeProblem();
+    promptEl.className = 'prompt';
+    promptEl.textContent = problem.text + ' = ?';
+    var opts = shuffle([problem.answer].concat(distractors(problem.answer)));
+    var size = Math.max(56, Math.min(92, field.clientWidth / 4 - 10));
+    field.style.setProperty('--size', size + 'px');
+    opts.forEach(function (v, i) {
+      var wrap = document.createElement('div'); wrap.className = 'b';
+      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'bubble';
+      btn.setAttribute('aria-label', 'Answer ' + v + ', key ' + (i + 1));
+      var k = document.createElement('span'); k.className = 'k'; k.textContent = i + 1;
+      var n = document.createElement('span'); n.textContent = v;
+      btn.appendChild(k); btn.appendChild(n); wrap.appendChild(btn); field.appendChild(wrap);
+      var b = { wrap: wrap, btn: btn, value: v, col: i, size: size, y: -size - Math.random() * 80, dead: false };
+      btn.addEventListener('pointerdown', function (e) { e.preventDefault(); choose(b); });
+      btn.addEventListener('click', function () { choose(b); });
+      bubbles.push(b);
+    });
+    roundOpen = true;
+    place(true);
+  }
+
+  function place(force) {
+    var W = field.clientWidth;
+    bubbles.forEach(function (b) {
+      if (b.dead && !force) return;
+      var x = (b.col + 0.5) * W / 4 - b.size / 2;
+      b.wrap.style.transform = 'translate(' + x + 'px,' + b.y + 'px)';
+    });
+  }
+
+  function floatText(txt, b, cls) {
+    var W = field.clientWidth;
+    var s = document.createElement('div');
+    s.className = 'float ' + cls; s.textContent = txt;
+    s.style.left = ((b.col + 0.5) * W / 4) + 'px';
+    s.style.top = Math.max(10, b.y) + 'px';
+    field.appendChild(s);
+    setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 800);
+  }
+
+  function choose(b) {
+    if (state !== 'playing' || b.dead || !roundOpen) return;
+    b.dead = true;
+    if (b.value === problem.answer) {
+      roundOpen = false;
+      var H = field.clientHeight - FLOOR;
+      var frac = Math.max(0, Math.min(1, 1 - (b.y + b.size) / H));
+      streak++; solved++;
+      var gained = (10 + Math.round(frac * 10)) * mult();
+      score += gained;
+      b.btn.classList.add('good');
+      floatText('+' + gained, b, 'good');
+      promptEl.className = 'prompt solved';
+      promptEl.textContent = problem.text + ' = ' + problem.answer;
+      bubbles.forEach(function (o) { if (o !== b && !o.dead) { o.dead = true; o.btn.classList.add('gone'); } });
+      var newLevel = 1 + Math.floor(solved / 6);
+      if (newLevel > level) { level = newLevel; sfx.level(); } else { sfx.good(); }
+      hud();
+      queueRound(550);
+    } else {
+      lives--; streak = 0;
+      b.btn.classList.add('bad');
+      floatText('−1', b, 'bad');
+      sfx.bad();
+      field.classList.remove('shake'); void field.offsetWidth; field.classList.add('shake');
+      hud();
+      if (lives <= 0) gameOver();
+    }
+  }
+
+  function missed(b) {
+    roundOpen = false;
+    lives--; streak = 0;
+    b.btn.classList.add('reveal');
+    promptEl.className = 'prompt reveal';
+    promptEl.textContent = problem.text + ' = ' + problem.answer;
+    bubbles.forEach(function (o) { if (o !== b && !o.dead) { o.dead = true; o.btn.classList.add('gone'); } });
+    sfx.bad();
+    hud();
+    if (lives <= 0) { nextTimer = setTimeout(gameOver, 900); } else { queueRound(1100); }
+  }
+
+  function queueRound(ms) {
+    clearTimeout(nextTimer);
+    nextTimer = setTimeout(startRound, ms);
+  }
+
+  // ---------- flow ----------
+  function startGame(m) {
+    clearTimeout(nextTimer);
+    mode = m; score = 0; lives = 3; level = 1; solved = 0; streak = 0;
+    menu.hidden = true; pausedEl.hidden = true; over.hidden = true;
+    state = 'playing';
+    hud();
+    startRound();
+    lastT = performance.now();
+  }
+
+  function gameOver() {
+    clearTimeout(nextTimer);
+    state = 'over';
+    var isBest = score > (best[mode] || 0);
+    if (isBest) { best[mode] = score; saveBest(); }
+    hud();
+    document.getElementById('overTitle').textContent = isBest && score > 0 ? 'New best!' : 'Out of lives';
+    document.getElementById('overScore').textContent = score;
+    document.getElementById('overNote').textContent =
+      MODE_NAMES[mode] + ': reached level ' + level + ', solved ' + solved + '. Best is ' + best[mode] + '.';
+    over.hidden = false;
+  }
+
+  function toMenu() {
+    clearTimeout(nextTimer);
+    clearBubbles();
+    roundOpen = false;
+    state = 'menu';
+    pausedEl.hidden = true; over.hidden = true; menu.hidden = false;
+    promptEl.className = 'prompt';
+    promptEl.textContent = 'Pick a mode';
+    menuBest();
+  }
+
+  function pause() {
+    if (state !== 'playing') return;
+    state = 'paused';
+    pausedEl.hidden = false;
+    btnPause.textContent = 'Resume';
+  }
+  function resume() {
+    if (state !== 'paused') return;
+    state = 'playing';
+    pausedEl.hidden = true;
+    btnPause.textContent = 'Pause';
+    lastT = performance.now();
+  }
+
+  btnPause.addEventListener('click', function () { if (state === 'playing') pause(); else if (state === 'paused') resume(); });
+  document.getElementById('btnResume').addEventListener('click', resume);
+  document.getElementById('btnQuit').addEventListener('click', function () { btnPause.textContent = 'Pause'; toMenu(); });
+  document.getElementById('btnAgain').addEventListener('click', function () { startGame(mode); });
+  document.getElementById('btnMenu').addEventListener('click', toMenu);
+  Array.prototype.forEach.call(menu.querySelectorAll('[data-mode]'), function (el) {
+    el.addEventListener('click', function () { startGame(el.getAttribute('data-mode')); });
+  });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) pause(); });
+
+  document.addEventListener('keydown', function (e) {
+    var d = null;
+    if (/^(Digit|Numpad)[1-9]$/.test(e.code)) d = parseInt(e.code.slice(-1), 10);
+    if (state === 'menu' && d >= 1 && d <= 3) { startGame(['add', 'mul', 'mix'][d - 1]); return; }
+    if (state === 'playing' && d >= 1 && d <= 4) {
+      for (var i = 0; i < bubbles.length; i++) if (bubbles[i].col === d - 1) { choose(bubbles[i]); break; }
+      return;
+    }
+    if (e.code === 'Escape' || e.code === 'KeyP') {
+      if (state === 'playing') pause(); else if (state === 'paused') resume();
+    } else if (e.code === 'Enter' && state === 'over' && document.activeElement === document.body) {
+      startGame(mode);
+    }
+  });
+
+  // ---------- main loop ----------
+  function frame(t) {
+    requestAnimationFrame(frame);
+    if (state !== 'playing') { lastT = t; return; }
+    var dt = Math.min((t - lastT) / 1000, 0.05);
+    lastT = t;
+    var speed = Math.min(110, 34 + level * 8);
+    var floorY = field.clientHeight - FLOOR;
+    for (var i = 0; i < bubbles.length; i++) {
+      var b = bubbles[i];
+      if (b.dead) continue;
+      b.y += speed * dt;
+      if (b.y + b.size >= floorY) {
+        b.y = floorY - b.size;
+        if (roundOpen && b.value === problem.answer) { b.dead = true; missed(b); }
+        else { b.dead = true; b.btn.classList.add('gone'); }
+      }
+    }
+    place(false);
+  }
+
+  window.addEventListener('resize', function () { place(true); });
+  menuBest();
+  hud();
+  requestAnimationFrame(function (t) { lastT = t; frame(t); });
+})();
+</script>
+</body>
+</html>

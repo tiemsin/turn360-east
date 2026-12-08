@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Series Circuit Lab — Free Interactive Science Tool | Brinkley-EAST</title>
+<meta name="description" content="Free interactive series circuit simulator and calculator. Build a series circuit with up to five resistors or bulbs, see the voltage drop and current through each one, follow the step-by-step working and practise series circuit problems.">
+<meta name="theme-color" content="#0b1220">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brinkley-EAST">
+<meta property="og:title" content="Series Circuit Lab — Brinkley-EAST">
+<meta property="og:description" content="Free interactive series circuit simulator and calculator. Build a series circuit with up to five resistors or bulbs, see the voltage drop and current through each one, follow the step-by-step working and practise series circuit problems.">
+<meta property="og:url" content="https://jlt67x.com/com3Series_Circuit.html">
+<meta property="og:image" content="https://jlt67x.com/com3Series_Circuit.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Series Circuit Lab", "description": "Free interactive series circuit simulator and calculator. Build a series circuit with up to five resistors or bulbs, see the voltage drop and current through each one, follow the step-by-step working and practise series circuit problems.", "url": "https://jlt67x.com/com3Series_Circuit.html", "learningResourceType": "Interactive simulation", "educationalLevel": "Middle school, High school", "teaches": ["Series circuits", "Total resistance in series", "Voltage drop across resistors", "Current in series circuits", "Ohm's law", "Kirchhoff's voltage law"], "inLanguage": "en", "isAccessibleForFree": true, "isPartOf": {"@type": "WebSite", "name": "Brinkley-EAST", "url": "https://jlt67x.com/"}}</script>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131c2e;--panel2:#18233a;--line:#26324d;--text:#e8eefc;--muted:#9aa8c7;--gold:#e8c26a;--gold2:#f7e7b4;--cyan:#38bdf8;--green:#4ade80;--red:#f87171;--violet:#a78bfa;--orange:#fb923c;--pink:#f472b6}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(900px 500px at 85% -10%,rgba(56,189,248,.10),transparent 60%),radial-gradient(700px 420px at -10% 10%,rgba(232,194,106,.08),transparent 60%),var(--bg)}
+.app{max-width:1280px;margin:0 auto;padding:14px 16px 72px}
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;min-width:0}
+.brand .logo{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;font-size:23px;background:linear-gradient(135deg,#f7e7b4,#d9b45a 50%,#a9802f);box-shadow:0 6px 18px rgba(232,194,106,.25)}
+.brand h1{margin:0;font-size:22px;line-height:1.15}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font:600 14px system-ui,sans-serif;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer}
+.tabs button:hover{border-color:var(--gold)}
+.tabs button[aria-selected=true]{background:linear-gradient(135deg,#f7e7b4,#d9b45a);color:#1a1405;border-color:transparent}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:14px}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.stage{padding:8px;position:relative}
+.stage canvas{display:block;width:100%;border-radius:10px;background:#0a1020;touch-action:manipulation}
+.stage .tag{position:absolute;left:18px;bottom:14px;font-size:12px;color:var(--muted);pointer-events:none}
+.side{display:flex;flex-direction:column;gap:12px;min-width:0}
+h2{font-size:16px;margin:0 0 10px;color:var(--gold2)}
+h3{font-size:15px;margin:14px 0 6px;color:var(--gold2)}
+.ctl{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
+.ctl .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ctl label,.lbl{font-weight:600;font-size:14px}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--gold2);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--gold);margin:4px 0}
+input[type=number],input[type=text]{font:600 16px system-ui,sans-serif;color:var(--text);background:#0c1426;border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;margin:4px 0}
+.chk input{width:17px;height:17px;accent-color:var(--gold)}
+.btn{font:700 14px system-ui,sans-serif;color:var(--text);background:#1d2944;border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn:hover{border-color:var(--gold)}
+.btn{text-decoration:none}
+.btn.gold{background:linear-gradient(135deg,#f7e7b4,#d9b45a);color:#1a1405;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns .btn{flex:1 1 auto}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:600 13px system-ui,sans-serif;color:var(--text);background:#0c1426;border:1px solid var(--line);border-radius:999px;padding:6px 11px;cursor:pointer;flex:1 1 auto}
+.seg button[aria-pressed=true]{background:rgba(232,194,106,.16);border-color:var(--gold);color:var(--gold2)}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.read div{background:#0c1426;border:1px solid var(--line);border-radius:10px;padding:7px 10px;min-width:0}
+.read small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.read b{font-size:17px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.read .wide{grid-column:1/-1}
+.note{color:var(--muted);font-size:13.5px;margin:6px 0 0}
+.msg{border-radius:10px;padding:8px 12px;background:rgba(56,189,248,.10);border:1px solid rgba(56,189,248,.35);font-size:14px}
+.msg.warn{background:rgba(248,113,113,.12);border-color:rgba(248,113,113,.45)}
+.msg.good{background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.45)}
+.formula{font:700 20px "Cambria Math",Georgia,serif;color:var(--gold2);text-align:center;padding:8px;background:#0c1426;border:1px solid var(--line);border-radius:12px;margin:6px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card p{margin:6px 0}
+.card ul{margin:6px 0;padding-left:20px}.card li{margin:3px 0}
+table.data{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+table.data th,table.data td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+table.data tr.tot td{font-weight:800;color:var(--gold2);border-top:2px solid var(--line)}
+.scroll{overflow-x:auto}
+.steps{margin:0;padding-left:22px}.steps li{margin:7px 0}
+.steps .eq{display:block;font-family:"Cambria Math",Georgia,serif;font-size:16px;color:var(--gold2);margin-top:2px;overflow-wrap:anywhere}
+.ok{color:var(--green)}.bad{color:var(--red)}
+.k{color:var(--gold2);font-weight:700}
+/* practice */
+.pq{max-width:880px;margin:0 auto}
+.pq-top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:12px}
+.pq-top .seg{flex:0 1 320px}
+.score{display:flex;gap:14px;font-size:14px;color:var(--muted)}.score b{color:var(--gold2);font-size:17px}
+.pq-tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1a1405;background:var(--gold);border-radius:999px;padding:2px 10px}
+.pq-q{font-size:17px;margin:10px 0}
+.pq-fig{display:flex;justify-content:center}.pq-fig svg{max-width:100%;height:auto}
+.pq-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.pq-form input{flex:1 1 160px;max-width:260px}
+.pq-unit{font-weight:700;color:var(--muted)}
+.pq-choices{display:grid;gap:8px;width:100%}
+.pq-choices button{text-align:left;font:600 15px system-ui,sans-serif;color:var(--text);background:#0c1426;border:1px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer}
+.pq-choices button:hover{border-color:var(--gold)}
+.pq-choices button.right{border-color:var(--green);background:rgba(74,222,128,.14)}
+.pq-choices button.wrong{border-color:var(--red);background:rgba(248,113,113,.14)}
+.pq-fb{min-height:24px;font-weight:700;margin:6px 0}
+.pq-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pq-more{margin-top:10px}
+.pq-more:empty{display:none}
+.hintbox{border-left:4px solid var(--gold);background:rgba(232,194,106,.08);padding:8px 12px;border-radius:0 10px 10px 0;margin-top:8px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+@media (max-width:920px){.lab{grid-template-columns:minmax(0,1fr)}
+  /* phones/tablets: animation first, then the controls, then the explanations */
+  .lab>.col{display:contents}.lab>.col>*{order:2}.lab>.col>.stage:first-child{order:0}.lab>.side{order:1}}
+@media (max-width:560px){.app{padding:10px 10px 72px}.brand h1{font-size:19px}.tabs{width:100%}.tabs button{flex:1 1 auto;padding:8px 10px}.read b{font-size:16px}.card{padding:12px}.formula{font-size:17px}}
+
+table.cmp td,table.cmp th{text-align:left;white-space:normal}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="brand"><div class="logo" aria-hidden="true">🔋</div><div><h1>Series Circuit Lab</h1><p>Find the voltage drop and current in every resistor</p></div></div>
+  <nav class="tabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-tab="lab" aria-controls="pane-lab" aria-selected="true" tabindex="0">🔌 Lab</button><button type="button" role="tab" data-tab="rules" aria-controls="pane-rules" aria-selected="false" tabindex="-1">📘 Rules</button><button type="button" role="tab" data-tab="practice" aria-controls="pane-practice" aria-selected="false" tabindex="-1">✏️ Practice</button></nav>
+</header>
+<main>
+<section class="pane" id="pane-lab" role="tabpanel" aria-label="Circuit lab">
+  <div class="lab">
+    <div class="col">
+      <div class="card stage"><canvas id="ckCan" aria-label="Animated circuit diagram. Click a resistor to break it."></canvas><span class="tag" id="ckTip">Tip: click a resistor to break it</span></div>
+      <div class="card stage"><canvas id="chCan" aria-label="Chart of the circuit values"></canvas></div>
+      <div class="card scroll">
+        <h2>Results for every resistor</h2>
+        <table class="data"><thead><tr><th>Resistor</th><th>Resistance R</th><th>Voltage drop V</th><th>Current I</th><th>Power P</th></tr></thead><tbody id="ckRows"></tbody></table>
+        <div id="ckChecks" style="margin-top:10px;display:flex;flex-direction:column;gap:6px"></div>
+      </div>
+      <div class="card">
+        <h2>How it’s calculated</h2>
+        <ol class="steps" id="ckSteps"></ol>
+      </div>
+    </div>
+    <div class="side">
+      <div class="card">
+        <h2>Build your circuit</h2>
+        <div class="ctl"><div class="row"><label for="ckV">Battery voltage</label><output id="ckV-o"></output></div><input type="range" id="ckV" min="1.5" max="24" step="0.5" value="12"></div>
+        <div class="lbl">Number of resistors</div>
+        <div class="seg" id="ckN" style="margin:6px 0 10px"><button type="button" data-v="1" aria-pressed="false">1</button><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="3" aria-pressed="true">3</button><button type="button" data-v="4" aria-pressed="false">4</button><button type="button" data-v="5" aria-pressed="false">5</button></div>
+        <div id="ckRs"></div>
+        <label class="chk"><input type="checkbox" id="ckBulb"> Show as light bulbs</label>
+        <label class="chk"><input type="checkbox" id="ckFlow" checked> Show current flow</label>
+        <div class="btns" style="margin-top:8px"><button type="button" class="btn" id="ckRand">🎲 Random values</button><button type="button" class="btn" id="ckFix">🔧 Fix all</button></div>
+      </div>
+      <div class="card">
+        <div class="read" id="ckRead"></div>
+        <div id="ckMsg" class="msg" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pane" id="pane-rules" role="tabpanel" aria-label="Rules" hidden>
+  <div class="grid2" id="ckRules"></div>
+</section>
+
+<section class="pane" id="pane-practice" role="tabpanel" aria-label="Practice questions" hidden>
+  <div id="practice"></div>
+</section>
+</main>
+
+</div>
+<script>
+(()=>{
+
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const STILL=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* number helpers */
+function sig(x,n=3){if(!isFinite(x))return"—";if(x===0)return"0";return String(+x.toPrecision(n));}
+function fx(x,d=2){if(!isFinite(x))return"—";return(Math.abs(x)<5e-10?0:x).toFixed(d);}
+function sci(x,n=3){ /* HTML: 5.45 × 10<sup>14</sup> */
+  if(!isFinite(x))return"—";if(x===0)return"0";const a=Math.abs(x);
+  if(a>=0.01&&a<1e5)return sig(x,n);
+  const e=Math.floor(Math.log10(a));let m=x/Math.pow(10,e);m=+m.toPrecision(n);
+  if(Math.abs(m)>=10){m/=10;return sig(m,n)+" × 10<sup>"+(e+1)+"</sup>";}
+  return sig(m,n)+" × 10<sup>"+e+"</sup>";}
+function sciTxt(x,n=3){return sci(x,n).replace(/<sup>/g,"^").replace(/<\/sup>/g,"");}
+function parseNum(s){ /* accepts 5e14, 5x10^14, 5×10^14, 5*10^14, 1,234.5, ½ */
+  s=String(s).trim().replace(/\s+/g,"").replace(/,/g,"").replace(/−/g,"-");
+  const m=s.match(/^([-+]?\d*\.?\d+)(?:[x×*]10\^?([-+]?\d+))?$/i);
+  if(m)return parseFloat(m[1])*(m[2]!=null?Math.pow(10,+m[2]):1);
+  const v=Number(s);return s!==""&&isFinite(v)?v:NaN;}
+const rnd=(a,b)=>a+Math.random()*(b-a), ri=(a,b)=>Math.floor(rnd(a,b+1)), pick=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+
+/* segmented buttons: <div class="seg" data-seg="name"> */
+function seg(el,onChange){const bs=[...el.querySelectorAll("button")];
+  const set=v=>{bs.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===String(v))));};
+  bs.forEach(b=>b.addEventListener("click",()=>{set(b.dataset.v);onChange(b.dataset.v);}));
+  return{set,get:()=>{const b=bs.find(b=>b.getAttribute("aria-pressed")==="true");return b?b.dataset.v:null;}};}
+/* slider with live output */
+function slider(id,onInput,show){const i=$("#"+id),o=$("#"+id+"-o");
+  const up=()=>{if(o)o.textContent=show?show(+i.value):i.value;onInput&&onInput(+i.value);};
+  i.addEventListener("input",up);up();return i;}
+
+/* tabs */
+const TAB_HOOKS={};
+function showTab(id,focus){
+  const btn=$(`.tabs button[data-tab="${id}"]`);if(!btn)return;
+  $$(".tabs button").forEach(b=>{const on=b===btn;b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1;});
+  $$("section.pane").forEach(s=>s.hidden=s.id!=="pane-"+id);
+  if(focus)btn.focus();
+  (TAB_HOOKS[id]||(()=>{}))();
+  window.dispatchEvent(new Event("resize"));
+}
+$$(".tabs button").forEach((b,i,all)=>{
+  b.addEventListener("click",()=>showTab(b.dataset.tab));
+  b.addEventListener("keydown",e=>{const k=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!k)return;e.preventDefault();showTab(all[(i+k+all.length)%all.length].dataset.tab,true);});
+});
+
+/* responsive, crisp canvases */
+function stage(canvas,aspect,opts={}){
+  const ctx=canvas.getContext("2d"),st={ctx,canvas,w:0,h:0};
+  const fit=()=>{const w=canvas.parentElement.clientWidth-(opts.pad==null?16:opts.pad);if(w<=0)return;
+    let h=w/aspect;const maxH=Math.max(opts.minH||200,innerHeight*(opts.maxVH||0.6));if(h>maxH)h=maxH;if(opts.minH&&h<opts.minH)h=opts.minH;
+    h=Math.round(h);const d=Math.min(devicePixelRatio||1,2.5);
+    if(st.w===w&&st.h===h&&st.d===d)return;
+    canvas.style.height=h+"px";canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);st.w=w;st.h=h;st.d=d;
+    opts.onResize&&opts.onResize(st);};
+  addEventListener("resize",fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(canvas.parentElement);fit();
+  st.visible=()=>{const p=canvas.closest("section.pane");return st.w>0&&(!p||!p.hidden)&&!document.hidden;};
+  st.pos=e=>{const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};};
+  return st;}
+/* one animation clock for everything */
+const LOOPS=new Set();let _last=0;
+function _tick(t){const dt=Math.min(0.05,Math.max(0,(t-_last)/1000));_last=t;LOOPS.forEach(f=>{try{f(dt,t/1000);}catch(e){console.error(e);}});requestAnimationFrame(_tick);}
+requestAnimationFrame(_tick);
+
+/* drawing helpers */
+function arrow(ctx,x1,y1,x2,y2,col,w=4,head=12){const a=Math.atan2(y2-y1,x2-x1),L=Math.hypot(x2-x1,y2-y1);if(L<2)return;head=Math.min(head,L*0.6);
+  ctx.save();ctx.strokeStyle=ctx.fillStyle=col;ctx.lineWidth=w;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-Math.cos(a)*head*0.8,y2-Math.sin(a)*head*0.8);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-Math.cos(a-0.45)*head,y2-Math.sin(a-0.45)*head);ctx.lineTo(x2-Math.cos(a+0.45)*head,y2-Math.sin(a+0.45)*head);ctx.closePath();ctx.fill();ctx.restore();}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h);}
+function label(ctx,t,x,y,col="#e8eefc",size=13,align="center",weight=700,bg){ctx.save();ctx.font=`${weight} ${size}px system-ui,sans-serif`;ctx.textAlign=align;ctx.textBaseline="middle";
+  if(bg){const w=ctx.measureText(t).width+12;const bx=align==="center"?x-w/2:align==="left"?x-6:x-w+6;ctx.fillStyle=bg;rr(ctx,bx,y-size*0.8,w,size*1.6,6);ctx.fill();}
+  ctx.fillStyle=col;ctx.fillText(t,x,y);ctx.restore();}
+
+/* practice engine: gen(level) -> {tag,q,fig?,answer,unit,tol?,hint,steps[]} or {tag,q,choices[],correct,explain} */
+function Practice(root,key,gen){
+  root.innerHTML=`<div class="pq">
+  <div class="pq-top"><div class="seg" aria-label="Difficulty"><button type="button" data-v="0" aria-pressed="true">Easy</button><button type="button" data-v="1" aria-pressed="false">Medium</button><button type="button" data-v="2" aria-pressed="false">Hard</button></div>
+  <div class="score"><span>Score <b class="sc">0</b></span><span>Streak <b class="sk">0</b></span><span>Best streak <b class="bs">0</b></span></div></div>
+  <div class="card"><span class="pq-tag"></span><div class="pq-q"></div><div class="pq-fig"></div>
+  <form class="pq-form" autocomplete="off"></form><div class="pq-fb" role="status" aria-live="polite"></div>
+  <div class="pq-acts"><button type="button" class="btn hint">💡 Hint</button><button type="button" class="btn sol">📘 Show working</button><button type="button" class="btn gold next">Next question →</button></div>
+  <div class="pq-more"></div></div></div>`;
+  const q=s=>root.querySelector(s);let level=0,cur=null,state={},score=0,streak=0,best=store.get(key+"-best",0);
+  q(".bs").textContent=best;
+  seg(q(".seg"),v=>{level=+v;next();});
+  const fb=(t,c)=>{const e=q(".pq-fb");e.innerHTML=t;e.className="pq-fb "+(c||"");};
+  const win=()=>{if(state.done)return;state.done=true;score+=state.hint?5:10;streak++;if(streak>best){best=streak;store.set(key+"-best",best);}upd();};
+  const lose=()=>{streak=0;upd();};
+  const upd=()=>{q(".sc").textContent=score;q(".sk").textContent=streak;q(".bs").textContent=best;};
+  function next(){cur=gen(level);state={};fb("");q(".pq-more").innerHTML="";q(".pq-tag").textContent=cur.tag||"Question";q(".pq-q").innerHTML=cur.q;q(".pq-fig").innerHTML=cur.fig||"";
+    const f=q(".pq-form");
+    if(cur.choices){f.innerHTML=`<div class="pq-choices">${cur.choices.map((c,i)=>`<button type="button" data-i="${i}">${c}</button>`).join("")}</div>`;
+      f.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(state.done)return;const i=+b.dataset.i;
+        if(i===cur.correct){b.classList.add("right");fb("✔ Correct! "+(cur.explain||""),"ok");win();}
+        else{b.classList.add("wrong");state.wrong=(state.wrong||0)+1;fb("✘ Not quite — try another answer.","bad");lose();}});
+      q(".sol").textContent="📘 Explain";}
+    else{f.innerHTML=`<input type="text" inputmode="decimal" aria-label="Your answer" placeholder="Your answer"><span class="pq-unit">${cur.unit||""}</span><button class="btn gold" type="submit">Check</button>`;
+      q(".sol").textContent="📘 Show working";
+      if(matchMedia("(hover:hover) and (pointer:fine)").matches)f.querySelector("input").focus({preventScroll:true});}
+  }
+  q(".pq-form").addEventListener("submit",e=>{e.preventDefault();if(!cur||cur.choices)return;const v=parseNum(q(".pq-form input").value);
+    if(isNaN(v)){fb("Type a number first (you can write 5e14 or 5×10^14).","bad");return;}
+    const tol=cur.tol==null?0.02:cur.tol, ok=Math.abs(v-cur.answer)<=Math.max(Math.abs(cur.answer)*tol,1e-12);
+    if(ok){fb(`✔ Correct! ${cur.show||sig(cur.answer,4)} ${cur.unit||""}`,"ok");win();}
+    else{state.wrong=(state.wrong||0)+1;fb(state.wrong>=2?"✘ Not yet — try the hint or show the working.":"✘ Not quite — check your numbers and try again.","bad");lose();}});
+  q(".hint").onclick=()=>{state.hint=true;q(".pq-more").innerHTML=`<div class="hintbox">${cur.hint||"Write down what you know, pick the formula, then substitute."}</div>`;};
+  q(".sol").onclick=()=>{state.done=true;
+    if(cur.choices){const b=q(`.pq-choices button[data-i="${cur.correct}"]`);b&&b.classList.add("right");q(".pq-more").innerHTML=`<div class="hintbox">${cur.explain||""}</div>`;return;}
+    q(".pq-more").innerHTML=`<div class="hintbox"><b>Worked solution</b><ol class="steps">${cur.steps.map(s=>`<li>${s}</li>`).join("")}</ol><p>Answer: <span class="k">${cur.show||sig(cur.answer,4)} ${cur.unit||""}</span></p></div>`;};
+  q(".next").onclick=next;
+  next();
+}
+/* tiny WebAudio helper (sound starts only after a tap) */
+const AudioKit={ctx:null,get(){if(!this.ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;this.ctx=new A();}if(this.ctx.state==="suspended")this.ctx.resume();return this.ctx;}};
+
+const MODE="series", SER=MODE==="series";
+const PAL=["#38bdf8","#f472b6","#4ade80","#fb923c","#a78bfa"];
+const CK={V:12,n:3,R:[10,20,30,40,50],broken:[0,0,0,0,0],bulb:false,flow:true,off:[]};
+const ckSt=stage($("#ckCan"),16/8.5,{minH:250,maxVH:0.55});
+const chSt=stage($("#chCan"),16/4.4,{minH:150,maxVH:0.3});
+const A=x=>sig(x,3)+" A", Vf=x=>sig(x,3)+" V", Wf=x=>sig(x,3)+" W", Om=x=>sig(x,4)+" Ω";
+const amp=x=>x>0&&x<0.1?sig(x*1000,3)+" mA":A(x);
+
+/* ---------- physics ---------- */
+function calc(){const n=CK.n,R=CK.R.slice(0,n),br=CK.broken.slice(0,n),out={R,br,V:[],I:[],P:[]};
+  if(SER){const open=br.some(b=>b);out.RT=R.reduce((a,b)=>a+b,0);out.IT=open?0:CK.V/out.RT;
+    R.forEach((r,k)=>{out.I[k]=out.IT;out.V[k]=open?(br[k]&&br.indexOf(1)===k?CK.V:0):out.IT*r;out.P[k]=out.V[k]*out.I[k];});out.open=open;}
+  else{R.forEach((r,k)=>{out.V[k]=CK.V;out.I[k]=br[k]?0:CK.V/r;out.P[k]=out.V[k]*out.I[k];});out.IT=out.I.reduce((a,b)=>a+b,0);out.RT=out.IT>0?CK.V/out.IT:Infinity;out.open=out.IT===0;}
+  out.PT=out.P.reduce((a,b)=>a+b,0);return out;}
+
+/* ---------- controls ---------- */
+slider("ckV",v=>{CK.V=v;update();},v=>v+" V");
+const nSeg=seg($("#ckN"),v=>{CK.n=+v;buildRs();update();});
+if(!SER){$("#ckN button[data-v='1']").remove();}
+function buildRs(){$("#ckRs").innerHTML=CK.R.slice(0,CK.n).map((r,k)=>`<div class="ctl"><div class="row"><label for="ckR${k}"><span style="color:${PAL[k]}">●</span> Resistor R${k+1}</label><output id="ckR${k}-o"></output></div><input type="range" id="ckR${k}" min="1" max="100" step="1" value="${r}"></div>`).join("");
+  for(let k=0;k<CK.n;k++)slider("ckR"+k,v=>{CK.R[k]=v;update();},v=>v+" Ω");}
+buildRs();
+$("#ckBulb").onchange=e=>{CK.bulb=e.target.checked;update();};
+$("#ckFlow").onchange=e=>{CK.flow=e.target.checked;};
+$("#ckRand").onclick=()=>{const nice=[2,4,5,6,8,10,12,15,20,24,30,40,50,60];for(let k=0;k<5;k++)CK.R[k]=pick(nice);CK.V=pick([6,9,12,18,24]);$("#ckV").value=CK.V;$("#ckV-o").textContent=CK.V+" V";CK.broken=[0,0,0,0,0];buildRs();update();};
+$("#ckFix").onclick=()=>{CK.broken=[0,0,0,0,0];update();};
+
+/* ---------- text outputs ---------- */
+function update(){const c=calc(),n=CK.n,names=c.R.map((_,k)=>"R"+(k+1));
+  $("#ckRows").innerHTML=c.R.map((r,k)=>`<tr><td><span style="color:${PAL[k]}">●</span> R${k+1}${c.br[k]?' <span class="bad">(broken)</span>':""}</td><td>${r} Ω</td><td>${Vf(c.V[k])}</td><td>${amp(c.I[k])}</td><td>${Wf(c.P[k])}</td></tr>`).join("")+
+    `<tr class="tot"><td>Whole circuit</td><td>${isFinite(c.RT)?Om(c.RT):"∞ (open)"}</td><td>${Vf(CK.V)}</td><td>${amp(c.IT)}</td><td>${Wf(c.PT)}</td></tr>`;
+  const ok=s=>`<div class="msg good">✔ ${s}</div>`, bad=s=>`<div class="msg warn">✘ ${s}</div>`;
+  let checks="";
+  if(SER){const sumV=c.V.reduce((a,b)=>a+b,0);
+    checks+=c.open?bad(`The circuit is broken (open), so <b>no current flows</b> through any resistor.`):ok(`The <b>same current (${amp(c.IT)})</b> flows through every resistor.`);
+    checks+=ok(`Voltage drops add up to the battery: ${c.V.map(v=>sig(v,3)).join(" + ")} = <b>${sig(sumV,3)} V</b>`);}
+  else{checks+=ok(`Every branch gets the <b>full battery voltage (${Vf(CK.V)})</b>.`);
+    checks+=ok(`Branch currents add up to the total: ${c.I.map(i=>sig(i,3)).join(" + ")} = <b>${amp(c.IT)}</b>`);
+    if(c.IT>0)checks+=ok(`The total resistance (${Om(c.RT)}) is smaller than the smallest resistor (${Math.min(...c.R.filter((r,k)=>!c.br[k]))} Ω).`);}
+  $("#ckChecks").innerHTML=checks;
+  /* steps */
+  const st=[];
+  if(SER){st.push(`<b>Total resistance</b> — in series, just add them up:<span class="eq">R<sub>T</sub> = ${names.join(" + ")} = ${c.R.join(" + ")} = ${Om(c.RT)}</span>`);
+    if(c.open)st.push(`<b>Current</b> — a resistor is broken, so the loop is open and <span class="eq">I = 0 A</span> everywhere.`);
+    else{st.push(`<b>Current</b> (the same through every resistor) — use Ohm’s law with the total resistance:<span class="eq">I = V ÷ R<sub>T</sub> = ${CK.V} ÷ ${sig(c.RT,4)} = ${sig(c.IT,4)} A</span>`);
+      st.push(`<b>Voltage drop across each resistor</b> — V = I × R:`+c.R.map((r,k)=>`<span class="eq">V<sub>${k+1}</sub> = ${sig(c.IT,4)} × ${r} = ${sig(c.V[k],4)} V</span>`).join(""));
+      st.push(`<b>Check</b> — the drops must add up to the battery voltage:<span class="eq">${c.V.map(v=>sig(v,3)).join(" + ")} = ${sig(c.V.reduce((a,b)=>a+b,0),3)} V ✔</span>`);
+      st.push(`<b>Power</b> in each resistor — P = V × I:`+c.R.map((r,k)=>`<span class="eq">P<sub>${k+1}</sub> = ${sig(c.V[k],3)} × ${sig(c.IT,3)} = ${sig(c.P[k],3)} W</span>`).join(""));}}
+  else{st.push(`<b>Voltage</b> — every branch connects straight across the battery, so each resistor gets<span class="eq">V<sub>1</sub> = V<sub>2</sub> = … = ${CK.V} V</span>`);
+    st.push(`<b>Current through each branch</b> — I = V ÷ R:`+c.R.map((r,k)=>c.br[k]?`<span class="eq">I<sub>${k+1}</sub> = 0 A (branch broken)</span>`:`<span class="eq">I<sub>${k+1}</sub> = ${CK.V} ÷ ${r} = ${sig(c.I[k],4)} A</span>`).join(""));
+    st.push(`<b>Total current from the battery</b> — add the branch currents:<span class="eq">I<sub>T</sub> = ${c.I.map(i=>sig(i,3)).join(" + ")} = ${sig(c.IT,4)} A</span>`);
+    if(c.IT>0){const working=c.R.filter((r,k)=>!c.br[k]);
+      st.push(`<b>Total resistance</b> — use the reciprocal rule:<span class="eq">1/R<sub>T</sub> = ${working.map(r=>"1/"+r).join(" + ")} = ${sig(working.reduce((a,r)=>a+1/r,0),4)}</span><span class="eq">R<sub>T</sub> = 1 ÷ ${sig(working.reduce((a,r)=>a+1/r,0),4)} = ${sig(c.RT,4)} Ω</span>(Check: V ÷ I<sub>T</sub> = ${CK.V} ÷ ${sig(c.IT,4)} = ${sig(CK.V/c.IT,4)} Ω ✔)`);}
+    st.push(`<b>Power</b> in each branch — P = V × I:`+c.R.map((r,k)=>`<span class="eq">P<sub>${k+1}</sub> = ${CK.V} × ${sig(c.I[k],3)} = ${sig(c.P[k],3)} W</span>`).join(""));}
+  $("#ckSteps").innerHTML=st.map(s=>`<li>${s}</li>`).join("");
+  reads();
+  const m=$("#ckMsg"),bi=c.br.indexOf(1);m.className="msg";
+  if(SER){if(bi>=0){m.className="msg warn";m.innerHTML=`<b>R${bi+1} is broken.</b> In series there is only one path, so the whole circuit stops: no current, no voltage drops — except the full ${CK.V} V across the gap in R${bi+1}.`;}
+    else m.innerHTML=`One path, one current. The biggest resistor takes the <b>biggest share of the voltage</b> (here R${c.V.indexOf(Math.max(...c.V))+1}).`;}
+  else{if(bi>=0){m.className="msg warn";m.innerHTML=`<b>R${bi+1}’s branch is broken</b>, but the other branches still get the full ${CK.V} V and keep working. The battery now supplies less current.`;}
+    else m.innerHTML=`Each branch is its own path. The <b>smallest resistor draws the most current</b> (here R${c.I.indexOf(Math.max(...c.I))+1}).`;}
+}
+function reads(){const c=calc();$("#ckRead").innerHTML=(SER?
+  [["Total resistance",Om(c.RT)],["Current (everywhere)",amp(c.IT)],["Battery voltage",Vf(CK.V)],["Total power",Wf(c.PT)]]:
+  [["Total resistance",isFinite(c.RT)?Om(c.RT):"∞"],["Total current",amp(c.IT)],["Voltage on each branch",Vf(CK.V)],["Total power",Wf(c.PT)]]).map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join("");}
+
+/* ---------- layout ---------- */
+function layout(W,H,c){const L=64,Rx=W-46,T=54,B=H-58,my=(T+B)/2,n=CK.n,segs=[],comps=[];
+  if(SER){const nt=Math.ceil(n/2),nb=n-nt;
+    const pts=[[L,my-18],[L,T],[Rx,T],[Rx,B],[L,B],[L,my+18]];for(let i=0;i<pts.length-1;i++)segs.push({a:pts[i],b:pts[i+1],I:c.IT});
+    for(let i=0;i<nt;i++)comps.push({x:L+(Rx-L)*(i+1)/(nt+1),y:T,o:"h"});for(let i=0;i<nb;i++)comps.push({x:Rx-(Rx-L)*(i+1)/(nb+1),y:B,o:"h"});
+    return{segs,comps,L,T,B,my,meter:{x:L,y:(T+my-18)/2},space:(Rx-L)/(nt+1)};}
+  const x0=L+120,x1=Math.max(x0+40,Rx-Math.min(92,W*0.15)),xs=[...Array(n)].map((_,k)=>n===1?(x0+x1)/2:x0+(x1-x0)*k/(n-1)),after=k=>c.I.slice(k+1).reduce((a,b)=>a+b,0);
+  segs.push({a:[L,my-18],b:[L,T],I:c.IT},{a:[L,T],b:[xs[0],T],I:c.IT});
+  for(let k=0;k<n;k++){segs.push({a:[xs[k],T],b:[xs[k],B],I:c.I[k]});if(k<n-1){segs.push({a:[xs[k],T],b:[xs[k+1],T],I:after(k)},{a:[xs[k+1],B],b:[xs[k],B],I:after(k)});}comps.push({x:xs[k],y:my,o:"v"});}
+  segs.push({a:[xs[0],B],b:[L,B],I:c.IT},{a:[L,B],b:[L,my+18],I:c.IT});
+  return{segs,comps,L,T,B,my,meter:{x:(L+xs[0])/2,y:T},space:n>1?(x1-x0)/(n-1):200};}
+
+/* ---------- drawing ---------- */
+const BANDS=["#111","#7c3a10","#dc2626","#f97316","#facc15","#16a34a","#2563eb","#7c3aed","#9ca3af","#f8fafc"];
+function bandCols(R){let p=Math.floor(Math.log10(R))-1,s=Math.round(R/Math.pow(10,p));if(s>=100){p++;s=Math.round(R/Math.pow(10,p));}
+  return[BANDS[Math.floor(s/10)],BANDS[s%10],p<0?"#d4af37":BANDS[p]];}
+let LAY=null;
+function drawCircuit(dt){const c=calc();
+  if(!ckSt.visible())return;const {ctx,w:W,h:H}=ckSt;LAY=layout(W,H,c);const lay=LAY,compact=lay.space<120;
+  ctx.fillStyle="#0a1020";ctx.fillRect(0,0,W,H);
+  /* wires */
+  lay.segs.forEach((s,i)=>{ctx.strokeStyle=s.I>0?"#c2884a":"#475569";ctx.lineWidth=4;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(...s.a);ctx.lineTo(...s.b);ctx.stroke();});
+  /* moving charges (conventional current, + to −) */
+  if(CK.flow)lay.segs.forEach((s,i)=>{const len=Math.hypot(s.b[0]-s.a[0],s.b[1]-s.a[1]);if(!len||s.I<=0)return;
+    CK.off[i]=((CK.off[i]||0)+Math.min(260,25+70*s.I)*(STILL?0:dt))%22;
+    ctx.fillStyle="#fde047";for(let d=CK.off[i];d<len;d+=22){const t=d/len;ctx.beginPath();ctx.arc(s.a[0]+(s.b[0]-s.a[0])*t,s.a[1]+(s.b[1]-s.a[1])*t,3,0,7);ctx.fill();}});
+  /* battery */
+  const bx=lay.L,by=lay.my;ctx.fillStyle="#0a1020";ctx.fillRect(bx-20,by-18,40,36);
+  ctx.strokeStyle="#e8eefc";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(bx-18,by-8);ctx.lineTo(bx+18,by-8);ctx.stroke();ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(bx-9,by+8);ctx.lineTo(bx+9,by+8);ctx.stroke();
+  label(ctx,"+",bx+26,by-12,"#f87171",16,"center",900);label(ctx,"−",bx+26,by+12,"#38bdf8",16,"center",900);
+  label(ctx,CK.V+" V",bx-24,by,"#f7e7b4",14,"right",800);
+  /* ammeter */
+  const m=lay.meter;ctx.fillStyle="#0c1426";ctx.strokeStyle="#e8c26a";ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(m.x,m.y,15,0,7);ctx.fill();ctx.stroke();label(ctx,"A",m.x,m.y+1,"#e8c26a",14,"center",900);
+  label(ctx,(SER?"I = ":"I total = ")+amp(c.IT),m.x+(SER?20:0),m.y+(SER?0:-26),"#f7e7b4",12,SER?"left":"center",800,"rgba(10,16,32,.85)");
+  /* resistors / bulbs */
+  lay.comps.forEach((p,k)=>{const br=c.br[k],P=c.P[k],h=p.o==="h";ctx.save();ctx.translate(p.x,p.y);if(!h)ctx.rotate(Math.PI/2);
+    if(br){ctx.fillStyle="#0a1020";ctx.fillRect(-30,-12,60,24);ctx.strokeStyle="#64748b";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-30,0);ctx.lineTo(-8,0);ctx.lineTo(-2,-9);ctx.moveTo(30,0);ctx.lineTo(8,0);ctx.lineTo(2,9);ctx.stroke();}
+    else if(CK.bulb){const b=Math.min(1,Math.sqrt(P/15));if(b>0.02){const g=ctx.createRadialGradient(0,0,4,0,0,46);g.addColorStop(0,`rgba(255,240,150,${0.9*b})`);g.addColorStop(1,"rgba(255,220,80,0)");ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,46,0,7);ctx.fill();}
+      ctx.fillStyle="#0a1020";ctx.fillRect(-22,-4,44,8);ctx.fillStyle=`rgba(${Math.round(120+135*b)},${Math.round(120+120*b)},${Math.round(130-40*b)},1)`;ctx.strokeStyle="#cbd5e1";ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,15,0,7);ctx.fill();ctx.stroke();
+      ctx.strokeStyle=b>0.05?"#b45309":"#475569";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-15,0);ctx.lineTo(-6,0);ctx.lineTo(-3,-6);ctx.lineTo(0,6);ctx.lineTo(3,-6);ctx.lineTo(6,0);ctx.lineTo(15,0);ctx.stroke();}
+    else{const heat=Math.min(0.85,P/12);if(heat>0.03){const g=ctx.createRadialGradient(0,0,6,0,0,40);g.addColorStop(0,`rgba(255,110,40,${heat})`);g.addColorStop(1,"rgba(255,110,40,0)");ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,40,0,7);ctx.fill();}
+      ctx.fillStyle="#e8d5a8";rr(ctx,-28,-10,56,20,9);ctx.fill();ctx.strokeStyle=PAL[k];ctx.lineWidth=2;ctx.stroke();
+      bandCols(c.R[k]).forEach((col,i)=>{ctx.fillStyle=col;ctx.fillRect(-16+i*9,-10,5,20);});ctx.fillStyle="#d4af37";ctx.fillRect(15,-10,4,20);}
+    ctx.restore();
+    /* labels */
+    const name=`R${k+1}`,top=`${name} = ${c.R[k]} Ω`,v1=br?"broken ✖":Vf(c.V[k]),v2=amp(c.I[k]);
+    if(h){label(ctx,compact?name:top,p.x,p.y-26,PAL[k],compact?12:13,"center",800);
+      if(!compact){label(ctx,v1,p.x,p.y+26,br?"#f87171":"#e8eefc",12,"center",700);label(ctx,v2,p.x,p.y+42,"#fde047",12,"center",700);}}
+    else{const lx=p.x+(compact?14:20);label(ctx,compact?name:top,lx,p.y-18,PAL[k],compact?11:13,"left",800,"rgba(10,16,32,.8)");
+      if(!compact){label(ctx,v1,lx,p.y+2,br?"#f87171":"#e8eefc",12,"left",700,"rgba(10,16,32,.8)");label(ctx,v2,lx,p.y+20,"#fde047",12,"left",700,"rgba(10,16,32,.8)");}
+      else label(ctx,v2,lx,p.y+2,"#fde047",10,"left",700,"rgba(10,16,32,.8)");}
+    p.hit=h?{x:p.x-32,y:p.y-22,w:64,h:44}:{x:p.x-22,y:p.y-32,w:44,h:64};});
+  if(SER&&!compact)label(ctx,c.open?"Open circuit — no current anywhere":"One path: the same "+amp(c.IT)+" flows through every part",(lay.L+W-46)/2+16,lay.my,c.open?"#f87171":"#64748b",14,"center",700);
+  label(ctx,"conventional current: + → −",W-10,H-10,"#64748b",11,"right",600);
+  drawChart(c);}
+LOOPS.add(drawCircuit);
+$("#ckCan").addEventListener("click",e=>{if(!LAY)return;const p=ckSt.pos(e);LAY.comps.forEach((c,k)=>{const r=c.hit;if(r&&p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h){CK.broken[k]=CK.broken[k]?0:1;update();}});});
+$("#ckCan").addEventListener("mousemove",e=>{if(!LAY)return;const p=ckSt.pos(e);$("#ckCan").style.cursor=LAY.comps.some(c=>c.hit&&p.x>=c.hit.x&&p.x<=c.hit.x+c.hit.w&&p.y>=c.hit.y&&p.y<=c.hit.y+c.hit.h)?"pointer":"default";});
+
+function drawChart(c){if(!chSt.visible())return;const {ctx,w:W,h:H}=chSt;ctx.fillStyle="#0c1426";ctx.fillRect(0,0,W,H);
+  if(SER){label(ctx,"Voltage around the circuit (the “energy staircase”)",12,14,"#9aa8c7",12,"left",700);
+    const L=54,R=W-16,T=30,B=H-26,n=c.R.length,slot=(R-L)/(n+1),Y=v=>B-(B-T)*v/CK.V;
+    ctx.strokeStyle="#26324d";ctx.lineWidth=1;[0,0.5,1].forEach(f=>{const y=Y(CK.V*f);ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(R,y);ctx.stroke();label(ctx,sig(CK.V*f,3)+" V",L-6,y,"#9aa8c7",10,"right",600);});
+    let v=CK.V,x=L;ctx.lineWidth=3.5;
+    label(ctx,"+",L,B+14,"#f87171",13);
+    for(let k=0;k<n;k++){const x2=x+slot*0.5,x3=x2+slot*0.5,v2=v-c.V[k];
+      ctx.strokeStyle="#c2884a";ctx.beginPath();ctx.moveTo(x,Y(v));ctx.lineTo(x2,Y(v));ctx.stroke();
+      ctx.strokeStyle=PAL[k];ctx.beginPath();ctx.moveTo(x2,Y(v));ctx.lineTo(x3,Y(v2));ctx.stroke();
+      if(c.V[k]>CK.V*0.04&&slot>60)label(ctx,`R${k+1}: −${sig(c.V[k],3)} V`,(x2+x3)/2+(slot>90?18:0),Y((v+v2)/2),PAL[k],11,"left",800,"rgba(12,20,38,.85)");
+      label(ctx,"R"+(k+1),(x2+x3)/2,B+14,PAL[k],11,"center",800);x=x3;v=v2;}
+    ctx.strokeStyle="#c2884a";ctx.beginPath();ctx.moveTo(x,Y(v));ctx.lineTo(R,Y(v));ctx.stroke();label(ctx,"−",R,B+14,"#38bdf8",13);}
+  else{label(ctx,"How the battery’s current splits between the branches",12,14,"#9aa8c7",12,"left",700);
+    const L=86,R=W-80,T=32,n=c.R.length,rows=n+1,rh=Math.min(26,(H-T-10)/rows),max=Math.max(c.IT,1e-9);
+    const bar=(y,parts,lab,txt)=>{label(ctx,lab,L-8,y+rh/2-2,"#e8eefc",11,"right",700);let x=L;parts.forEach(([v,col])=>{const w=(R-L)*v/max;ctx.fillStyle=col;ctx.fillRect(x,y,Math.max(0,w-1),rh-6);x+=w;});label(ctx,txt,x+6,y+rh/2-2,"#f7e7b4",11,"left",800);};
+    bar(T,c.I.map((v,k)=>[v,PAL[k]]),"Battery",amp(c.IT));
+    c.I.forEach((v,k)=>bar(T+rh*(k+1),[[v,PAL[k]]],`R${k+1} (${c.R[k]} Ω)`,c.br[k]?"0 (broken)":amp(v)));}}
+
+/* ---------- rules tab ---------- */
+const other=SER?["parallel","/#play-parallel-circuit","🔀 Open the Parallel Circuit Lab →"]:["series","/#play-series-circuit","🔋 Open the Series Circuit Lab →"];
+$("#ckRules").innerHTML=(SER?`
+<div class="card"><h2>🔋 Series circuit rules</h2><ul>
+<li>There is <b>only one path</b> for the current.</li><li>The <b>current is the same</b> everywhere: I<sub>1</sub> = I<sub>2</sub> = I<sub>3</sub>.</li>
+<li>The battery’s voltage is <b>shared</b>: V = V<sub>1</sub> + V<sub>2</sub> + V<sub>3</sub>.</li><li>The <b>bigger resistor gets the bigger share</b> of the voltage.</li>
+<li>Resistances <b>add up</b>: R<sub>T</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub>.</li><li>If one part breaks, <b>everything stops</b>.</li></ul></div>
+<div class="card"><h2>The three formulas you need</h2><div class="formula">R<sub>T</sub> = R<sub>1</sub> + R<sub>2</sub> + …</div><div class="formula">I = V ÷ R<sub>T</sub></div><div class="formula">V<sub>n</sub> = I × R<sub>n</sub></div>
+<p class="note">Work in this order: total resistance → current → each voltage drop. Then check the drops add up to the battery voltage.</p></div>`:`
+<div class="card"><h2>🔀 Parallel circuit rules</h2><ul>
+<li>There are <b>several paths</b> (branches) for the current.</li><li>Every branch gets the <b>full battery voltage</b>: V<sub>1</sub> = V<sub>2</sub> = V<sub>3</sub> = V.</li>
+<li>The current <b>splits</b> between branches and joins up again: I<sub>T</sub> = I<sub>1</sub> + I<sub>2</sub> + I<sub>3</sub>.</li><li>The <b>smaller resistor draws the bigger current</b>.</li>
+<li>Adding a branch <b>lowers</b> the total resistance — it is always less than the smallest resistor.</li><li>If one branch breaks, <b>the others keep working</b>.</li></ul></div>
+<div class="card"><h2>The formulas you need</h2><div class="formula">I<sub>n</sub> = V ÷ R<sub>n</sub></div><div class="formula">I<sub>T</sub> = I<sub>1</sub> + I<sub>2</sub> + …</div><div class="formula">1/R<sub>T</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub> + …</div>
+<p class="note">Shortcut for two resistors: R<sub>T</sub> = (R<sub>1</sub> × R<sub>2</sub>) ÷ (R<sub>1</sub> + R<sub>2</sub>).</p></div>`)+`
+<div class="card scroll"><h2>Series vs parallel</h2><table class="data cmp"><tr><th></th><th>Series</th><th>Parallel</th></tr>
+<tr><td>Paths for current</td><td>One</td><td>Several</td></tr><tr><td>Current</td><td>Same everywhere</td><td>Splits between branches</td></tr>
+<tr><td>Voltage</td><td>Shared between parts</td><td>Same across each branch</td></tr><tr><td>Total resistance</td><td>Bigger than any one part</td><td>Smaller than any one part</td></tr>
+<tr><td>One bulb breaks</td><td>All go out</td><td>Others stay on</td></tr><tr><td>Examples</td><td>Old fairy lights, a switch with its lamp</td><td>House wiring, car headlights</td></tr></table></div>
+<div class="card"><h2>Try this in the lab</h2><ol class="steps">
+<li>Turn on <b>Show as light bulbs</b> and compare how bright they are.</li>
+<li>Click a resistor to <b>break</b> it. What happens to the others?</li>
+<li>${SER?"Make one resistor much bigger than the rest. Where does most of the voltage go?":"Make one resistor very small. Which branch draws the most current?"}</li>
+<li>Compare with the ${other[0]} version: <a class="btn" href="${other[1]}" target="_top" style="margin-top:6px">${other[2]}</a></li></ol></div>`;
+
+/* ---------- practice ---------- */
+function svgCircuit(V,Rs,hl){const n=Rs.length,W=SER?380:440,H=SER?170:190,L=40,R=W-30,T=30,B=SER?H-30:H-38,my=(T+B)/2;let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="Circuit diagram" font-family="system-ui" font-size="13" font-weight="700">`;
+  const wire=d=>`<path d="${d}" stroke="#c2884a" stroke-width="3" fill="none"/>`,res=(x,y,v,k)=>{const c=hl===k?"#e8c26a":PAL[k],box=v?`<rect x="${x-9}" y="${y-22}" width="18" height="44" rx="5" fill="#e8d5a8" stroke="${c}" stroke-width="3"/>`:`<rect x="${x-22}" y="${y-9}" width="44" height="18" rx="5" fill="#e8d5a8" stroke="${c}" stroke-width="3"/>`;
+    const t=Rs[k]==null?"?":Rs[k]+" Ω";return box+(v?`<text x="${x}" y="${H-8}" fill="${c}" text-anchor="middle">R${k+1} = ${t}</text>`:`<text x="${x}" y="${y-16}" fill="${c}" text-anchor="middle">R${k+1} = ${t}</text>`);};
+  s+=`<rect width="${W}" height="${H}" rx="12" fill="#0a1020"/>`;
+  if(SER){s+=wire(`M${L} ${my-10} V${T} H${R} V${B} H${L} V${my+10}`);const nt=Math.ceil(n/2),nb=n-nt;
+    for(let i=0;i<nt;i++)s+=res(L+(R-L)*(i+1)/(nt+1),T,false,i);for(let i=0;i<nb;i++)s+=res(R-(R-L)*(i+1)/(nb+1),B,false,nt+i);}
+  else{const x0=L+90,xs=Rs.map((_,k)=>n===1?(x0+R)/2:x0+(R-20-x0)*k/(n-1));s+=wire(`M${L} ${my-10} V${T} H${xs[n-1]} M${L} ${my+10} V${B} H${xs[n-1]}`);
+    xs.forEach((x,k)=>{s+=wire(`M${x} ${T} V${B}`)+res(x,my,true,k);});}
+  s+=`<rect x="${L-14}" y="${my-10}" width="28" height="20" fill="#0a1020"/><path d="M${L-14} ${my-5} H${L+14}" stroke="#e8eefc" stroke-width="3"/><path d="M${L-7} ${my+5} H${L+7}" stroke="#e8eefc" stroke-width="5"/><text x="${L-18}" y="${my+5}" fill="#f7e7b4" text-anchor="end">${V} V</text></svg>`;return s;}
+Practice($("#practice"),MODE+"lab",lv=>{
+  const Rn=[2,3,4,5,6,8,10,12,15,20,24,30,40,60],Vn=[6,9,12,18,24];
+  const n=lv===0?2:lv===1?pick([2,3]):pick([3,4]),Rs=[...Array(n)].map(()=>pick(Rn)),V=pick(Vn),k=ri(0,n-1);
+  if(SER){const RT=Rs.reduce((a,b)=>a+b,0),I=V/RT,Vk=I*Rs[k];
+    const sumTxt=`R<sub>T</sub> = ${Rs.join(" + ")} = ${RT} Ω`;
+    const qs=[
+      {lv:0,tag:"Total resistance",q:`What is the total resistance of this series circuit?`,answer:RT,unit:"Ω",hint:"In series, add the resistances.",steps:[`<span class="eq">${sumTxt}</span>`]},
+      {lv:0,tag:"Current",q:`What current flows through each resistor?`,answer:I,unit:"A",hint:"Find the total resistance first, then I = V ÷ R<sub>T</sub>.",steps:[`<span class="eq">${sumTxt}</span>`,`<span class="eq">I = ${V} ÷ ${RT} = ${sig(I,4)} A</span>`,"The same current flows through every resistor in series."]},
+      {lv:1,tag:"Voltage drop",q:`What is the voltage drop across <b>R${k+1}</b>?`,answer:Vk,unit:"V",hint:`Find the current first, then V = I × R${k+1}.`,steps:[`<span class="eq">${sumTxt}</span>`,`<span class="eq">I = ${V} ÷ ${RT} = ${sig(I,4)} A</span>`,`<span class="eq">V<sub>${k+1}</sub> = ${sig(I,4)} × ${Rs[k]} = ${sig(Vk,4)} V</span>`]},
+      {lv:2,tag:"Power",q:`How much power does <b>R${k+1}</b> use?`,answer:Vk*I,unit:"W",hint:"Find I, then V across the resistor, then P = V × I.",steps:[`<span class="eq">I = ${V} ÷ ${RT} = ${sig(I,4)} A</span>`,`<span class="eq">V<sub>${k+1}</sub> = ${sig(I,4)} × ${Rs[k]} = ${sig(Vk,4)} V</span>`,`<span class="eq">P = ${sig(Vk,4)} × ${sig(I,4)} = ${sig(Vk*I,4)} W</span>`]},
+      {lv:2,tag:"Missing resistor",q:null,answer:Rs[k],unit:"Ω",hint:"Use R<sub>T</sub> = V ÷ I, then subtract the resistors you know.",steps:[`<span class="eq">R<sub>T</sub> = V ÷ I = ${V} ÷ ${sig(I,4)} = ${RT} Ω</span>`,`<span class="eq">R<sub>${k+1}</sub> = ${RT} − (${Rs.filter((_,j)=>j!==k).join(" + ")}) = ${Rs[k]} Ω</span>`]}];
+    const q=pick(qs.filter(x=>x.lv<=lv&&x.lv>=lv-1));
+    if(q.tag==="Missing resistor"){q.q=`The current in this circuit is <b>${sig(I,4)} A</b>. What is the resistance of <b>R${k+1}</b>?`;const R2=Rs.slice();R2[k]=null;q.fig=svgCircuit(V,R2,k);}
+    else q.fig=svgCircuit(V,Rs,q.tag==="Voltage drop"||q.tag==="Power"?k:-1);return q;}
+  const Is=Rs.map(r=>V/r),IT=Is.reduce((a,b)=>a+b,0),RT=V/IT;
+  const qs=[
+    {lv:0,tag:"Branch voltage",q:`What is the voltage across <b>R${k+1}</b>?`,answer:V,unit:"V",hint:"In parallel, every branch is connected straight across the battery.",steps:[`Each branch gets the full battery voltage: <span class="eq">V<sub>${k+1}</sub> = ${V} V</span>`]},
+    {lv:0,tag:"Branch current",q:`What current flows through <b>R${k+1}</b>?`,answer:Is[k],unit:"A",hint:`The branch has the full ${V} V across it. Use I = V ÷ R.`,steps:[`<span class="eq">V<sub>${k+1}</sub> = ${V} V (same as the battery)</span>`,`<span class="eq">I<sub>${k+1}</sub> = ${V} ÷ ${Rs[k]} = ${sig(Is[k],4)} A</span>`]},
+    {lv:1,tag:"Total current",q:`What total current does the battery supply?`,answer:IT,unit:"A",hint:"Work out each branch current, then add them.",steps:[...Rs.map((r,j)=>`<span class="eq">I<sub>${j+1}</sub> = ${V} ÷ ${r} = ${sig(Is[j],4)} A</span>`),`<span class="eq">I<sub>T</sub> = ${Is.map(i=>sig(i,4)).join(" + ")} = ${sig(IT,4)} A</span>`]},
+    {lv:1,tag:"Total resistance",q:`What is the total resistance of this parallel circuit?`,answer:RT,unit:"Ω",hint:"1/R<sub>T</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub> + … (or find I<sub>T</sub> and use R<sub>T</sub> = V ÷ I<sub>T</sub>).",steps:[`<span class="eq">1/R<sub>T</sub> = ${Rs.map(r=>"1/"+r).join(" + ")} = ${sig(1/RT,4)}</span>`,`<span class="eq">R<sub>T</sub> = 1 ÷ ${sig(1/RT,4)} = ${sig(RT,4)} Ω</span>`]},
+    {lv:2,tag:"Missing branch",q:null,answer:Is[k],unit:"A",hint:"Total current = sum of the branch currents. Subtract the ones you can work out.",steps:[...Rs.map((r,j)=>j===k?null:`<span class="eq">I<sub>${j+1}</sub> = ${V} ÷ ${r} = ${sig(Is[j],4)} A</span>`).filter(Boolean),`<span class="eq">I<sub>${k+1}</sub> = ${sig(IT,4)} − ${Is.filter((_,j)=>j!==k).map(i=>sig(i,4)).join(" − ")} = ${sig(Is[k],4)} A</span>`]},
+    {lv:2,tag:"Power",q:`How much power does <b>R${k+1}</b> use?`,answer:V*Is[k],unit:"W",hint:"P = V × I, and V is the battery voltage.",steps:[`<span class="eq">I<sub>${k+1}</sub> = ${V} ÷ ${Rs[k]} = ${sig(Is[k],4)} A</span>`,`<span class="eq">P = ${V} × ${sig(Is[k],4)} = ${sig(V*Is[k],4)} W</span>`]}];
+  const q=pick(qs.filter(x=>x.lv<=lv&&x.lv>=lv-1));
+  if(q.tag==="Missing branch"){q.q=`The battery supplies <b>${sig(IT,4)} A</b> in total. Without using R${k+1}’s value, find the current through <b>R${k+1}</b>.`;const R2=Rs.slice();R2[k]=null;q.fig=svgCircuit(V,R2,k);}
+  else q.fig=svgCircuit(V,Rs,q.tag.startsWith("Total")?-1:k);return q;});
+update();
+
+})();
+</script>
+</body>
+</html>

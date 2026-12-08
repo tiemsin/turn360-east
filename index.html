@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brinkley-EAST | Educational Tools for Teachers & Students</title>
+  <meta name="description" content="Explore free interactive educational tools for Mathematics, English Language Arts, Science, History, Technology Education and Sports. Made for teachers and students.">
+  <meta name="theme-color" content="#102a43">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Brinkley-EAST">
+  <meta property="og:title" content="Brinkley-EAST | Educational Tools">
+  <meta property="og:description" content="Interactive learning tools for teachers and students across six subject areas.">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3675455883094537" crossorigin="anonymous"></script>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#102a43;--navy2:#183b56;--blue:#2f80a8;--teal:#31a6a0;--gold:#f1bd55;--ink:#172b3a;--muted:#617487;--paper:#f4f7fa;--line:#dce5ec;--white:#fff;--shadow:0 14px 38px rgba(16,42,67,.09)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.6}
+    a{color:inherit}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+    .topbar{background:var(--navy);color:#dbe9f2;font-size:13px}.topbar .wrap{min-height:36px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{min-height:76px;display:flex;align-items:center;gap:28px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;white-space:nowrap}
+    .brand-mark{height:43px;width:43px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,var(--teal),var(--blue));color:white;font:800 21px Manrope;box-shadow:0 6px 16px #2f80a833}
+    .brand-name{font:800 21px Manrope;letter-spacing:-.7px;color:var(--navy)}.brand-name span{color:var(--teal)}
+    nav.links{display:flex;align-items:center;gap:23px;margin-left:auto}nav.links a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:700}nav.links a:hover{color:var(--blue)}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(118deg,#102a43 0%,#174765 58%,#167f83 100%);color:white;padding:76px 0 68px}
+    .hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff1c;border-radius:50%;pointer-events:none}.hero:before{width:470px;height:470px;right:-90px;top:-220px}.hero:after{width:310px;height:310px;right:40px;top:-130px}
+    .hero-inner{position:relative;z-index:1;max-width:760px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#d9f5f0;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+    .eyebrow:before{content:"";width:22px;height:2px;background:var(--gold)}h1,h2,h3{font-family:Manrope,system-ui,sans-serif;line-height:1.18}
+    h1{font-size:clamp(38px,6vw,62px);letter-spacing:-2px;margin:18px 0 16px;max-width:760px}h1 em{font-style:normal;color:#f5ce7c}
+    .hero p{max-width:650px;color:#d8e7ef;font-size:18px;margin:0 0 27px}.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;border:1px solid transparent;cursor:pointer}
+    .btn-primary{background:var(--gold);color:#24384a}.btn-ghost{border-color:#ffffff55;color:white;background:#ffffff0d}
+    .trustline{margin-top:30px;display:flex;flex-wrap:wrap;gap:20px;color:#d1e2ea;font-size:13px}.trustline span{display:flex;align-items:center;gap:7px}
+    .subjects{padding:38px 0 15px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:20px}
+    .kicker{color:var(--teal);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.section-head h2{font-size:28px;color:var(--navy);margin:6px 0 0;letter-spacing:-.7px}.section-head p{margin:0;color:var(--muted);font-size:14px}
+    .subject-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.subject{border:1px solid var(--line);background:white;border-radius:13px;padding:17px 12px;text-align:center;cursor:pointer;transition:.18s;box-shadow:0 3px 10px #102a4307}
+    .subject:hover,.subject.active{border-color:var(--teal);transform:translateY(-2px);box-shadow:0 9px 22px #167f8318}.subject.active{background:#eaf8f6}
+    .subject .ico{font-size:25px;display:block;margin-bottom:7px}.subject strong{display:block;font-size:13px;color:var(--navy)}.subject small{color:var(--muted);font-size:11px}
+    .catalog{padding:35px 0 78px}.catalog-top{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:18px}.catalog-top h2{margin:5px 0 0;color:var(--navy);font-size:29px;letter-spacing:-.7px}
+    .tools{display:flex;gap:10px;align-items:center}.search{width:min(300px,50vw);border:1px solid var(--line);background:white;border-radius:10px;padding:11px 14px;font:inherit;outline:none}.search:focus{border-color:var(--teal);box-shadow:0 0 0 3px #31a6a01a}
+    .refresh{border:1px solid var(--line);background:white;color:var(--navy);border-radius:10px;padding:10px 13px;font-weight:700;cursor:pointer}.refresh:hover{border-color:var(--teal)}
+    .status{font-size:13px;color:var(--muted);margin:0 0 16px;min-height:22px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .card{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 5px 18px #102a4308;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+    .card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.card-link{text-decoration:none;display:flex;flex-direction:column;height:100%}
+    .thumb{height:174px;background:linear-gradient(135deg,#e7f2f5,#edf4f7);display:grid;place-items:center;overflow:hidden;position:relative}
+    .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}.thumb-fallback{position:absolute;inset:0;display:grid;place-items:center;font:800 42px Manrope;color:#8bb4c3}
+    .card-body{padding:17px 18px 19px;display:flex;flex-direction:column;flex:1}.tag{font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:800;color:var(--teal)}
+    .card h3{font-size:18px;color:var(--navy);margin:7px 0 8px}.card p{font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.55}.card-foot{margin-top:auto;padding-top:10px;border-top:1px solid #edf1f4;display:flex;align-items:center;justify-content:space-between;color:var(--blue);font-size:12px;font-weight:800}
+    .empty{background:white;border:1px dashed #bdccd7;border-radius:15px;padding:42px 20px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--navy);font:700 19px Manrope;margin-bottom:7px}
+    .how{padding:45px 0;background:#eaf1f5}.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.how-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}.how-card .num{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:#e5f5f2;color:#18817c;font-weight:800}.how-card h3{font-size:16px;color:var(--navy);margin:13px 0 6px}.how-card p{margin:0;color:var(--muted);font-size:13px}
+    footer{background:#102a43;color:#c1d1dc;padding:28px 0;font-size:13px}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.footer-brand{font:800 17px Manrope;color:white}.footer-links{display:flex;gap:18px;flex-wrap:wrap}.footer-links a{color:#c1d1dc;text-decoration:none}.footer-links a:hover{color:white}
+    @media(max-width:900px){.subject-grid{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(2,1fr)}nav.links{gap:14px}}
+    @media(max-width:620px){.wrap{width:min(100% - 28px,1160px)}.nav{min-height:66px}.brand-name{font-size:18px}nav.links{display:none}.hero{padding:55px 0 48px}.hero p{font-size:16px}.section-head,.catalog-top{align-items:flex-start;flex-direction:column}.tools{width:100%}.search{width:100%;flex:1}.subject-grid{grid-template-columns:repeat(2,1fr)}.grid,.how-grid{grid-template-columns:1fr}.thumb{height:190px}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="wrap"><span>BRINKLEY EDUCATIONAL ACCESS &amp; STUDENT TOOLS</span><span>Free learning resources for every classroom</span></div></div>
+  <header><div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Brinkley-EAST home"><span class="brand-mark">E</span><span class="brand-name">Brinkley<span>-EAST</span></span></a>
+    <nav class="links" aria-label="Main navigation"><a href="#subjects">Subjects</a><a href="#tools">Explore tools</a><a href="#how">How it works</a></nav>
+    <a class="btn btn-primary" href="#tools">Explore learning tools</a>
+  </div></header>
+  <main>
+    <section class="hero"><div class="wrap hero-inner">
+      <div class="eyebrow">Educational Access &amp; Student Tools</div>
+      <h1>Make learning <em>active.</em><br>Make teaching easier.</h1>
+      <p>Brinkley-EAST brings interactive educational tools together in one place. Explore practical resources designed to support teachers, engage students and make classroom learning more hands-on.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="#tools">Browse educational tools ↓</a><a class="btn btn-ghost" href="#subjects">Explore by subject</a></div>
+      <div class="trustline"><span>✓ Teacher-friendly resources</span><span>✓ Student-centered learning</span><span>✓ Works in your browser</span></div>
+    </div></section>
+    <section class="subjects" id="subjects"><div class="wrap">
+      <div class="section-head"><div><div class="kicker">Find your subject</div><h2>Explore by learning area</h2></div><p>Choose a subject to filter the resource library.</p></div>
+      <div class="subject-grid" id="subjectGrid">
+        <button class="subject active" data-filter="all"><span class="ico">📚</span><strong>All subjects</strong><small>Complete library</small></button>
+        <button class="subject" data-filter="math"><span class="ico">📐</span><strong>Mathematics</strong><small>Math tools</small></button>
+        <button class="subject" data-filter="ela"><span class="ico">✍️</span><strong>English Language Arts</strong><small>Reading &amp; writing</small></button>
+        <button class="subject" data-filter="sci"><span class="ico">🔬</span><strong>Science</strong><small>Explore &amp; discover</small></button>
+        <button class="subject" data-filter="his"><span class="ico">🏛️</span><strong>History</strong><small>People &amp; events</small></button>
+        <button class="subject" data-filter="tech"><span class="ico">💻</span><strong>Technology Education</strong><small>Digital skills</small></button>
+        <button class="subject" data-filter="spo"><span class="ico">🏅</span><strong>Sports</strong><small>Movement &amp; health</small></button>
+      </div>
+    </div></section>
+    <section class="catalog" id="tools"><div class="wrap">
+      <div class="catalog-top"><div><div class="kicker">Resource library</div><h2>Educational tools</h2></div><div class="tools"><input class="search" id="search" type="search" placeholder="Search educational tools…" aria-label="Search educational tools"><button class="refresh" id="refresh" type="button">↻ Refresh</button></div></div>
+      <p class="status" id="status" role="status" aria-live="polite">Loading educational resources from the repository…</p>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden><strong>No matching resources yet</strong>Try another subject or search term. New tools appear here when matching files are added to the GitHub repository.</div>
+    </div></section>
+    <section class="how" id="how"><div class="wrap"><div class="section-head"><div><div class="kicker">Simple to use</div><h2>Learning resources, ready to open</h2></div></div>
+      <div class="how-grid">
+        <article class="how-card"><span class="num">1</span><h3>Choose a subject</h3><p>Browse Mathematics, ELA, Science, History, Technology Education or Sports.</p></article>
+        <article class="how-card"><span class="num">2</span><h3>Open a learning tool</h3><p>Select a resource card to launch its individual browser-based activity.</p></article>
+        <article class="how-card"><span class="num">3</span><h3>Learn and teach</h3><p>Use the tools during lessons, guided practice, demonstrations or independent learning.</p></article>
+      </div>
+    </div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><div><div class="footer-brand">Brinkley-EAST</div><div>Educational tools for teachers and students.</div></div><div class="footer-links"><a href="#subjects">Subjects</a><a href="#tools">Educational tools</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></div><span>© <span id="year"></span> Brinkley-EAST</span></div></footer>
+<script>
+/* Repository settings: update these three values if you use a different GitHub repository. */
+const REPOSITORY = { owner: "tiemsin", name: "Brinkley-EAST", branch: "main" };
+const SUBJECTS = {
+  math: { name: "Mathematics", icon: "📐", description: "Interactive activities and resources that build mathematical understanding." },
+  ela:  { name: "English Language Arts", icon: "✍️", description: "Resources for reading, writing, language and communication." },
+  sci:  { name: "Science", icon: "🔬", description: "Explore scientific ideas through interactive learning resources." },
+  his:  { name: "History", icon: "🏛️", description: "Explore historical topics, people, places and events." },
+  tech: { name: "Technology Education", icon: "💻", description: "Build digital literacy, computing and technology skills." },
+  spo:  { name: "Sports", icon: "🏅", description: "Educational resources for sports, movement and physical education." }
+};
+const state = { items: [], filter: "all", query: "" };
+const $ = id => document.getElementById(id);
+const cleanTitle = filename => filename.replace(/\.html$/i,"").replace(/^(math|ela|sci|his|tech|spo)_/i,"").replace(/[_-]+/g," ").replace(/\b\w/g,c=>c.toUpperCase());
+function safeText(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function categoryFor(filename){const m=filename.match(/^(math|ela|sci|his|tech|spo)_/i);return m?m[1].toLowerCase():null;}
+function render(){
+  const q=state.query.trim().toLowerCase();
+  const items=state.items.filter(item=>(state.filter==="all"||item.category===state.filter)&&(!q||(item.title+" "+item.subject+" "+item.filename).toLowerCase().includes(q)));
+  $("grid").innerHTML=items.map(item=>{
+    const fallback=`<span class="thumb-fallback">${safeText(item.subjectIcon)}</span>`;
+    const image=item.icon?`<img src="${safeText(item.icon)}" alt="${safeText(item.title)} icon" loading="lazy" onerror="this.remove()">`:"";
+    return `<article class="card"><a class="card-link" href="${encodeURI(item.filename)}"><div class="thumb">${image}${fallback}</div><div class="card-body"><span class="tag">${safeText(item.subject)}</span><h3>${safeText(item.title)}</h3><p>${safeText(item.description)}</p><div class="card-foot"><span>Open educational tool</span><span aria-hidden="true">↗</span></div></div></a></article>`;
+  }).join("");
+  $("empty").hidden=items.length!==0;
+  $("status").textContent=`Showing ${items.length} of ${state.items.length} educational tool${state.items.length===1?"":"s"}.`;
+  document.querySelectorAll(".subject").forEach(b=>b.classList.toggle("active",b.dataset.filter===state.filter));
+}
+async function loadResources(){
+  $("status").textContent="Checking the GitHub repository for educational tools…";
+  $("refresh").disabled=true;
+  try{
+    const endpoint=`https://api.github.com/repos/${encodeURIComponent(REPOSITORY.owner)}/${encodeURIComponent(REPOSITORY.name)}/contents/?ref=${encodeURIComponent(REPOSITORY.branch)}`;
+    const response=await fetch(endpoint,{cache:"no-store",headers:{Accept:"application/vnd.github+json"}});
+    if(!response.ok) throw new Error(response.status===404?"Repository not found. Check the repository settings in index.html.":response.status===403?"GitHub API rate limit reached. Please try again shortly.":`GitHub returned ${response.status}.`);
+    const files=await response.json();
+    const icons=new Set(files.filter(f=>f.type==="file").map(f=>f.name.toLowerCase()));
+    state.items=files.filter(f=>f.type==="file"&&/\.html$/i.test(f.name)&&categoryFor(f.name)).map(f=>{
+      const key=categoryFor(f.name), subject=SUBJECTS[key], iconName=f.name.replace(/\.html$/i,".png");
+      return {filename:f.name,title:cleanTitle(f.name),subject:subject.name,subjectIcon:subject.icon,category:key,description:subject.description,icon:icons.has(iconName.toLowerCase())?iconName:null};
+    }).sort((a,b)=>a.subject.localeCompare(b.subject)||a.title.localeCompare(b.title));
+    render();
+    if(!state.items.length)$("status").textContent="Repository connected. No categorized educational tools were found yet. Upload a matching HTML file to get started.";
+  }catch(error){
+    state.items=[];render();
+    $("status").textContent=error.message+" Confirm the repository is public and that owner, repository name and branch are correct.";
+  }finally{$("refresh").disabled=false;}
+}
+document.querySelectorAll(".subject").forEach(button=>button.addEventListener("click",()=>{state.filter=button.dataset.filter;render();}));
+$("search").addEventListener("input",event=>{state.query=event.target.value;render();});
+$("refresh").addEventListener("click",loadResources);
+$("year").textContent=new Date().getFullYear();
+loadResources();
+</script>
+</body>
+</html>

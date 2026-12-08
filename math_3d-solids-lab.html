@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Spin 3D solids, unfold their nets and fill them with water to master surface area and volume.">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brinkley-EAST">
+<meta property="og:title" content="Solids Lab — Brinkley-EAST">
+<meta property="og:description" content="Spin 3D solids, unfold their nets and fill them with water to master surface area and volume.">
+<meta property="og:url" content="https://jlt67x.com/com3Solids_Lab.html">
+<meta property="og:image" content="https://jlt67x.com/com3Solids_Lab.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Brinkley-EAST educational resource -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Solids Lab — Free Interactive Math Tool | Brinkley-EAST</title>
+<meta name="theme-color" content="#0b0d12">
+<style>
+:root{--bg:#0b0d12;--panel:#161a22;--panel2:#1c212b;--line:#2b303b;--text:#eef1f6;--muted:#9aa3b2;--gold:#e8c26a;--gold-hi:#f7e7b4;--gold-lo:#a9802f;--steel:#a9b3c2;--copper:#e0763a;
+--metal-gold:linear-gradient(135deg,#f7e7b4 0%,#d9b45a 45%,#a9802f 100%);--metal-steel:linear-gradient(135deg,#f1f4f9 0%,#aeb8c7 48%,#6f7a8b 100%);
+--ball-gold:radial-gradient(circle at 35% 30%,#fff6d6 0%,#e8c26a 38%,#8a6420 100%);--ball-steel:radial-gradient(circle at 35% 30%,#ffffff 0%,#b8c1ce 40%,#4a5466 100%);--ball-copper:radial-gradient(circle at 35% 30%,#ffd9c2 0%,#e0763a 42%,#6e2a0e 100%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;overflow:hidden;color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(700px 400px at 85% -10%,rgba(169,179,194,.14),transparent 60%),radial-gradient(600px 380px at -10% 110%,rgba(232,194,106,.10),transparent 60%),#0b0d12;
+user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.bar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:7px 12px;background:rgba(22,26,34,.92);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--steel),transparent);opacity:.5}
+.bar h1{margin:0;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.status{flex:1 1 150px;text-align:center;font-weight:600;color:var(--gold-hi);font-size:14px;min-height:20px}
+.scores{font-size:12px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.scores b{color:var(--text)}
+.ctrls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn,.sel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2}
+.sel{padding-right:12px}
+.btn:hover,.sel:hover{border-color:var(--gold)}
+.btn.gold{background:var(--metal-gold);color:#141109;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:10px;container-type:size}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(4,6,10,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:20;animation:fade .25s ease}
+.overlay[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.ov-card{background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.45);border-radius:18px;padding:22px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);max-width:86vw;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.ov-card h2{margin:0 0 6px;font-size:26px;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov-card p{margin:0 0 16px;color:var(--muted)}
+.ov-card .btn{margin:3px}
+@media (max-width:480px){.bar h1{display:none}.status{order:-1;flex-basis:100%}}
+.tool{display:flex;gap:12px;width:100%;height:100%;min-height:0;min-width:0}
+.view{flex:1;min-width:0;min-height:0;position:relative;border-radius:14px;overflow:hidden;border:3px solid #a9802f;box-shadow:0 0 0 2px #3a2c10,0 14px 34px rgba(0,0,0,.55);background:#0f131b}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.pane{position:absolute;inset:0;overflow:auto;padding:18px;background:linear-gradient(180deg,#151a24,#0f131b)}
+.pane[hidden]{display:none}
+.side{width:300px;flex:none;overflow:auto;background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.3);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+@container (orientation:portrait){.tool{flex-direction:column}.side{width:auto;height:42%}}
+@container (max-width:600px){.tool{flex-direction:column;gap:8px}.side{width:auto;height:44%;padding:10px}}
+@container (max-width:760px) and (orientation:landscape){.side{width:236px;padding:10px}}
+.side h3{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.ctl{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#cfd6df}
+.ctl span{display:flex;justify-content:space-between;gap:8px}.ctl b{color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.ctl input[type=range]{width:100%;accent-color:#e8c26a}
+.ctl select{background:#10131a;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px;font:inherit}
+.tg{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#cfd6df;cursor:pointer}
+.tg input{accent-color:#e8c26a;width:16px;height:16px;margin:0}
+.ro{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;font-size:13px;background:#10131a;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0}
+.ro dt{color:var(--muted)}.ro dd{margin:0;text-align:right;color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}
+.explain{font-size:13.5px;line-height:1.5;color:#cfd6df;background:rgba(232,194,106,.07);border:1px solid rgba(232,194,106,.22);border-radius:10px;padding:10px 12px}
+.explain b{color:var(--gold-hi)}.explain p{margin:0 0 6px}.explain p:last-child{margin:0}
+.formula{font:600 14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#f7e7b4;text-align:center;padding:8px;background:#10131a;border:1px solid var(--line);border-radius:8px}
+.btnrow{display:flex;flex-wrap:wrap;gap:6px}
+.seg{display:flex;flex-wrap:wrap;gap:3px;background:#10131a;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--muted);font:600 13px system-ui,sans-serif;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--metal-gold);color:#141109}
+.qz{max-width:680px;margin:0 auto}
+.qz .qp{color:var(--muted);font-size:13px;margin-bottom:6px;display:flex;justify-content:space-between}
+.qz h2{font-size:clamp(17px,2.6cqw,22px);margin:0 0 16px;line-height:1.35;color:var(--text)}
+.qz .opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#1c212b;color:var(--text);font:500 15px system-ui,sans-serif;cursor:pointer}
+.qz .opt:hover:not(:disabled){border-color:var(--gold)}
+.qz .opt:disabled{cursor:default}
+.qz .opt.ok{background:rgba(127,209,155,.16);border-color:#7fd19b}
+.qz .opt.no{background:rgba(224,118,58,.16);border-color:#e0763a}
+.qz .why{margin-top:12px}
+.qz .next{margin-top:14px}
+.qz input.ans{width:140px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#10131a;color:var(--text);font:600 16px system-ui;margin-right:6px}
+.qz .unit{color:var(--muted);margin-right:10px}
+.qz .ansrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.qz .ansrow label{min-width:90px;color:#cfd6df;font-size:14px}
+.badge-ok{color:#7fd19b;font-weight:700}.badge-no{color:#ff9a7a;font-weight:700}
+/* animations */
+@keyframes slideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes popIn{0%{transform:scale(.85);opacity:0}70%{transform:scale(1.04);opacity:1}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes bounce{30%{transform:translateY(-10px) scale(1.04)}60%{transform:translateY(2px)}100%{transform:none}}
+@keyframes glowOk{0%{box-shadow:0 0 0 0 rgba(127,209,155,.7)}100%{box-shadow:0 0 0 14px rgba(127,209,155,0)}}
+.qz>*{animation:slideIn .35s ease both}
+.qz .opt{animation:slideIn .35s ease both}
+.qz .opt:nth-of-type(1){animation-delay:.05s}.qz .opt:nth-of-type(2){animation-delay:.1s}.qz .opt:nth-of-type(3){animation-delay:.15s}.qz .opt:nth-of-type(4){animation-delay:.2s}
+.qz .opt.ok{animation:glowOk .7s ease}
+.qz .opt.no{animation:shake .4s ease}
+.qz .why .explain{animation:popIn .35s ease both}
+.side>div:not([hidden]){animation:slideIn .3s ease both}
+@media (prefers-reduced-motion:reduce){.qz>*,.qz .opt,.qz .why .explain,.side>div{animation:none!important}}
+
+.qz img.fig{display:block;margin:4px auto 12px;max-width:100%;border-radius:10px;border:1px solid var(--line)}
+.solpick{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.solpick button{border:1px solid var(--line);background:#10131a;color:#cfd6df;border-radius:10px;padding:6px 2px;font:600 11px system-ui;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.solpick button span{font-size:19px;line-height:1}
+.solpick button[aria-pressed="true"]{border-color:var(--gold);background:rgba(232,194,106,.14);color:#f7e7b4}
+.formula b{color:#fff}.formula small{color:var(--muted);font-weight:500}
+.formula{text-align:left;line-height:1.6}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7b4"/><stop offset=".5" stop-color="#d9b45a"/><stop offset="1" stop-color="#a9802f"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4f9"/><stop offset=".5" stop-color="#aeb8c7"/><stop offset="1" stop-color="#6f7a8b"/></linearGradient>
+</defs></svg>
+<header class="bar">
+  <h1>Solids Lab</h1>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="scores" id="scores"></div>
+  <div class="ctrls"><div class="seg" role="tablist"><button data-mode="explore" aria-pressed="true">🧊 Explore 3D</button><button data-mode="net" aria-pressed="false">🗺️ Unfold the net</button><button data-mode="prac" aria-pressed="false">✏️ Practice</button></div><button class="btn gold" id="newBtn" type="button">↺ Reset</button></div>
+</header>
+<main class="stage" id="stage">
+<div class="tool">
+  <div class="view"><canvas id="cv" aria-label="3D solid viewer"></canvas><div class="pane" id="pane" hidden></div></div>
+  <aside class="side">
+    <div data-side="explore net">
+      <h3>Choose a solid</h3>
+      <div class="solpick" id="pickSol"></div>
+      <div id="sliders"></div>
+    </div>
+    <div data-side="explore">
+      <div class="btnrow"><button class="btn gold" id="fillBtn" type="button">💧 Fill it (volume)</button></div>
+      <label class="tg"><input type="checkbox" id="tSpin" checked> Spin slowly</label>
+      <label class="tg"><input type="checkbox" id="tGlass"> See-through</label>
+      <label class="tg"><input type="checkbox" id="tLab" checked> Show measurements</label>
+      <h3>Surface area</h3><div class="formula" id="fSA"></div>
+      <h3>Volume</h3><div class="formula" id="fV"></div>
+      <div class="explain" id="tipEx"></div>
+    </div>
+    <div data-side="net">
+      <div class="btnrow"><button class="btn gold" id="unfoldBtn" type="button">▶ Unfold again</button></div>
+      <div class="explain"><p><b>Surface area</b> is the total area of every face — like the amount of wrapping paper needed to cover the solid.</p><p>Unfold the solid into a flat <b>net</b>, find the area of each piece, then <b>add them all up</b>.</p></div>
+      <div class="formula" id="netSum"></div>
+    </div>
+    <div data-side="prac">
+      <h3>Practice</h3>
+      <div class="explain"><p>Fresh problems every round: surface area, volume and missing measurements. Use <b>π ≈ 3.14159</b> (the π key) and give answers to <b>1 decimal place</b>.</p><p>Stuck? Use <b>💡 Hint</b> or <b>📘 Show solution</b>.</p></div>
+      <dl class="ro"><dt>Question</dt><dd id="pQ">1 / 8</dd><dt>Score</dt><dd id="pS">0</dd><dt>Best round</dt><dd id="pB">—</dd></dl>
+    </div>
+  </aside>
+</div>
+</main>
+<div class="overlay" id="overlay" hidden><div class="ov-card"><h2 id="ov-title"></h2><p id="ov-text"></p><button class="btn gold" id="ov-btn" type="button">OK</button><button class="btn" id="ov-close" type="button">View board</button></div></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+function setStatus(t){$('#status').textContent=t}
+function showResult(t,x){$('#ov-title').textContent=t;$('#ov-text').textContent=x;$('#overlay').hidden=false}
+function hideResult(){$('#overlay').hidden=true}
+const store={get(k,d){try{const v=localStorage.getItem('teamsin_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teamsin_'+k,JSON.stringify(v))}catch(e){}}};
+function bindDiff(key,def){const el=document.getElementById('diff');if(!el)return{value:def};el.value=store.get(key+'_diff',def);if(!el.value)el.value=def;el.onchange=()=>{store.set(key+'_diff',el.value);el.blur()};return el}
+function winsLine(s){return `You <b>${s.w}</b> · CPU <b>${s.l}</b>`+(s.d!=null?` · Draw <b>${s.d}</b>`:'')}
+$('#ov-btn').onclick=()=>{hideResult();newGame()};
+$('#ov-close').onclick=hideResult;
+$('#newBtn').onclick=()=>{hideResult();newGame()};
+/* ---- shared teaching-tool helpers ---- */
+function makeView(id,onFit){const cv=document.getElementById(id),ctx=cv.getContext('2d');const o={cv,ctx,W:1,H:1};
+  function fit(){const r=cv.getBoundingClientRect();if(!r.width||!r.height)return;const d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);o.W=r.width;o.H=r.height;ctx.setTransform(d,0,0,d,0,0);if(onFit)try{onFit()}catch(e){}}
+  if(window.ResizeObserver)new ResizeObserver(fit).observe(cv);else window.addEventListener('resize',fit);fit();
+  o.pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};o.fit=fit;return o}
+function arrowLine(ctx,x1,y1,x2,y2,col,w,head){const a=Math.atan2(y2-y1,x2-x1),L=Math.hypot(x2-x1,y2-y1),h=Math.min(head||12,L*.45);ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=w||3;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-Math.cos(a)*h*.6,y2-Math.sin(a)*h*.6);ctx.stroke();if(L<2)return;ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-Math.cos(a-.42)*h,y2-Math.sin(a-.42)*h);ctx.lineTo(x2-Math.cos(a+.42)*h,y2-Math.sin(a+.42)*h);ctx.closePath();ctx.fill()}
+function chevron(ctx,x,y,a,s,col){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(s,0);ctx.lineTo(-s*.7,-s*.7);ctx.lineTo(-s*.3,0);ctx.lineTo(-s*.7,s*.7);ctx.closePath();ctx.fill();ctx.restore()}
+function setModes(onChange){const btns=[...document.querySelectorAll('[data-mode]')];btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));b.blur();onChange(b.dataset.mode)}))}
+function showSide(mode){document.querySelectorAll('[data-side]').forEach(el=>{el.hidden=!el.dataset.side.split(' ').includes(mode)})}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* Multiple-choice quiz. bank: [{q, a:[correct, ...wrong], why}] */
+function runQuiz(pane,bank,n,key,title){const qs=shuffle(bank).slice(0,Math.min(n,bank.length));let i=0,right=0;
+  function show(){if(i>=qs.length)return done();const q=qs[i],opts=shuffle(q.a.map((t,k)=>({t,ok:k===0})));
+    pane.innerHTML=`<div class="qz"><div class="qp"><span>${escH(title)} · Question ${i+1} of ${qs.length}</span><span>Score ${right}</span></div><h2>${escH(q.q)}</h2>`+
+      opts.map((o,k)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+k)}. ${escH(o.t)}</button>`).join('')+`<div class="why"></div></div>`;
+    pane.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.k];pane.querySelectorAll('.opt').forEach((x,k)=>{x.disabled=true;if(opts[k].ok)x.classList.add('ok')});
+      if(o.ok)right++;else b.classList.add('no');
+      pane.querySelector('.why').innerHTML=`<div class="explain"><p><span class="${o.ok?'badge-ok':'badge-no'}">${o.ok?'✓ Correct!':'✗ Not quite.'}</span> ${escH(q.why)}</p></div><button class="btn gold next">${i+1<qs.length?'Next question →':'See my score'}</button>`;
+      pane.querySelector('.next').onclick=()=>{i++;show()};pane.querySelector('.next').focus()});pane.scrollTop=0}
+  function done(){const pct=Math.round(right/qs.length*100),b=store.get(key,0);if(pct>b)store.set(key,pct);
+    pane.innerHTML=`<div class="qz"><h2>Quiz complete!</h2><div class="explain"><p>You scored <b>${right} / ${qs.length}</b> (${pct}%). Best: <b>${Math.max(pct,b)}%</b>.</p><p>${pct===100?'Perfect — outstanding work! 🏆':pct>=70?'Great job! Review any you missed and try again.':'Keep practising — use the labs, then try again.'}</p></div><button class="btn gold next" id="again">Try another quiz</button></div>`;
+    pane.querySelector('#again').onclick=()=>runQuiz(pane,bank,n,key,title);
+    showResult(pct===100?'Perfect score! 🏆':'Quiz complete',`${right} out of ${qs.length} correct (${pct}%).`)}
+  show()}
+$('#ov-btn').onclick=hideResult;$('#ov-close').style.display='none';
+document.head.insertAdjacentHTML('beforeend','<style>.side>div{display:flex;flex-direction:column;gap:12px}.side>div[hidden]{display:none}</style>');
+function rrect(ctx,x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h)}
+/* Generated practice rounds. makeSet() -> [{q|qh, svg, ans:[[label,value,unit,tol]], hint, sol} or {mcq:true, q, opts:[{t,ok}], hint, sol}] */
+function runPractice(pane,makeSet,key,ids,doneMsg){let pq=makeSet(),pI=0,pScore=0,pBest=store.get(key,null);const N=()=>pq.length;
+  const upd=()=>{if(ids.q)$(ids.q).textContent=Math.min(pI+1,N())+' / '+N();if(ids.s)$(ids.s).textContent=pScore;if(ids.b)$(ids.b).textContent=pBest==null?'—':pBest+' / '+N()};
+  function render(){upd();
+    if(pI>=N()){if(pBest==null||pScore>pBest){pBest=pScore;store.set(key,pBest)}upd();pane.innerHTML=`<div class="qz"><h2>Round complete — ${pScore} / ${N()}</h2><div class="explain"><p>${pScore===N()?'Perfect! 🏆':pScore>=N()*.75?'Great work!':(doneMsg||'Keep practising — explore the other tabs, then try again.')}</p></div><button class="btn gold next" id="again">New round</button></div>`;pane.querySelector('#again').onclick=()=>{pq=makeSet();pI=0;pScore=0;render()};showResult(pScore===N()?'Perfect round! 🏆':'Round complete',`${pScore} of ${N()} correct.`);return}
+    const q=pq[pI];let body=`<div class="qz"><div class="qp"><span>Question ${pI+1} of ${N()}</span><span>Score ${pScore}</span></div><h2>${q.qh||escH(q.q)}</h2>${q.svg||''}`;
+    if(q.mcq)body+=q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${String.fromCharCode(65+i)}. ${o.h||escH(o.t)}</button>`).join('')+`<div class="btnrow" style="margin-top:8px"><button class="btn" id="hint">💡 Hint</button></div>`;
+    else body+=q.ans.map((a,i)=>`<div class="ansrow"><label for="a${i}">${a[0]}</label><input class="ans" id="a${i}" inputmode="decimal" autocomplete="off"><span class="unit">${a[2]||''}</span></div>`).join('')+`<div class="btnrow" style="margin-top:8px"><button class="btn gold" id="chk">Check</button><button class="btn" id="hint">💡 Hint</button><button class="btn" id="solb">📘 Show solution</button></div>`;
+    pane.innerHTML=body+`<div class="why"></div></div>`;pane.scrollTop=0;const why=pane.querySelector('.why');
+    const finish=ok=>{if(ok)pScore++;upd();why.innerHTML=`<div class="explain"><p><span class="${ok?'badge-ok':'badge-no'}">${ok?'✓ Correct!':'✗ Not quite.'}</span></p><p>${q.sol}</p></div><button class="btn gold next">${pI+1<N()?'Next question →':'See my score'}</button>`;why.querySelector('.next').onclick=()=>{pI++;render()};pane.querySelectorAll('input,#chk,#hint,#solb,.opt').forEach(x=>x.disabled=true);why.querySelector('.next').focus()};
+    pane.querySelector('#hint').onclick=()=>{why.innerHTML=`<div class="explain"><p>💡 ${q.hint}</p></div>`};
+    if(q.mcq)pane.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=q.opts[+b.dataset.i];pane.querySelectorAll('.opt').forEach((x,i)=>{if(q.opts[i].ok)x.classList.add('ok')});if(!o.ok)b.classList.add('no');finish(o.ok)});
+    else{const check=()=>{let all=true;q.ans.forEach((a,i)=>{const el=pane.querySelector('#a'+i),v=parseFloat(String(el.value).replace(',','.').replace('−','-'));const tol=a[3]!=null?a[3]:Math.max(0.15,Math.abs(a[1])*0.01);const ok=isFinite(v)&&Math.abs(v-a[1])<=tol;el.style.borderColor=ok?'#7fd19b':'#e0763a';if(!ok)all=false});finish(all)};
+      pane.querySelector('#chk').onclick=check;pane.querySelectorAll('.ans').forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter')check()}));pane.querySelector('#solb').onclick=()=>finish(false);setTimeout(()=>{const f=pane.querySelector('#a0');if(f)f.focus({preventScroll:true})},50)}}
+  render()}
+const pickR=a=>a[Math.floor(Math.random()*a.length)],rndI=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function makeLoopT(fn){let on=false,last=0;function f(t){if(!on)return;const dt=Math.min(.05,(t-(last||t))/1000);last=t;fn(dt);requestAnimationFrame(f)}return{start(){if(!on){on=true;last=0;requestAnimationFrame(f)}},stop(){on=false},get on(){return on}}}
+
+const V=makeView('cv',()=>draw(0)),ctx=V.ctx,pane=$('#pane'),cv=V.cv;
+let mode='explore';
+const SOL={
+ cube:{n:'Cube',e:'🧊',p:[['s','Side s',4]]},
+ prism:{n:'Rect. prism',e:'📦',p:[['l','Length l',6],['w','Width w',3],['h','Height h',4]]},
+ cyl:{n:'Cylinder',e:'🥫',p:[['r','Radius r',3],['h','Height h',6]]},
+ cone:{n:'Cone',e:'🍦',p:[['r','Radius r',3],['h','Height h',6]]},
+ sphere:{n:'Sphere',e:'⚽',p:[['r','Radius r',4]]},
+ pyr:{n:'Pyramid',e:'🔺',p:[['b','Base side b',6],['h','Height h',5]]},
+ tri:{n:'Tri. prism',e:'⛺',p:[['b','Base b',4],['t','Triangle height t',3],['L','Length L',7]]},
+ hemi:{n:'Hemisphere',e:'🥣',p:[['r','Radius r',4]]}};
+let cur=store.get('sl_solid','cube');if(!SOL[cur])cur='cube';
+const dims={};for(const k in SOL){dims[k]={};SOL[k].p.forEach(p=>dims[k][p[0]]=p[2])}
+const nf=x=>String(+(+x).toFixed(2)),pn=x=>(+x).toLocaleString('en-US',{maximumFractionDigits:2});
+const PI=Math.PI;
+/* ---------- formulas ---------- */
+function calc(k,d){let SA,Vv,saH,vH,tip;
+  const piTerm=(c,unit)=>`= <b>${nf(c)}π</b> ≈ <b>${pn(c*PI)} ${unit}</b>`;
+  if(k==='cube'){const s=d.s;SA=6*s*s;Vv=s*s*s;saH=`SA = 6s²<br>= 6 × ${s}² = <b>${pn(SA)} cm²</b>`;vH=`V = s³<br>= ${s}³ = <b>${pn(Vv)} cm³</b>`;tip='A cube has <b>6 identical square faces</b>, so its surface area is 6 × (side × side).'}
+  if(k==='prism'){const{l,w,h}=d;SA=2*(l*w+l*h+w*h);Vv=l*w*h;saH=`SA = 2(lw + lh + wh)<br>= 2(${nf(l*w)} + ${nf(l*h)} + ${nf(w*h)}) = <b>${pn(SA)} cm²</b>`;vH=`V = l × w × h<br>= ${l} × ${w} × ${h} = <b>${pn(Vv)} cm³</b>`;tip='Volume of any prism = <b>area of the base × height</b>. Here the base is a rectangle (l × w).'}
+  if(k==='cyl'){const{r,h}=d;const c=2*r*r+2*r*h;SA=c*PI;Vv=r*r*h*PI;saH=`SA = 2πr² + 2πrh<br>= 2π(${r})² + 2π(${r})(${h})<br>${piTerm(c,'cm²')}`;vH=`V = πr²h<br>= π(${r})²(${h}) ${piTerm(r*r*h,'cm³')}`;tip='Unroll the curved side of a cylinder and it becomes a <b>rectangle</b> whose width is the circumference, <b>2πr</b>.'}
+  if(k==='cone'){const{r,h}=d,l=Math.hypot(r,h),c=r*r+r*l;SA=c*PI;Vv=r*r*h*PI/3;saH=`slant l = √(r² + h²) = √(${nf(r*r)} + ${nf(h*h)}) = ${nf(l)}<br>SA = πr² + πrl<br>= π(${r})² + π(${r})(${nf(l)})<br>${piTerm(c,'cm²')}`;vH=`V = ⅓πr²h<br>= ⅓π(${r})²(${h}) ${piTerm(r*r*h/3,'cm³')}`;tip='A cone holds exactly <b>one third</b> of a cylinder with the same base and height. Use the <b>slant height l</b> (not h) for the curved surface.'}
+  if(k==='sphere'){const{r}=d;SA=4*PI*r*r;Vv=4/3*PI*r*r*r;saH=`SA = 4πr²<br>= 4π(${r})² ${piTerm(4*r*r,'cm²')}`;vH=`V = ⁴⁄₃πr³<br>= ⁴⁄₃π(${r})³ ${piTerm(4/3*r*r*r,'cm³')}`;tip='The surface of a sphere has exactly the same area as <b>4 circles</b> with the same radius.'}
+  if(k==='hemi'){const{r}=d;SA=3*PI*r*r;Vv=2/3*PI*r*r*r;saH=`SA = 2πr² (curved) + πr² (flat)<br>= 3π(${r})² ${piTerm(3*r*r,'cm²')}`;vH=`V = ⅔πr³ (half a sphere)<br>= ⅔π(${r})³ ${piTerm(2/3*r*r*r,'cm³')}`;tip='A hemisphere is half a sphere: half of 4πr² for the dome, <b>plus</b> the flat circle on the bottom.'}
+  if(k==='pyr'){const{b,h}=d,l=Math.hypot(h,b/2);SA=b*b+2*b*l;Vv=b*b*h/3;saH=`slant l = √(h² + (b/2)²) = ${nf(l)}<br>SA = b² + 4 × ½ × b × l<br>= ${nf(b*b)} + 2(${b})(${nf(l)}) = <b>${pn(SA)} cm²</b>`;vH=`V = ⅓ × b² × h<br>= ⅓ × ${nf(b*b)} × ${h} = <b>${pn(Vv)} cm³</b>`;tip='Any pyramid holds <b>one third</b> of the prism with the same base and height.'}
+  if(k==='tri'){const{b,t,L}=d,s=Math.hypot(b/2,t);SA=b*t+(b+2*s)*L;Vv=b*t/2*L;saH=`sloping side s = √((b/2)² + t²) = ${nf(s)}<br>SA = 2 × ½bt + (b + 2s) × L<br>= ${nf(b*t)} + ${nf(b+2*s)} × ${L} = <b>${pn(SA)} cm²</b>`;vH=`V = (½ × b × t) × L<br>= ${nf(b*t/2)} × ${L} = <b>${pn(Vv)} cm³</b>`;tip='Prism rule again: <b>area of the triangle end × length</b>.'}
+  return{SA,V:Vv,saH,vH,tip}}
+/* ---------- mesh ---------- */
+function ring(n,fn){const a=[];for(let i=0;i<n;i++){const t=i/n*PI*2;a.push(fn(Math.cos(t),Math.sin(t)))}return a}
+function buildMesh(k,d){const P=[],F=[];const add=p=>(P.push(p),P.length-1);let H,lab=[];
+  const face=(idx,curved)=>F.push({i:idx,c:!!curved});
+  if(k==='cube'||k==='prism'){const l=k==='cube'?d.s:d.l,w=k==='cube'?d.s:d.w,h=k==='cube'?d.s:d.h;H=h;const x=l/2,z=w/2;
+    const v=[[-x,0,-z],[x,0,-z],[x,0,z],[-x,0,z],[-x,h,-z],[x,h,-z],[x,h,z],[-x,h,z]].map(add);
+    [[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]].forEach(f=>face(f.map(i=>v[i])));
+    if(k==='cube')lab=[[[-x,0,z],[x,0,z],'s = '+d.s]];else lab=[[[-x,0,z],[x,0,z],'l = '+l],[[x,0,z],[x,0,-z],'w = '+w],[[x,0,z],[x,h,z],'h = '+h]]}
+  if(k==='cyl'||k==='cone'){const{r,h}=d,N=44;H=h;const b=ring(N,(c,s)=>add([r*c,0,r*s]));
+    if(k==='cyl'){const t=ring(N,(c,s)=>add([r*c,h,r*s]));for(let i=0;i<N;i++){const j=(i+1)%N;face([b[i],b[j],t[j],t[i]],1)}face(t)}
+    else{const ap=add([0,h,0]);for(let i=0;i<N;i++)face([b[i],b[(i+1)%N],ap],1)}
+    face(b.slice().reverse());lab=[[[0,k==='cyl'?h:0,0],[r,k==='cyl'?h:0,0],'r = '+r],[[0,0,0],[0,h,0],'h = '+h,1]];
+    if(k==='cone')lab.push([[-r,0,0],[0,h,0],'l = '+nf(Math.hypot(r,h))]);else lab[1]=[[r,0,0],[r,h,0],'h = '+h]}
+  if(k==='sphere'||k==='hemi'){const{r}=d,M=k==='sphere'?16:8,N=32;H=k==='sphere'?2*r:r;const base=k==='sphere'?r:0,rows=[];
+    for(let m=0;m<=M;m++){const ph=k==='sphere'?-PI/2+m/M*PI:m/M*PI/2,y=base+r*Math.sin(ph),rr=r*Math.cos(ph);rows.push(ring(N,(c,s)=>add([rr*c,y,rr*s])))}
+    for(let m=0;m<M;m++)for(let i=0;i<N;i++){const j=(i+1)%N;face([rows[m][i],rows[m][j],rows[m+1][j],rows[m+1][i]],1)}
+    if(k==='hemi')face(rows[0].slice().reverse());lab=[[[0,base,0],[r*Math.cos(.5),base,r*Math.sin(.5)],'r = '+r,1]]}
+  if(k==='pyr'){const{b,h}=d,x=b/2;H=h;const v=[[-x,0,-x],[x,0,-x],[x,0,x],[-x,0,x]].map(add),ap=add([0,h,0]);face([v[3],v[2],v[1],v[0]]);for(let i=0;i<4;i++)face([v[i],v[(i+1)%4],ap]);
+    lab=[[[-x,0,x],[x,0,x],'b = '+b],[[0,0,0],[0,h,0],'h = '+h,1],[[x,0,0],[0,h,0],'l = '+nf(Math.hypot(h,x))]]}
+  if(k==='tri'){const{b,t,L}=d,z=L/2;H=t;const f=[[-b/2,0],[b/2,0],[0,t]].map(([x,y])=>add([x,y,z])),bk=[[-b/2,0],[b/2,0],[0,t]].map(([x,y])=>add([x,y,-z]));
+    face(f);face(bk.slice().reverse());for(let i=0;i<3;i++){const j=(i+1)%3;face([f[i],bk[i],bk[j],f[j]])}
+    lab=[[[-b/2,0,z],[b/2,0,z],'b = '+b],[[0,0,z],[0,t,z],'t = '+t,1],[[b/2,0,z],[b/2,0,-z],'L = '+L]]}
+  const R=Math.max(...P.map(p=>Math.hypot(p[0],p[1]-H/2,p[2])));
+  const E=new Map();F.forEach((f,fi)=>f.i.forEach((a,q)=>{const b=f.i[(q+1)%f.i.length];if(a===b)return;const key=a<b?a+'_'+b:b+'_'+a;if(!E.has(key))E.set(key,[a,b,[]]);E.get(key)[2].push(fi)}));
+  return{P,F,E:[...E.values()],H,R,lab}}
+function newell(pts){let x=0,y=0,z=0;for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];x+=(a[1]-b[1])*(a[2]+b[2]);y+=(a[2]-b[2])*(a[0]+b[0]);z+=(a[0]-b[0])*(a[1]+b[1])}const l=Math.hypot(x,y,z)||1;return[x/l,y/l,z/l]}
+function hull2(pts){pts=pts.slice().sort((a,b)=>a[0]-b[0]||a[2]-b[2]);if(pts.length<3)return pts;const cr=(o,a,b)=>(a[0]-o[0])*(b[2]-o[2])-(a[2]-o[2])*(b[0]-o[0]);const lo=[],up=[];
+  for(const p of pts){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p)<=1e-9)lo.pop();lo.push(p)}for(const p of pts.slice().reverse()){while(up.length>=2&&cr(up[up.length-2],up[up.length-1],p)<=1e-9)up.pop();up.push(p)}return lo.slice(0,-1).concat(up.slice(0,-1))}
+function clipY(poly,lv){const out=[],cut=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],ia=a[1]<=lv,ib=b[1]<=lv;if(ia)out.push(a);if(ia!==ib){const t=(lv-a[1])/(b[1]-a[1]),p=[a[0]+(b[0]-a[0])*t,lv,a[2]+(b[2]-a[2])*t];out.push(p);cut.push(p)}}return{out,cut}}
+/* ---------- renderer ---------- */
+let yaw=.6,pitch=.42,spinOn=true,fillLv=-1,fillAnim=false,mesh=null,dispR=4;
+function render(g,W,H,k,d,o){o=o||{};const m=buildMesh(k,d),yw=o.yaw!=null?o.yaw:yaw,pt=o.pitch!=null?o.pitch:pitch;
+  const Rv=o.R||m.R,s=Math.min(W,H)*.37/Math.max(o.minR||4.2,Rv),D=Rv*5.5,cx=W/2,cy=H/2+(o.dy||0);const cy_=Math.cos(yw),sy_=Math.sin(yw),cp=Math.cos(pt),sp=Math.sin(pt);
+  const rot=p=>{const x=p[0],y=p[1]-m.H/2,z=p[2];const x1=x*cy_+z*sy_,z1=-x*sy_+z*cy_;return[x1,y*cp-z1*sp,y*sp+z1*cp]};
+  const proj=r=>{const f=D/(D-r[2]);return[cx+r[0]*s*f,cy-r[1]*s*f]};
+  const L=[-.45,.75,.55],Ln=Math.hypot(...L);
+  const shade=(n,base,a)=>{const it=.38+.62*Math.max(0,(n[0]*L[0]+n[1]*L[1]+n[2]*L[2])/Ln);return`rgba(${base.map(c=>Math.round(c*it)).join(',')},${a})`};
+  const faceInfo=(pts,ctr)=>{const R=pts.map(rot);let n=newell(R);const c=R.reduce((a,p)=>[a[0]+p[0]/R.length,a[1]+p[1]/R.length,a[2]+p[2]/R.length],[0,0,0]);const cc=rot(ctr);if((c[0]-cc[0])*n[0]+(c[1]-cc[1])*n[1]+(c[2]-cc[2])*n[2]<0)n=n.map(v=>-v);const front=n[0]*(0-c[0])+n[1]*(0-c[1])+n[2]*(D-c[2])>0;return{R,n,front}};
+  const ctr=[0,m.H/2,0],pathOf=R=>{g.beginPath();R.forEach((p,i)=>{const q=proj(p);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.closePath()};
+  // floor grid
+  if(!o.noGrid){const G=Math.ceil(Rv)+1;g.lineWidth=1;for(let i=-G;i<=G;i++){g.strokeStyle=i===0?'rgba(169,179,194,.22)':'rgba(169,179,194,.09)';for(const [a,b] of [[[i,0,-G],[i,0,G]],[[-G,0,i],[G,0,i]]]){const p=proj(rot(a)),q=proj(rot(b));g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke()}}}
+  const glass=!!o.glass,GOLD=[232,194,106],WATER=[70,150,235];
+  const infos=m.F.map(f=>faceInfo(f.i.map(i=>m.P[i]),ctr));
+  if(glass){infos.forEach((fi,i)=>{if(fi.front)return;pathOf(fi.R);g.fillStyle=shade(fi.n.map(v=>-v),GOLD,.10);g.fill()})}
+  // liquid
+  if(o.level!=null&&o.level>0){const lv=Math.min(o.level,m.H-1e-6),cuts=[],polys=[];m.F.forEach(f=>{const r=clipY(f.i.map(i=>m.P[i]),lv);if(r.out.length>=3)polys.push(r.out);cuts.push(...r.cut)});
+    let cap=null;if(cuts.length>=3){cap=hull2(cuts);if(cap.length>=3)polys.push(cap.reverse())}
+    const all=polys.flat(),lc=all.reduce((a,p)=>[a[0]+p[0]/all.length,a[1]+p[1]/all.length,a[2]+p[2]/all.length],[0,0,0]);
+    polys.forEach(pl=>{const fi=faceInfo(pl,lc);if(!fi.front)return;pathOf(fi.R);g.fillStyle=shade(fi.n,WATER,.88);g.fill();g.strokeStyle=shade(fi.n,WATER,.88);g.lineWidth=1;g.stroke()});
+    if(cap&&cap.length>=3){pathOf(cap.map(rot));g.strokeStyle='rgba(190,225,255,.9)';g.lineWidth=1.5;g.stroke()}}
+  infos.forEach((fi,i)=>{if(!fi.front)return;pathOf(fi.R);g.fillStyle=shade(fi.n,GOLD,glass?.22:1);g.fill();if(!glass&&m.F[i].c){g.strokeStyle=g.fillStyle;g.lineWidth=1;g.stroke()}});
+  // edges
+  g.lineCap='round';m.E.forEach(([a,b,fs])=>{const fr=fs.map(i=>infos[i].front),feat=fs.some(i=>!m.F[i].c),sil=fr.includes(true)&&fr.includes(false);if(!feat&&!sil)return;const vis=fr.includes(true);if(!vis&&!glass&&!o.hidden)return;
+    const p=proj(rot(m.P[a])),q=proj(rot(m.P[b]));g.strokeStyle=vis?'rgba(255,243,200,.95)':'rgba(255,243,200,.45)';g.lineWidth=vis?2:1.3;g.setLineDash(vis?[]:[5,5]);g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke()});g.setLineDash([]);
+  if(o.labels){m.lab.forEach(([a,b,t,dash])=>{const p=proj(rot(a)),q=proj(rot(b));g.strokeStyle='#ff9a5c';g.lineWidth=2.5;g.setLineDash(dash?[6,5]:[]);g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke();g.setLineDash([]);
+    [p,q].forEach(z=>{g.fillStyle='#ff9a5c';g.beginPath();g.arc(z[0],z[1],3.2,0,7);g.fill()});const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,txt=t+(o.unit===false?'':' cm');g.font='700 '+(o.fs||13)+'px system-ui';const tw=g.measureText(txt).width+12;
+    g.fillStyle='rgba(16,20,28,.88)';rrect(g,mx-tw/2,my-11,tw,22,11);g.fill();g.strokeStyle='#ff9a5c';g.lineWidth=1;g.stroke();g.fillStyle='#ffd9c2';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,mx,my+.5)})}
+  return m}
+/* ---------- explore ---------- */
+let shown={SA:0,V:0},water=0;
+function drawExplore(dt){const W=V.W,H=V.H;ctx.clearRect(0,0,W,H);const bg=ctx.createRadialGradient(W/2,H*.3,10,W/2,H/2,Math.max(W,H)*.7);bg.addColorStop(0,'#1a2030');bg.addColorStop(1,'#0c0f16');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  const d=dims[cur],c=calc(cur,d),m0=buildMesh(cur,d);dispR+=(m0.R-dispR)*Math.min(1,(dt||1)*6);
+  if(fillAnim){fillLv+=dt*m0.H/3.2;if(fillLv>=m0.H){fillLv=m0.H;fillAnim=false;setStatus(`Full! Volume = ${pn(c.V)} cm³`)}}
+  const glass=$('#tGlass').checked||fillLv>=0;
+  render(ctx,W,H,cur,d,{glass,level:fillLv>=0?fillLv:null,labels:$('#tLab').checked,R:dispR,hidden:true});
+  shown.SA+=(c.SA-shown.SA)*Math.min(1,(dt||1)*8);shown.V+=(c.V-shown.V)*Math.min(1,(dt||1)*8);
+  ctx.textAlign='left';ctx.textBaseline='top';ctx.font='800 15px system-ui';ctx.fillStyle='#f7e7b4';ctx.fillText(SOL[cur].n.replace('Rect.','Rectangular').replace('Tri.','Triangular'),14,12);
+  ctx.font='600 13px system-ui';ctx.fillStyle='#cfd6df';ctx.fillText('Surface area ≈ '+pn(shown.SA)+' cm²',14,34);ctx.fillText('Volume ≈ '+pn(shown.V)+' cm³',14,52);
+  if(fillLv>=0){const vol=waterVolume(cur,d,Math.max(0,fillLv),m0.H);ctx.fillStyle='#8fc4ff';ctx.font='700 13px system-ui';ctx.fillText('💧 Water: '+pn(vol)+' of '+pn(c.V)+' cm³',14,72);
+    const bw=Math.min(180,W*.35);ctx.fillStyle='#10141c';rrect(ctx,14,92,bw,8,4);ctx.fill();ctx.fillStyle='#4696eb';rrect(ctx,14,92,bw*Math.min(1,vol/c.V),8,4);ctx.fill()}
+  ctx.textAlign='right';ctx.textBaseline='bottom';ctx.font='12px system-ui';ctx.fillStyle='#6f7a8b';ctx.fillText('Drag to rotate · grid squares = 1 cm',W-12,H-10)}
+function waterVolume(k,d,lv,H){// numeric: integrate cross-section area
+  const A=y=>{if(k==='cube')return d.s*d.s;if(k==='prism')return d.l*d.w;if(k==='cyl')return PI*d.r*d.r;if(k==='cone'){const r=d.r*(1-y/d.h);return PI*r*r}
+    if(k==='sphere'){const r2=d.r*d.r-(y-d.r)**2;return PI*Math.max(0,r2)}if(k==='hemi'){const r2=d.r*d.r-y*y;return PI*Math.max(0,r2)}if(k==='pyr'){const b=d.b*(1-y/d.h);return b*b}if(k==='tri'){return d.b*(1-y/d.t)*d.L}return 0};
+  const n=80,hh=Math.min(lv,H)/n;let s=0;for(let i=0;i<n;i++)s+=A((i+.5)*hh)*hh;return s}
+function updSide(){const c=calc(cur,dims[cur]);$('#fSA').innerHTML=c.saH;$('#fV').innerHTML=c.vH;$('#tipEx').innerHTML='<p>'+c.tip+'</p>'}
+function buildPicker(){$('#pickSol').innerHTML=Object.entries(SOL).map(([k,s])=>`<button data-s="${k}" aria-pressed="${k===cur}"><span>${s.e}</span>${s.n}</button>`).join('');
+  $('#pickSol').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.s;store.set('sl_solid',cur);$('#pickSol').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));fillLv=-1;fillAnim=false;buildSliders();updSide();if(mode==='net')startNet();setStatus(statusTxt())})}
+function buildSliders(){const s=SOL[cur];$('#sliders').innerHTML=s.p.map(p=>`<label class="ctl"><span>${p[1]} <b id="v_${p[0]}">${dims[cur][p[0]]} cm</b></span><input type="range" min="1" max="10" step="0.5" value="${dims[cur][p[0]]}" data-p="${p[0]}"></label>`).join('');
+  $('#sliders').querySelectorAll('input').forEach(i=>i.oninput=()=>{dims[cur][i.dataset.p]=+i.value;$('#v_'+i.dataset.p).textContent=i.value+' cm';fillLv=-1;fillAnim=false;updSide();if(mode==='net')startNet(true)})}
+$('#fillBtn').onclick=()=>{fillLv=0;fillAnim=true;setStatus('Filling with water… watch the volume grow')};
+$('#tSpin').onchange=()=>{spinOn=$('#tSpin').checked};
+let drag=null;cv.addEventListener('pointerdown',e=>{if(mode!=='explore')return;drag=V.pos(e);cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const p=V.pos(e);yaw+=(p.x-drag.x)*.012;pitch=Math.max(-.25,Math.min(1.3,pitch+(p.y-drag.y)*.01));drag=p});
+cv.addEventListener('pointerup',()=>drag=null);cv.addEventListener('pointercancel',()=>drag=null);
+/* ---------- net ---------- */
+const PAL=['#e8c26a','#8fb0ff','#e0763a','#6fb3a3','#c9a0ff','#ff8a9a','#9fd36b'];
+let net=null,netT=0;
+const rectP=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],circP=(cx,cy,r)=>ring(48,(c,s)=>[cx+r*c,cy+r*s]);
+function netPieces(k,d){const P=[];const A=(poly,area,name,ex)=>P.push({poly,area,name,ex});const S=nf;
+  if(k==='cube'||k==='prism'){const l=k==='cube'?d.s:d.l,w=k==='cube'?d.s:d.w,h=k==='cube'?d.s:d.h;
+    A(rectP(w,w,l,h),l*h,'Front',`${S(l)}×${S(h)}`);A(rectP(w,0,l,w),l*w,'Top',`${S(l)}×${S(w)}`);A(rectP(0,w,w,h),w*h,'Side',`${S(w)}×${S(h)}`);A(rectP(w+l,w,w,h),w*h,'Side',`${S(w)}×${S(h)}`);A(rectP(w,w+h,l,w),l*w,'Bottom',`${S(l)}×${S(w)}`);A(rectP(2*w+l,w,l,h),l*h,'Back',`${S(l)}×${S(h)}`)}
+  if(k==='cyl'){const{r,h}=d,C=2*PI*r;A(rectP(0,2*r,C,h),C*h,'Curved side',`2πr × h`);A(circP(C/2,r,r),PI*r*r,'Top','πr²');A(circP(C/2,3*r+h,r),PI*r*r,'Bottom','πr²')}
+  if(k==='cone'){const{r,h}=d,l=Math.hypot(r,h),th=2*PI*r/l,pts=[[0,0]];for(let i=0;i<=40;i++){const a=PI/2-th/2+th*i/40;pts.push([l*Math.cos(a),l*Math.sin(a)])}A(pts,PI*r*l,'Curved side','πrl');A(circP(0,l+r,r),PI*r*r,'Base','πr²')}
+  if(k==='sphere'){const{r}=d;for(let i=0;i<4;i++)A(circP(i*2.3*r,0,r),PI*r*r,'Circle '+(i+1),'πr²')}
+  if(k==='hemi'){const{r}=d;A(circP(0,0,r),PI*r*r,'Dome part 1','πr²');A(circP(2.3*r,0,r),PI*r*r,'Dome part 2','πr²');A(circP(4.9*r,0,r),PI*r*r,'Flat base','πr²')}
+  if(k==='pyr'){const{b,h}=d,l=Math.hypot(h,b/2),x=b/2;A(rectP(-x,-x,b,b),b*b,'Base','b²');const tri=(p)=>A(p,b*l/2,'Triangle','½bl');tri([[-x,-x],[x,-x],[0,-x-l]]);tri([[x,-x],[x,x],[x+l,0]]);tri([[x,x],[-x,x],[0,x+l]]);tri([[-x,x],[-x,-x],[-x-l,0]])}
+  if(k==='tri'){const{b,t,L}=d,s=Math.hypot(b/2,t);A(rectP(s,0,b,L),b*L,'Base face','b×L');A(rectP(0,0,s,L),s*L,'Sloping face','s×L');A(rectP(s+b,0,s,L),s*L,'Sloping face','s×L');A([[s,0],[s+b,0],[s+b/2,-t]],b*t/2,'Triangle end','½bt');A([[s,L],[s+b,L],[s+b/2,L+t]],b*t/2,'Triangle end','½bt')}
+  return P}
+function startNet(quick){net=netPieces(cur,dims[cur]);netT=quick?99:0;setStatus(statusTxt())}
+function drawNet(dt){const W=V.W,H=V.H;ctx.clearRect(0,0,W,H);ctx.fillStyle='#10141c';ctx.fillRect(0,0,W,H);if(!net)startNet();netT+=dt||0;
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;net.forEach(p=>p.poly.forEach(([x,y])=>{x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}));
+  const top=56,s=Math.min((W-40)/(x1-x0),(H-top-60)/(y1-y0)),ox=W/2-(x0+x1)/2*s,oy=top+(H-top-40)/2-(y0+y1)/2*s+8;
+  // mini solid in the corner
+  const mini=Math.min(150,W*.28);ctx.save();ctx.translate(W-mini-6,6);ctx.beginPath();ctx.rect(0,0,mini,mini*.8);ctx.clip();ctx.fillStyle='rgba(28,33,43,.6)';ctx.fill();render(ctx,mini,mini*.8,cur,dims[cur],{yaw:netT*.6+.5,pitch:.45,noGrid:true,minR:1});ctx.restore();
+  const ease=t=>t<=0?0:t>=1?1:1+2.2*Math.pow(t-1,3)+1.2*Math.pow(t-1,2);let landed=0,sum=0,parts=[];
+  net.forEach((p,i)=>{const t=Math.min(1,Math.max(0,(netT-.3-i*.55)/.8)),e=ease(t);if(t<=0)return;const cxp=p.poly.reduce((a,q)=>a+q[0],0)/p.poly.length,cyp=p.poly.reduce((a,q)=>a+q[1],0)/p.poly.length;
+    const tx=ox+cxp*s,ty=oy+cyp*s,sx=W/2+(tx-W/2)*e,sy=H/2+(ty-H/2)*e,sc=.25+.75*e,rot=(1-e)*(i%2?1.4:-1.4);
+    ctx.save();ctx.translate(sx,sy);ctx.rotate(rot);ctx.scale(sc,sc);ctx.beginPath();p.poly.forEach(([x,y],j)=>{const X=(x-cxp)*s,Y=(y-cyp)*s;j?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.closePath();
+    const col=PAL[i%PAL.length];ctx.globalAlpha=.25+.55*e;ctx.fillStyle=col;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=col;ctx.lineWidth=2;ctx.setLineDash(t>=1?[]:[6,4]);ctx.stroke();ctx.setLineDash([]);
+    if(t>=1){landed++;sum+=p.area;parts.push(p);const fs=Math.max(10,Math.min(14,s*.9));ctx.fillStyle='#fff';ctx.font=`700 ${fs}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(p.ex,0,-fs*.6);ctx.fillStyle='#f7e7b4';ctx.fillText(pn(p.area)+' cm²',0,fs*.65)}
+    ctx.restore()});
+  ctx.textAlign='left';ctx.textBaseline='top';ctx.fillStyle='#f7e7b4';ctx.font='800 15px system-ui';ctx.fillText('Net of a '+SOL[cur].n.replace('Rect.','rectangular').replace('Tri.','triangular').toLowerCase(),14,12);
+  ctx.font='600 13px system-ui';ctx.fillStyle='#cfd6df';ctx.fillText(`Pieces: ${landed} / ${net.length}   ·   Total so far: ${pn(sum)} cm²`,14,34);
+  if(cur==='sphere'&&landed===4){ctx.fillStyle='#8fc4ff';ctx.textAlign='center';ctx.fillText('A sphere can’t be flattened — but its surface equals exactly 4 circles of radius r!',W/2,H-28)}
+  if(cur==='hemi'&&landed===3){ctx.fillStyle='#8fc4ff';ctx.textAlign='center';ctx.fillText('Dome = 2 circles (half of a sphere’s 4), plus the flat circular base.',W/2,H-28)}
+  const el=$('#netSum'),html=parts.length?parts.map(p=>`${p.name}: ${pn(p.area)}`).join('<br>')+`<br><b>Total = ${pn(sum)} cm²</b>`+(landed===net.length?' ✓':''):'Unfolding…';if(el.dataset.h!==html){el.innerHTML=html;el.dataset.h=html}}
+$('#unfoldBtn').onclick=()=>startNet();
+/* ---------- practice ---------- */
+function figURL(k,d,labels){const c=document.createElement('canvas'),W=300,H=210,r=2;c.width=W*r;c.height=H*r;const g=c.getContext('2d');g.scale(r,r);g.fillStyle='#10141c';g.fillRect(0,0,W,H);
+  render(g,W,H,k,d,{yaw:.62,pitch:.42,labels:true,noGrid:true,hidden:true,fs:12,minR:1});return c.toDataURL()}
+const CTX={cube:['A dice','A gift box','An ice cube'],prism:['A shoebox','A fish tank','A brick'],cyl:['A soup can','A water tank','A candle'],cone:['An ice-cream cone','A party hat','A traffic cone'],sphere:['A ball','A globe','A marble'],pyr:['A glass pyramid','A tent','A paperweight'],tri:['A chocolate box','A tent','A wedge of cheese'],hemi:['A bowl','A dome','A half-melon']};
+const NICE={cone:[[3,4],[5,12],[6,8],[8,15],[9,12],[7,24]],pyr:[[6,4],[8,3],[12,8],[10,12],[16,6]],tri:[[6,4],[8,3],[12,8],[10,12]]};
+function genQ(){const ks=Object.keys(SOL),k=pickR(ks),want=pickR(['SA','V','V','SA','miss']),who=pickR(CTX[k]);let d;
+  if(k==='cube')d={s:rndI(2,12)};if(k==='prism')d={l:rndI(3,15),w:rndI(2,10),h:rndI(2,12)};if(k==='cyl')d={r:rndI(2,9),h:rndI(3,15)};if(k==='sphere'||k==='hemi')d={r:rndI(2,10)};
+  if(k==='cone'){const[r,h]=pickR(NICE.cone);d={r,h}}if(k==='pyr'){const[b,h]=pickR(NICE.pyr);d={b,h}}if(k==='tri'){const[b,t]=pickR(NICE.tri);d={b,t,L:rndI(5,15)}}
+  const c=calc(k,d),nm=SOL[k].n.replace('Rect.','rectangular').replace('Tri.','triangular').toLowerCase();const desc=SOL[k].p.map(p=>p[1].replace(/ [a-zA-Z]$/,'').toLowerCase()+' '+d[p[0]]+' cm').join(', ');
+  const svg=`<img class="fig" width="300" height="210" alt="${nm}" src="${figURL(k,d)}">`;
+  if(want==='miss'&&(k==='prism'||k==='cyl'||k==='cube')){
+    if(k==='prism')return{q:`${who} is a rectangular prism with volume ${pn(c.V)} cm³, length ${d.l} cm and width ${d.w} cm. Find its height.`,svg:'',ans:[['Height h',d.h,'cm']],hint:'V = l × w × h, so h = V ÷ (l × w).',sol:`h = V ÷ (l × w) = ${pn(c.V)} ÷ (${d.l} × ${d.w}) = ${pn(c.V)} ÷ ${d.l*d.w} = <b>${d.h} cm</b>`};
+    if(k==='cyl')return{q:`${who} is a cylinder with volume ${pn(c.V)} cm³ and radius ${d.r} cm. Find its height.`,svg:'',ans:[['Height h',d.h,'cm']],hint:'V = πr²h, so h = V ÷ (πr²).',sol:`h = V ÷ (πr²) = ${pn(c.V)} ÷ (π × ${d.r*d.r}) = ${pn(c.V)} ÷ ${pn(PI*d.r*d.r)} = <b>${d.h} cm</b>`};
+    return{q:`${who} is a cube with volume ${pn(c.V)} cm³. How long is each side?`,svg:'',ans:[['Side s',d.s,'cm']],hint:'V = s³, so s = ∛V (the cube root).',sol:`s = ∛${pn(c.V)} = <b>${d.s} cm</b>, because ${d.s} × ${d.s} × ${d.s} = ${pn(c.V)}.`}}
+  const isV=want!=='SA',val=isV?c.V:c.SA;
+  const hints={cube:['SA = 6s²','V = s³'],prism:['SA = 2(lw + lh + wh)','V = l × w × h'],cyl:['SA = 2πr² + 2πrh','V = πr²h'],cone:['Find the slant l = √(r² + h²) first, then SA = πr² + πrl','V = ⅓πr²h'],sphere:['SA = 4πr²','V = ⁴⁄₃πr³'],hemi:['SA = 3πr² (curved 2πr² + flat πr²)','V = ⅔πr³'],pyr:['Find the slant l = √(h² + (b/2)²), then SA = b² + 2bl','V = ⅓b²h'],tri:['Find the sloping side s = √((b/2)² + t²), then SA = bt + (b + 2s)L','V = ½ × b × t × L']};
+  return{q:`${who} is shaped like a ${nm} (${desc}). Find its ${isV?'volume':'total surface area'}.`,svg,ans:[[isV?'Volume':'Surface area',+val.toFixed(2),isV?'cm³':'cm²',Math.max(.15,val*.006)]],hint:hints[k][isV?1:0]+'.',sol:(isV?c.vH:c.saH)}}
+function mcqQ(){const B=[['volume of a cone','⅓πr²h',['πr²h','4πr²','2πrh']],['surface area of a sphere','4πr²',['⁴⁄₃πr³','πr²','2πr²h']],['volume of a cylinder','πr²h',['2πr²','⅓πr²h','πrl']],['volume of a sphere','⁴⁄₃πr³',['4πr²','⅓πr³','πr²h']],['volume of any prism','base area × height',['⅓ × base area × height','perimeter × height','length + width + height']],['volume of a pyramid','⅓ × base area × height','base area × height|½ × base area × height|b² + 2bl'.split('|')]];
+  const[n,r,w]=pickR(B);return{mcq:true,q:`Which formula gives the ${n}?`,svg:'',opts:shuffle([{t:r,ok:true},...w.map(t=>({t,ok:false}))]),hint:'Pointed solids (cones and pyramids) are one third of the matching prism or cylinder.',sol:`The ${n} is <b>${r}</b>.`}}
+function makeSet(){const a=[];for(let i=0;i<7;i++)a.push(genQ());a.splice(rndI(1,6),0,mcqQ());return a}
+/* ---------- modes & loop ---------- */
+function statusTxt(){return mode==='net'?'Unfolding the '+SOL[cur].n.toLowerCase()+' into a flat net':'Drag to rotate · change the sizes · press 💧 Fill'}
+function draw(dt){if(mode==='explore'){if(spinOn&&!drag)yaw+=(dt||0)*.35;drawExplore(dt)}else if(mode==='net')drawNet(dt)}
+const loop=makeLoopT(draw);
+function setMode(m){mode=m;showSide(m);const cvMode=m!=='prac';pane.hidden=cvMode;cv.style.visibility=cvMode?'visible':'hidden';
+  if(cvMode){setStatus(statusTxt());if(m==='net')startNet();V.fit();loop.start()}else{loop.stop();setStatus('Surface area & volume practice');runPractice(pane,makeSet,'sl_best',{q:'#pQ',s:'#pS',b:'#pB'})}}
+setModes(setMode);
+function newGame(){if(mode==='prac')runPractice(pane,makeSet,'sl_best',{q:'#pQ',s:'#pS',b:'#pB'});else{SOL[cur].p.forEach(p=>dims[cur][p[0]]=p[2]);fillLv=-1;fillAnim=false;yaw=.6;pitch=.42;buildSliders();updSide();if(mode==='net')startNet()}}
+buildPicker();buildSliders();updSide();setMode('explore');
+</script>
+</body>
+</html>

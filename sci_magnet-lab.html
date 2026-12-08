@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="See magnetic field lines, compasses and iron filings around bar magnets you can move.">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brinkley-EAST">
+<meta property="og:title" content="Magnet Lab — Brinkley-EAST">
+<meta property="og:description" content="See magnetic field lines, compasses and iron filings around bar magnets you can move.">
+<meta property="og:url" content="https://jlt67x.com/com3Magnet_Lab.html">
+<meta property="og:image" content="https://jlt67x.com/com3Magnet_Lab.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Brinkley-EAST educational resource -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Magnet Lab — Free Interactive Physics Tool | Brinkley-EAST</title>
+<meta name="theme-color" content="#0b0d12">
+<style>
+:root{--bg:#0b0d12;--panel:#161a22;--panel2:#1c212b;--line:#2b303b;--text:#eef1f6;--muted:#9aa3b2;--gold:#e8c26a;--gold-hi:#f7e7b4;--gold-lo:#a9802f;--steel:#a9b3c2;--copper:#e0763a;
+--metal-gold:linear-gradient(135deg,#f7e7b4 0%,#d9b45a 45%,#a9802f 100%);--metal-steel:linear-gradient(135deg,#f1f4f9 0%,#aeb8c7 48%,#6f7a8b 100%);
+--ball-gold:radial-gradient(circle at 35% 30%,#fff6d6 0%,#e8c26a 38%,#8a6420 100%);--ball-steel:radial-gradient(circle at 35% 30%,#ffffff 0%,#b8c1ce 40%,#4a5466 100%);--ball-copper:radial-gradient(circle at 35% 30%,#ffd9c2 0%,#e0763a 42%,#6e2a0e 100%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;overflow:hidden;color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(700px 400px at 85% -10%,rgba(169,179,194,.14),transparent 60%),radial-gradient(600px 380px at -10% 110%,rgba(232,194,106,.10),transparent 60%),#0b0d12;
+user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.bar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:7px 12px;background:rgba(22,26,34,.92);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--steel),transparent);opacity:.5}
+.bar h1{margin:0;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.status{flex:1 1 150px;text-align:center;font-weight:600;color:var(--gold-hi);font-size:14px;min-height:20px}
+.scores{font-size:12px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.scores b{color:var(--text)}
+.ctrls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn,.sel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2}
+.sel{padding-right:12px}
+.btn:hover,.sel:hover{border-color:var(--gold)}
+.btn.gold{background:var(--metal-gold);color:#141109;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:10px;container-type:size}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(4,6,10,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:20;animation:fade .25s ease}
+.overlay[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.ov-card{background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.45);border-radius:18px;padding:22px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);max-width:86vw;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.ov-card h2{margin:0 0 6px;font-size:26px;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov-card p{margin:0 0 16px;color:var(--muted)}
+.ov-card .btn{margin:3px}
+@media (max-width:480px){.bar h1{display:none}.status{order:-1;flex-basis:100%}}
+.tool{display:flex;gap:12px;width:100%;height:100%;min-height:0;min-width:0}
+.view{flex:1;min-width:0;min-height:0;position:relative;border-radius:14px;overflow:hidden;border:3px solid #a9802f;box-shadow:0 0 0 2px #3a2c10,0 14px 34px rgba(0,0,0,.55);background:#0f131b}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.pane{position:absolute;inset:0;overflow:auto;padding:18px;background:linear-gradient(180deg,#151a24,#0f131b)}
+.pane[hidden]{display:none}
+.side{width:300px;flex:none;overflow:auto;background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.3);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+@container (orientation:portrait){.tool{flex-direction:column}.side{width:auto;height:42%}}
+@container (max-width:600px){.tool{flex-direction:column;gap:8px}.side{width:auto;height:44%;padding:10px}}
+@container (max-width:760px) and (orientation:landscape){.side{width:236px;padding:10px}}
+.side h3{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.ctl{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#cfd6df}
+.ctl span{display:flex;justify-content:space-between;gap:8px}.ctl b{color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.ctl input[type=range]{width:100%;accent-color:#e8c26a}
+.ctl select{background:#10131a;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px;font:inherit}
+.tg{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#cfd6df;cursor:pointer}
+.tg input{accent-color:#e8c26a;width:16px;height:16px;margin:0}
+.ro{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;font-size:13px;background:#10131a;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0}
+.ro dt{color:var(--muted)}.ro dd{margin:0;text-align:right;color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}
+.explain{font-size:13.5px;line-height:1.5;color:#cfd6df;background:rgba(232,194,106,.07);border:1px solid rgba(232,194,106,.22);border-radius:10px;padding:10px 12px}
+.explain b{color:var(--gold-hi)}.explain p{margin:0 0 6px}.explain p:last-child{margin:0}
+.formula{font:600 14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#f7e7b4;text-align:center;padding:8px;background:#10131a;border:1px solid var(--line);border-radius:8px}
+.btnrow{display:flex;flex-wrap:wrap;gap:6px}
+.seg{display:flex;flex-wrap:wrap;gap:3px;background:#10131a;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--muted);font:600 13px system-ui,sans-serif;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--metal-gold);color:#141109}
+.qz{max-width:680px;margin:0 auto}
+.qz .qp{color:var(--muted);font-size:13px;margin-bottom:6px;display:flex;justify-content:space-between}
+.qz h2{font-size:clamp(17px,2.6cqw,22px);margin:0 0 16px;line-height:1.35;color:var(--text)}
+.qz .opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#1c212b;color:var(--text);font:500 15px system-ui,sans-serif;cursor:pointer}
+.qz .opt:hover:not(:disabled){border-color:var(--gold)}
+.qz .opt:disabled{cursor:default}
+.qz .opt.ok{background:rgba(127,209,155,.16);border-color:#7fd19b}
+.qz .opt.no{background:rgba(224,118,58,.16);border-color:#e0763a}
+.qz .why{margin-top:12px}
+.qz .next{margin-top:14px}
+.qz input.ans{width:140px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#10131a;color:var(--text);font:600 16px system-ui;margin-right:6px}
+.qz .unit{color:var(--muted);margin-right:10px}
+.qz .ansrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.qz .ansrow label{min-width:90px;color:#cfd6df;font-size:14px}
+.badge-ok{color:#7fd19b;font-weight:700}.badge-no{color:#ff9a7a;font-weight:700}
+/* animations */
+@keyframes slideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes popIn{0%{transform:scale(.85);opacity:0}70%{transform:scale(1.04);opacity:1}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes bounce{30%{transform:translateY(-10px) scale(1.04)}60%{transform:translateY(2px)}100%{transform:none}}
+@keyframes glowOk{0%{box-shadow:0 0 0 0 rgba(127,209,155,.7)}100%{box-shadow:0 0 0 14px rgba(127,209,155,0)}}
+.qz>*{animation:slideIn .35s ease both}
+.qz .opt{animation:slideIn .35s ease both}
+.qz .opt:nth-of-type(1){animation-delay:.05s}.qz .opt:nth-of-type(2){animation-delay:.1s}.qz .opt:nth-of-type(3){animation-delay:.15s}.qz .opt:nth-of-type(4){animation-delay:.2s}
+.qz .opt.ok{animation:glowOk .7s ease}
+.qz .opt.no{animation:shake .4s ease}
+.qz .why .explain{animation:popIn .35s ease both}
+.side>div:not([hidden]){animation:slideIn .3s ease both}
+@media (prefers-reduced-motion:reduce){.qz>*,.qz .opt,.qz .why .explain,.side>div{animation:none!important}}
+
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.item{background:#1c212b;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.item .em{font-size:38px;line-height:1.1}
+.item .nm{font-weight:700;font-size:14px}
+.item .bt{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.item .bt button{border:1px solid var(--line);background:#10131a;color:var(--text);border-radius:999px;padding:6px 10px;font:600 12.5px system-ui;cursor:pointer}
+.item .bt button:hover{border-color:var(--gold)}
+.item.ok{border-color:#7fd19b;background:rgba(127,209,155,.08)}
+.item.no{border-color:#e0763a;background:rgba(224,118,58,.08)}
+.item .res{font-size:12.5px;color:#cfd6df;line-height:1.4}
+.item{animation:popIn .35s ease both}
+.item.hit.ok{animation:bounce .55s ease}
+.item.hit.no{animation:shake .4s ease}
+.item.hit.ok .em{animation:pull .6s ease}
+@keyframes pull{40%{transform:translateY(-8px) rotate(-12deg)}100%{transform:none}}
+.sorthead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap}
+.sorthead h2{margin:0;font-size:19px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7b4"/><stop offset=".5" stop-color="#d9b45a"/><stop offset="1" stop-color="#a9802f"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4f9"/><stop offset=".5" stop-color="#aeb8c7"/><stop offset="1" stop-color="#6f7a8b"/></linearGradient>
+</defs></svg>
+<header class="bar">
+  <h1>Magnet Lab</h1>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="scores" id="scores"></div>
+  <div class="ctrls"><div class="seg" role="tablist"><button data-mode="field" aria-pressed="true">🧲 Field Lab</button><button data-mode="sort" aria-pressed="false">🔎 Magnetic or not?</button><button data-mode="quiz" aria-pressed="false">❓ Quiz</button></div><button class="btn gold" id="newBtn" type="button">↺ Reset</button></div>
+</header>
+<main class="stage" id="stage">
+<div class="tool">
+  <div class="view"><canvas id="cv" aria-label="Magnetic field simulation"></canvas><div class="pane" id="pane" hidden></div></div>
+  <aside class="side">
+    <div data-side="field">
+      <h3>Show</h3>
+      <label class="tg"><input type="checkbox" id="tLines" checked> Field lines</label>
+      <label class="tg"><input type="checkbox" id="tComp"> Compass grid</label>
+      <label class="tg"><input type="checkbox" id="tFil"> Iron filings</label>
+      <h3>Magnets</h3>
+      <div class="btnrow"><button class="btn" id="add" type="button">＋ Add magnet</button><button class="btn" id="flip" type="button">⇄ Flip</button><button class="btn" id="del" type="button">✕ Remove</button></div>
+      <label class="ctl"><span>Magnet strength <b id="vS">1.0×</b></span><input type="range" id="sS" min="0.3" max="2" step="0.1" value="1"></label>
+      <dl class="ro"><dt>Probe field strength</dt><dd id="rB">—</dd><dt>Field direction</dt><dd id="rD">—</dd><dt>Magnets</dt><dd id="rI">—</dd></dl>
+      <div class="explain"><p><b>Try it:</b> drag a magnet to move it, drag the ↻ handle to rotate it, and drag the big compass to measure the field anywhere.</p>
+      <p>Field lines leave the <b>north (N)</b> pole and enter the <b>south (S)</b> pole. Where lines are <b>closer together</b>, the field is <b>stronger</b>.</p>
+      <p>Like poles <b>repel</b>; unlike poles <b>attract</b>. Add a second magnet to see it.</p></div>
+    </div>
+    <div data-side="sort">
+      <h3>Magnetic or not?</h3>
+      <div class="explain"><p>Predict whether each object is attracted to a magnet, then check your answer.</p><p>Only a few metals are magnetic: <b>iron</b>, <b>nickel</b> and <b>cobalt</b> — and alloys that contain them, such as <b>steel</b>.</p><p>Not every metal is magnetic! Copper, aluminium, gold, silver and brass are not.</p></div>
+      <dl class="ro"><dt>Answered</dt><dd id="sA">0</dd><dt>Correct</dt><dd id="sC">0</dd></dl>
+    </div>
+    <div data-side="quiz">
+      <h3>Quiz</h3>
+      <div class="explain"><p>Eight questions on magnets, poles, fields and magnetic materials. Each answer comes with an explanation.</p><p>Use the <b>Field Lab</b> to check your ideas.</p></div>
+    </div>
+  </aside>
+</div>
+</main>
+<div class="overlay" id="overlay" hidden><div class="ov-card"><h2 id="ov-title"></h2><p id="ov-text"></p><button class="btn gold" id="ov-btn" type="button">OK</button><button class="btn" id="ov-close" type="button">View board</button></div></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+function setStatus(t){$('#status').textContent=t}
+function showResult(t,x){$('#ov-title').textContent=t;$('#ov-text').textContent=x;$('#overlay').hidden=false}
+function hideResult(){$('#overlay').hidden=true}
+const store={get(k,d){try{const v=localStorage.getItem('teamsin_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teamsin_'+k,JSON.stringify(v))}catch(e){}}};
+function bindDiff(key,def){const el=document.getElementById('diff');if(!el)return{value:def};el.value=store.get(key+'_diff',def);if(!el.value)el.value=def;el.onchange=()=>{store.set(key+'_diff',el.value);el.blur()};return el}
+function winsLine(s){return `You <b>${s.w}</b> · CPU <b>${s.l}</b>`+(s.d!=null?` · Draw <b>${s.d}</b>`:'')}
+$('#ov-btn').onclick=()=>{hideResult();newGame()};
+$('#ov-close').onclick=hideResult;
+$('#newBtn').onclick=()=>{hideResult();newGame()};
+/* ---- shared teaching-tool helpers ---- */
+function makeView(id,onFit){const cv=document.getElementById(id),ctx=cv.getContext('2d');const o={cv,ctx,W:1,H:1};
+  function fit(){const r=cv.getBoundingClientRect();if(!r.width||!r.height)return;const d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);o.W=r.width;o.H=r.height;ctx.setTransform(d,0,0,d,0,0);if(onFit)try{onFit()}catch(e){}}
+  if(window.ResizeObserver)new ResizeObserver(fit).observe(cv);else window.addEventListener('resize',fit);fit();
+  o.pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};o.fit=fit;return o}
+function arrowLine(ctx,x1,y1,x2,y2,col,w,head){const a=Math.atan2(y2-y1,x2-x1),L=Math.hypot(x2-x1,y2-y1),h=Math.min(head||12,L*.45);ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=w||3;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-Math.cos(a)*h*.6,y2-Math.sin(a)*h*.6);ctx.stroke();if(L<2)return;ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-Math.cos(a-.42)*h,y2-Math.sin(a-.42)*h);ctx.lineTo(x2-Math.cos(a+.42)*h,y2-Math.sin(a+.42)*h);ctx.closePath();ctx.fill()}
+function chevron(ctx,x,y,a,s,col){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(s,0);ctx.lineTo(-s*.7,-s*.7);ctx.lineTo(-s*.3,0);ctx.lineTo(-s*.7,s*.7);ctx.closePath();ctx.fill();ctx.restore()}
+function setModes(onChange){const btns=[...document.querySelectorAll('[data-mode]')];btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));b.blur();onChange(b.dataset.mode)}))}
+function showSide(mode){document.querySelectorAll('[data-side]').forEach(el=>{el.hidden=!el.dataset.side.split(' ').includes(mode)})}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* Multiple-choice quiz. bank: [{q, a:[correct, ...wrong], why}] */
+function runQuiz(pane,bank,n,key,title){const qs=shuffle(bank).slice(0,Math.min(n,bank.length));let i=0,right=0;
+  function show(){if(i>=qs.length)return done();const q=qs[i],opts=shuffle(q.a.map((t,k)=>({t,ok:k===0})));
+    pane.innerHTML=`<div class="qz"><div class="qp"><span>${escH(title)} · Question ${i+1} of ${qs.length}</span><span>Score ${right}</span></div><h2>${escH(q.q)}</h2>`+
+      opts.map((o,k)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+k)}. ${escH(o.t)}</button>`).join('')+`<div class="why"></div></div>`;
+    pane.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.k];pane.querySelectorAll('.opt').forEach((x,k)=>{x.disabled=true;if(opts[k].ok)x.classList.add('ok')});
+      if(o.ok)right++;else b.classList.add('no');
+      pane.querySelector('.why').innerHTML=`<div class="explain"><p><span class="${o.ok?'badge-ok':'badge-no'}">${o.ok?'✓ Correct!':'✗ Not quite.'}</span> ${escH(q.why)}</p></div><button class="btn gold next">${i+1<qs.length?'Next question →':'See my score'}</button>`;
+      pane.querySelector('.next').onclick=()=>{i++;show()};pane.querySelector('.next').focus()});pane.scrollTop=0}
+  function done(){const pct=Math.round(right/qs.length*100),b=store.get(key,0);if(pct>b)store.set(key,pct);
+    pane.innerHTML=`<div class="qz"><h2>Quiz complete!</h2><div class="explain"><p>You scored <b>${right} / ${qs.length}</b> (${pct}%). Best: <b>${Math.max(pct,b)}%</b>.</p><p>${pct===100?'Perfect — outstanding work! 🏆':pct>=70?'Great job! Review any you missed and try again.':'Keep practising — use the labs, then try again.'}</p></div><button class="btn gold next" id="again">Try another quiz</button></div>`;
+    pane.querySelector('#again').onclick=()=>runQuiz(pane,bank,n,key,title);
+    showResult(pct===100?'Perfect score! 🏆':'Quiz complete',`${right} out of ${qs.length} correct (${pct}%).`)}
+  show()}
+$('#ov-btn').onclick=hideResult;$('#ov-close').style.display='none';
+document.head.insertAdjacentHTML('beforeend','<style>.side>div{display:flex;flex-direction:column;gap:12px}.side>div[hidden]{display:none}</style>');
+function rrect(ctx,x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h)}
+
+const V=makeView('cv',()=>{clampAll();markDirty();draw()}),ctx=V.ctx,pane=$('#pane');
+let mags=[],sel=0,strength=1,probe={x:0,y:0},drag=null,mode='field',filings=[],inited=false;
+const N_COL='#d6453a',S_COL='#3d6fd6';
+function mk(x,y,ang){return{x,y,ang,len:150,w:40}}
+function poles(m){const c=Math.cos(m.ang),s=Math.sin(m.ang),h=m.len/2-8;return[{x:m.x+c*h,y:m.y+s*h,q:1},{x:m.x-c*h,y:m.y-s*h,q:-1}]}
+function fieldAt(x,y,skip){let bx=0,by=0;for(const m of mags){if(m===skip)continue;for(const p of poles(m)){const dx=x-p.x,dy=y-p.y,r2=dx*dx+dy*dy+80,r=Math.sqrt(r2),k=p.q*strength*5000/(r2*r);bx+=k*dx;by+=k*dy}}return[bx,by]}
+function inside(m,x,y,pad){const c=Math.cos(-m.ang),s=Math.sin(-m.ang),dx=x-m.x,dy=y-m.y,u=dx*c-dy*s,v=dx*s+dy*c;return Math.abs(u)<=m.len/2+(pad||0)&&Math.abs(v)<=m.w/2+(pad||0)}
+const inAny=(x,y,pad)=>mags.some(m=>inside(m,x,y,pad));
+function initLayout(){if(inited||V.W<50)return;inited=true;mags=[mk(V.W/2,V.H/2,0)];probe={x:V.W/2,y:V.H/2-110};makeFilings()}
+function clampAll(){initLayout();dirty=true;for(const m of mags){m.x=Math.max(40,Math.min(V.W-40,m.x));m.y=Math.max(30,Math.min(V.H-30,m.y))}probe.x=Math.max(30,Math.min(V.W-30,probe.x));probe.y=Math.max(30,Math.min(V.H-30,probe.y));makeFilings()}
+function makeFilings(){filings=[];const n=Math.round(V.W*V.H/240);let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;for(let i=0;i<n;i++)filings.push([rnd()*V.W,rnd()*V.H,rnd()])}
+function trace(x,y,dir){const pts=[[x,y]];let end='out';for(let i=0;i<700;i++){let[bx,by]=fieldAt(x,y);let b=Math.hypot(bx,by);if(b<1e-4){end='weak';break}
+    const mx=x+dir*2.5*bx/b,my=y+dir*2.5*by/b;[bx,by]=fieldAt(mx,my);b=Math.hypot(bx,by);if(b<1e-4)break;x+=dir*5*bx/b;y+=dir*5*by/b;pts.push([x,y]);
+    if(x<-60||y<-60||x>V.W+60||y>V.H+60){end='out';break}
+    if(i>2&&inAny(x,y,-2)){end='body';break}}
+  return{pts,end}}
+function fieldLines(){const lines=[];for(const m of mags){const[pN,pS]=poles(m);
+    for(let k=0;k<18;k++){const a=k/18*Math.PI*2,sx=pN.x+Math.cos(a)*14,sy=pN.y+Math.sin(a)*14;if(inside(m,sx,sy,-1))continue;lines.push(trace(sx,sy,1))}
+    for(let k=0;k<18;k++){const a=k/18*Math.PI*2+.17,sx=pS.x+Math.cos(a)*14,sy=pS.y+Math.sin(a)*14;if(inside(m,sx,sy,-1))continue;const l=trace(sx,sy,-1);if(l.end==='out'){l.rev=true;lines.push(l)}}}
+  for(const l of lines){const p=l.pts,path=new Path2D();path.moveTo(p[0][0],p[0][1]);for(const q of p)path.lineTo(q[0],q[1]);l.path=path;l.marks=[];let acc=0;
+    for(let i=1;i<p.length-1;i++){acc+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);if(acc>80){acc=0;l.marks.push([p[i][0],p[i][1],l.rev?Math.atan2(p[i-1][1]-p[i][1],p[i-1][0]-p[i][0]):Math.atan2(p[i+1][1]-p[i][1],p[i+1][0]-p[i][0])])}}}
+  return lines}
+let dirty=true,cache={lines:[],fil:null},needles={},probeN={a:-1.2,w:0},t=0,loopOn=false,lastT=0;
+function markDirty(){dirty=true}
+function compute(){cache.lines=mags.length?fieldLines():[];
+  const off=document.createElement('canvas'),d=Math.min(window.devicePixelRatio||1,2);off.width=Math.max(1,V.W*d);off.height=Math.max(1,V.H*d);const o=off.getContext('2d');o.setTransform(d,0,0,d,0,0);o.lineWidth=1.3;
+  if(mags.length)for(const[x,y,r]of filings){if(inAny(x,y,4))continue;const[bx,by]=fieldAt(x,y),b=Math.hypot(bx,by);const a=Math.min(.85,Math.log10(1+b*8)*.75);if(a<.05)continue;const l=3+r*3,ux=bx/b*l,uy=by/b*l;o.strokeStyle=`rgba(207,214,223,${a})`;o.beginPath();o.moveTo(x-ux,y-uy);o.lineTo(x+ux,y+uy);o.stroke()}
+  cache.fil=off;dirty=false}
+const wrapA=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a};
+function spring(n,target,dt){const d=wrapA(target-n.a);n.w+=(d*70-n.w*8)*dt;n.a+=n.w*dt}
+function needle(x,y,ang,len,alpha){ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.globalAlpha=alpha;ctx.fillStyle=N_COL;ctx.beginPath();ctx.moveTo(len,0);ctx.lineTo(0,-len*.22);ctx.lineTo(0,len*.22);ctx.fill();ctx.fillStyle='#e6ebf2';ctx.beginPath();ctx.moveTo(-len,0);ctx.lineTo(0,-len*.22);ctx.lineTo(0,len*.22);ctx.fill();ctx.restore()}
+function drawMagnet(m,i){ctx.save();ctx.translate(m.x,m.y);ctx.rotate(m.ang);const L=m.len,Wd=m.w;
+  ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=12;ctx.shadowOffsetY=5;
+  let g=ctx.createLinearGradient(0,-Wd/2,0,Wd/2);g.addColorStop(0,'#ff8a7d');g.addColorStop(.5,N_COL);g.addColorStop(1,'#8a2018');ctx.fillStyle=g;rrect(ctx,0,-Wd/2,L/2,Wd,[0,8,8,0]);ctx.fill();
+  g=ctx.createLinearGradient(0,-Wd/2,0,Wd/2);g.addColorStop(0,'#8fb0ff');g.addColorStop(.5,S_COL);g.addColorStop(1,'#1d3a80');ctx.fillStyle=g;rrect(ctx,-L/2,-Wd/2,L/2,Wd,[8,0,0,8]);ctx.fill();ctx.shadowColor='transparent';
+  if(i===sel){ctx.strokeStyle='#f7e7b4';ctx.lineWidth=3;rrect(ctx,-L/2-3,-Wd/2-3,L+6,Wd+6,10);ctx.stroke()}
+  ctx.fillStyle='#fff';ctx.font='800 22px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.save();ctx.translate(L/4,0);ctx.rotate(-m.ang);ctx.fillText('N',0,1);ctx.restore();ctx.save();ctx.translate(-L/4,0);ctx.rotate(-m.ang);ctx.fillText('S',0,1);ctx.restore();
+  const pulse=i===sel?1+Math.sin(t*4)*.08:1;ctx.fillStyle='#1c212b';ctx.strokeStyle='#e8c26a';ctx.lineWidth=2;ctx.beginPath();ctx.arc(L/2+20,0,11*pulse,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='#f7e7b4';ctx.font='700 13px system-ui';ctx.save();ctx.translate(L/2+20,0);ctx.rotate(-m.ang);ctx.fillText('↻',0,1);ctx.restore();ctx.restore()}
+function interaction(){if(mags.length<2)return null;const a=mags[0],b=mags[1];let fx=0,fy=0;for(const p of poles(b)){const[bx,by]=fieldAt(p.x,p.y,b);fx+=p.q*bx;fy+=p.q*by}
+  const dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy)||1,along=(fx*dx+fy*dy)/d;return{along,fx,fy,mag:Math.hypot(fx,fy)}}
+function draw(dt){if(!inited)return;dt=dt||0;t+=dt;if(dirty)compute();const W=V.W,H=V.H;const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1a2030');g.addColorStop(1,'#10141c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(169,179,194,.06)';ctx.lineWidth=1;ctx.beginPath();for(let x=0;x<W;x+=40){ctx.moveTo(x,0);ctx.lineTo(x,H)}for(let y=0;y<H;y+=40){ctx.moveTo(0,y);ctx.lineTo(W,y)}ctx.stroke();
+  if(!mags.length){ctx.fillStyle='#9aa3b2';ctx.font='600 16px system-ui';ctx.textAlign='center';ctx.fillText('Add a magnet to begin',W/2,H/2);return}
+  if($('#tFil').checked&&cache.fil)ctx.drawImage(cache.fil,0,0,W,H);
+  if($('#tLines').checked){ctx.lineWidth=1.6;for(const l of cache.lines){ctx.setLineDash([]);ctx.strokeStyle='rgba(232,194,106,.38)';ctx.stroke(l.path);
+      ctx.setLineDash([10,16]);ctx.lineDashOffset=(l.rev?1:-1)*t*40;ctx.strokeStyle='rgba(255,236,170,.95)';ctx.lineWidth=2.2;ctx.stroke(l.path);ctx.lineWidth=1.6;
+      for(const[x,y,a]of l.marks)chevron(ctx,x,y,a,6,'rgba(247,231,180,.9)')}ctx.setLineDash([])}
+  if($('#tComp').checked){for(let y=28;y<H;y+=48)for(let x=28;x<W;x+=48){if(inAny(x,y,14))continue;const[bx,by]=fieldAt(x,y),b=Math.hypot(bx,by);const key=x+','+y;const n=needles[key]||(needles[key]={a:Math.random()*6.28,w:0});spring(n,Math.atan2(by,bx),dt);needle(x,y,n.a,12,Math.min(1,.25+Math.log10(1+b*20)*.5))}}
+  mags.forEach(drawMagnet);
+  const it=interaction();if(it){const a=mags[0],b=mags[1],mx=(a.x+b.x)/2,my=(a.y+b.y)/2;const at=it.along>0;ctx.fillStyle=at?'#7fd19b':'#ff9a7a';ctx.font='800 15px system-ui';ctx.textAlign='center';ctx.fillText(at?'ATTRACT':'REPEL',mx,my-30);
+    const dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,s=at?1:-1,L=34+Math.sin(t*5)*8;if(it.mag>0.02){arrowLine(ctx,b.x,b.y,b.x+ux*s*L,b.y+uy*s*L,at?'#7fd19b':'#ff9a7a',4);arrowLine(ctx,a.x,a.y,a.x-ux*s*L,a.y-uy*s*L,at?'#7fd19b':'#ff9a7a',4)}}
+  const[bx,by]=fieldAt(probe.x,probe.y),b=Math.hypot(bx,by);
+  ctx.save();ctx.translate(probe.x,probe.y);ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=10;ctx.fillStyle='#e6ebf2';ctx.beginPath();ctx.arc(0,0,28,0,7);ctx.fill();ctx.shadowColor='transparent';ctx.strokeStyle='#a9802f';ctx.lineWidth=4;ctx.stroke();
+  ctx.fillStyle='#1c212b';ctx.font='700 9px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('N',0,-20);ctx.fillText('S',0,20);ctx.fillText('E',20,0);ctx.fillText('W',-20,0);ctx.restore();
+  const inMag=inAny(probe.x,probe.y,0);if(!inMag){spring(probeN,Math.atan2(by,bx),dt);needle(probe.x,probe.y,probeN.a,22,1)}
+  $('#rB').textContent=inMag?'inside magnet':(b*100).toFixed(1)+' units';
+  let deg=(-Math.atan2(by,bx)*180/Math.PI+360)%360;$('#rD').textContent=b>1e-4?Math.round(deg)+'° '+['→','↗','↑','↖','←','↙','↓','↘'][Math.round(deg/45)%8]:'—';
+  $('#rI').textContent=it?(it.along>0?'Attract 🤝':'Repel ↔'):'Add another to compare'}
+function frame(ts){if(!loopOn)return;const dt=lastT?Math.min(.05,(ts-lastT)/1000):0;lastT=ts;draw(dt);requestAnimationFrame(frame)}
+function startLoop(){if(loopOn)return;loopOn=true;lastT=0;requestAnimationFrame(frame)}
+function stopLoop(){loopOn=false}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopLoop();else if(mode==='field')startLoop()});
+/* interaction */
+const cv=V.cv;
+cv.addEventListener('pointerdown',e=>{if(mode!=='field')return;const p=V.pos(e);cv.setPointerCapture(e.pointerId);
+  if(Math.hypot(p.x-probe.x,p.y-probe.y)<32){drag={t:'probe'};return}
+  for(let i=mags.length-1;i>=0;i--){const m=mags[i],hx=m.x+Math.cos(m.ang)*(m.len/2+20),hy=m.y+Math.sin(m.ang)*(m.len/2+20);if(Math.hypot(p.x-hx,p.y-hy)<18){sel=i;drag={t:'rot',m};draw();return}}
+  for(let i=mags.length-1;i>=0;i--){if(inside(mags[i],p.x,p.y,4)){sel=i;drag={t:'move',m:mags[i],ox:p.x-mags[i].x,oy:p.y-mags[i].y};draw();return}}
+  probe.x=p.x;probe.y=p.y;drag={t:'probe'};draw()});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const p=V.pos(e);if(drag.t==='probe'){probe.x=p.x;probe.y=p.y}else if(drag.t==='move'){drag.m.x=p.x-drag.ox;drag.m.y=p.y-drag.oy}else{drag.m.ang=Math.atan2(p.y-drag.m.y,p.x-drag.m.x);if(!e.shiftKey){const s=Math.PI/12;drag.m.ang=Math.round(drag.m.ang/s)*s}}clampAll();draw()});
+cv.addEventListener('pointerup',()=>{drag=null});
+['tLines','tComp','tFil'].forEach(id=>$('#'+id).onchange=()=>draw());
+$('#sS').oninput=e=>{strength=+e.target.value;$('#vS').textContent=strength.toFixed(1)+'×';markDirty()};
+$('#add').onclick=()=>{if(mags.length>=3){setStatus('Up to 3 magnets at a time');return}const y=mags.length===1?Math.min(V.H-50,mags[0].y+120):V.H/2-120;mags.push(mk(V.W/2+(mags.length===1?0:-60),y,0));sel=mags.length-1;clampAll();draw()};
+$('#flip').onclick=()=>{if(mags[sel]){mags[sel].ang+=Math.PI;markDirty()}};
+$('#del').onclick=()=>{if(mags.length){mags.splice(sel,1);sel=Math.max(0,mags.length-1);markDirty()}};
+/* Magnetic or not? */
+const ITEMS=[['📎','Steel paper clip',1,'Steel is mostly iron, so it is attracted to a magnet.'],['🔩','Iron nail',1,'Iron is the most common magnetic metal.'],['🥫','Steel food can',1,'Most food cans are steel (iron) with a thin coating of tin.'],['🥤','Aluminium drink can',0,'Aluminium is a metal, but it is not magnetic.'],['🪙','Copper coin',0,'Copper is not a magnetic metal.'],['💍','Gold ring',0,'Gold is not magnetic.'],['🥄','Pure silver spoon',0,'Pure silver is not magnetic.'],['🔑','Brass key',0,'Brass is made of copper and zinc — neither is magnetic.'],['✂️','Steel scissors',1,'Ordinary scissors are made of steel, which contains iron.'],['⚙️','Nickel washer',1,'Nickel is magnetic — along with iron and cobalt.'],['🔵','Cobalt disc',1,'Cobalt is magnetic and is used to make strong magnets.'],['📏','Plastic ruler',0,'Plastics are not magnetic.'],['🪵','Wooden block',0,'Wood is not magnetic.'],['🔮','Glass marble',0,'Glass is not magnetic.'],['📄','Sheet of paper',0,'Paper is not magnetic — but a magnetic field passes right through it!'],['🧲','Iron filings',1,'Tiny pieces of iron — they line up along magnetic field lines.']];
+let sortAns={},lastHit=-1;
+function renderSort(){const done=Object.keys(sortAns).length,right=Object.values(sortAns).filter(Boolean).length;$('#sA').textContent=done+' / '+ITEMS.length;$('#sC').textContent=right;
+  pane.innerHTML=`<div class="sorthead"><h2>Is it attracted to a magnet?</h2><span class="explain" style="padding:6px 10px">Correct: <b>${right}</b> of ${done}</span></div><div class="items">`+ITEMS.map((it,i)=>{const a=sortAns[i];const st=a==null?'':(a?'ok':'no');
+    return `<div class="item ${st}${i===lastHit?' hit':''}" style="animation-delay:${a==null&&lastHit<0?i*0.03:0}s"><div class="em">${it[0]}</div><div class="nm">${escH(it[1])}</div>`+(a==null?`<div class="bt"><button data-i="${i}" data-v="1">🧲 Magnetic</button><button data-i="${i}" data-v="0">🚫 Not magnetic</button></div>`:`<div class="res"><b>${it[2]?'Magnetic':'Not magnetic'}</b> ${a?'✓':'✗'}<br>${escH(it[3])}</div>`)+`</div>`}).join('')+`</div>`;
+  pane.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;sortAns[i]=(+b.dataset.v===ITEMS[i][2]);lastHit=i;renderSort();if(Object.keys(sortAns).length===ITEMS.length){const r=Object.values(sortAns).filter(Boolean).length;showResult(r===ITEMS.length?'All correct! 🏆':'Sorting complete',`You classified ${r} of ${ITEMS.length} objects correctly.`)}})}
+/* Quiz */
+const QUIZ=[
+ {q:'Which pair of poles will attract each other?',a:['North and south','North and north','South and south','Any two poles'],why:'Unlike poles attract; like poles (N–N or S–S) repel.'},
+ {q:'Outside a bar magnet, magnetic field lines point…',a:['from the north pole to the south pole','from the south pole to the north pole','straight out from the middle','in random directions'],why:'By convention, field lines leave the N pole and enter the S pole outside the magnet.'},
+ {q:'Where is the magnetic field of a bar magnet strongest?',a:['At the poles','In the middle of the magnet','Far away from the magnet','It is the same everywhere'],why:'Field lines are most crowded at the poles, so the field is strongest there.'},
+ {q:'Which of these metals is magnetic?',a:['Nickel','Copper','Aluminium','Gold'],why:'Iron, nickel and cobalt (and alloys such as steel) are magnetic.'},
+ {q:'A compass needle is itself…',a:['a small magnet','made of copper','electrically charged','not affected by magnets'],why:'A compass needle is a tiny magnet that lines up with the magnetic field around it.'},
+ {q:'The north pole of a compass needle points towards…',a:["Earth's geographic north, which is near a magnetic south pole","Earth's magnetic north pole, which repels it","the Sun","the nearest piece of metal"],why:"Opposites attract, so the needle's N end is pulled toward a magnetic S pole — which sits near Earth's geographic North Pole."},
+ {q:'What do field lines that are close together show?',a:['A strong magnetic field','A weak magnetic field','No magnetic field','The magnet is broken'],why:'The closer the field lines, the stronger the field.'},
+ {q:'If you cut a bar magnet in half, you get…',a:['two smaller magnets, each with a N and S pole','one north pole and one south pole on their own','two pieces that are no longer magnetic','a stronger magnet'],why:'Magnetic poles always come in pairs — each piece becomes a complete magnet.'},
+ {q:'Which is the best way to tell if an object is a magnet (not just magnetic)?',a:['Check if it can repel another magnet','Check if it is attracted to a magnet','Check if it is shiny','Check if it is heavy'],why:'Magnetic materials are only attracted. Only a magnet can repel another magnet.'},
+ {q:'Which of these can weaken or destroy a permanent magnet?',a:['Heating it strongly or hammering it','Keeping it in a cool place','Storing it with a keeper','Painting it'],why:'Heat and impacts scramble the magnetic domains so they no longer line up.'},
+ {q:'Iron filings sprinkled around a magnet…',a:['line up along the magnetic field lines','all stick to the middle','form a perfect circle','are not affected'],why:'Each filing becomes a tiny magnet and lines up with the field, revealing its shape.'},
+ {q:'A magnetic field can pass through…',a:['paper, plastic and wood','only air','nothing at all','only iron'],why:'Non-magnetic materials do not block a magnetic field — it passes through them.'},
+ {q:'Inside a magnetised piece of iron, the tiny magnetic regions (domains) are…',a:['lined up in the same direction','pointing in random directions','missing completely','made of copper'],why:'Magnetising lines the domains up; in unmagnetised iron they point randomly and cancel out.'},
+ {q:'Two magnets are brought close and push apart. The facing poles must be…',a:['the same (N–N or S–S)','different (N–S)','not poles at all','made of plastic'],why:'Repulsion only happens between like poles.'},
+ {q:'Which object would NOT be picked up by a magnet?',a:['An aluminium can','A steel paper clip','An iron nail','A steel food can'],why:'Aluminium is not magnetic, even though it is a metal.'},
+ {q:'The Earth behaves as if it has…',a:['a giant bar magnet inside it','no magnetic field','only a north pole','an electric charge only'],why:"Earth's magnetic field is shaped much like that of a huge bar magnet."}];
+/* modes */
+function setMode(m){mode=m;showSide(m);const isField=m==='field';pane.hidden=isField;cv.style.visibility=isField?'visible':'hidden';if(isField)startLoop();else stopLoop();
+  if(m==='field'){setStatus('Drag magnets · ↻ to rotate · drag the compass');draw()}
+  if(m==='sort'){setStatus('Predict: is each object magnetic?');renderSort()}
+  if(m==='quiz'){setStatus('Magnetism quiz');runQuiz(pane,QUIZ,8,'ml_quiz','Magnetism quiz')}}
+setModes(setMode);
+function newGame(){if(mode==='sort')lastHit=-1;if(mode==='field'){needles={};inited=false;strength=1;$('#sS').value=1;$('#vS').textContent='1.0×';sel=0;initLayout();clampAll();draw()}else if(mode==='sort'){sortAns={};renderSort()}else setMode('quiz')}
+initLayout();clampAll();setMode('field');
+</script>
+</body>
+</html>

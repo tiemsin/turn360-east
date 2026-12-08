@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wave Lab: Light &amp; Sound — Free Interactive Science Tool | Brinkley-EAST</title>
+<meta name="description" content="Free interactive light and sound wave simulator. Change frequency, loudness, colour and medium, hear real tones, compare light and sound speed with a lightning storm, and practise v = fλ.">
+<meta name="theme-color" content="#0b1220">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brinkley-EAST">
+<meta property="og:title" content="Wave Lab: Light &amp; Sound — Brinkley-EAST">
+<meta property="og:description" content="Free interactive light and sound wave simulator. Change frequency, loudness, colour and medium, hear real tones, compare light and sound speed with a lightning storm, and practise v = fλ.">
+<meta property="og:url" content="https://jlt67x.com/com3Wave_Lab.html">
+<meta property="og:image" content="https://jlt67x.com/com3Wave_Lab.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Wave Lab: Light & Sound", "description": "Free interactive light and sound wave simulator. Change frequency, loudness, colour and medium, hear real tones, compare light and sound speed with a lightning storm, and practise v = fλ.", "url": "https://jlt67x.com/com3Wave_Lab.html", "learningResourceType": "Interactive simulation", "educationalLevel": "Middle school, High school", "teaches": ["Sound waves", "Light waves", "Longitudinal and transverse waves", "Wave equation v = fλ", "Electromagnetic spectrum", "Speed of light and sound"], "inLanguage": "en", "isAccessibleForFree": true, "isPartOf": {"@type": "WebSite", "name": "Brinkley-EAST", "url": "https://jlt67x.com/"}}</script>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131c2e;--panel2:#18233a;--line:#26324d;--text:#e8eefc;--muted:#9aa8c7;--gold:#e8c26a;--gold2:#f7e7b4;--cyan:#38bdf8;--green:#4ade80;--red:#f87171;--violet:#a78bfa;--orange:#fb923c;--pink:#f472b6}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(900px 500px at 85% -10%,rgba(56,189,248,.10),transparent 60%),radial-gradient(700px 420px at -10% 10%,rgba(232,194,106,.08),transparent 60%),var(--bg)}
+.app{max-width:1280px;margin:0 auto;padding:14px 16px 72px}
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;min-width:0}
+.brand .logo{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;font-size:23px;background:linear-gradient(135deg,#f7e7b4,#d9b45a 50%,#a9802f);box-shadow:0 6px 18px rgba(232,194,106,.25)}
+.brand h1{margin:0;font-size:22px;line-height:1.15}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font:600 14px system-ui,sans-serif;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer}
+.tabs button:hover{border-color:var(--gold)}
+.tabs button[aria-selected=true]{background:linear-gradient(135deg,#f7e7b4,#d9b45a);color:#1a1405;border-color:transparent}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:14px}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.stage{padding:8px;position:relative}
+.stage canvas{display:block;width:100%;border-radius:10px;background:#0a1020;touch-action:manipulation}
+.stage .tag{position:absolute;left:18px;bottom:14px;font-size:12px;color:var(--muted);pointer-events:none}
+.side{display:flex;flex-direction:column;gap:12px;min-width:0}
+h2{font-size:16px;margin:0 0 10px;color:var(--gold2)}
+h3{font-size:15px;margin:14px 0 6px;color:var(--gold2)}
+.ctl{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
+.ctl .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ctl label,.lbl{font-weight:600;font-size:14px}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--gold2);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--gold);margin:4px 0}
+input[type=number],input[type=text]{font:600 16px system-ui,sans-serif;color:var(--text);background:#0c1426;border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;margin:4px 0}
+.chk input{width:17px;height:17px;accent-color:var(--gold)}
+.btn{font:700 14px system-ui,sans-serif;color:var(--text);background:#1d2944;border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn:hover{border-color:var(--gold)}
+.btn{text-decoration:none}
+.btn.gold{background:linear-gradient(135deg,#f7e7b4,#d9b45a);color:#1a1405;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns .btn{flex:1 1 auto}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:600 13px system-ui,sans-serif;color:var(--text);background:#0c1426;border:1px solid var(--line);border-radius:999px;padding:6px 11px;cursor:pointer;flex:1 1 auto}
+.seg button[aria-pressed=true]{background:rgba(232,194,106,.16);border-color:var(--gold);color:var(--gold2)}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.read div{background:#0c1426;border:1px solid var(--line);border-radius:10px;padding:7px 10px;min-width:0}
+.read small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.read b{font-size:17px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.read .wide{grid-column:1/-1}
+.note{color:var(--muted);font-size:13.5px;margin:6px 0 0}
+.msg{border-radius:10px;padding:8px 12px;background:rgba(56,189,248,.10);border:1px solid rgba(56,189,248,.35);font-size:14px}
+.msg.warn{background:rgba(248,113,113,.12);border-color:rgba(248,113,113,.45)}
+.msg.good{background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.45)}
+.formula{font:700 20px "Cambria Math",Georgia,serif;color:var(--gold2);text-align:center;padding:8px;background:#0c1426;border:1px solid var(--line);border-radius:12px;margin:6px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card p{margin:6px 0}
+.card ul{margin:6px 0;padding-left:20px}.card li{margin:3px 0}
+table.data{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+table.data th,table.data td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+table.data tr.tot td{font-weight:800;color:var(--gold2);border-top:2px solid var(--line)}
+.scroll{overflow-x:auto}
+.steps{margin:0;padding-left:22px}.steps li{margin:7px 0}
+.steps .eq{display:block;font-family:"Cambria Math",Georgia,serif;font-size:16px;color:var(--gold2);margin-top:2px;overflow-wrap:anywhere}
+.ok{color:var(--green)}.bad{color:var(--red)}
+.k{color:var(--gold2);font-weight:700}
+/* practice */
+.pq{max-width:880px;margin:0 auto}
+.pq-top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:12px}
+.pq-top .seg{flex:0 1 320px}
+.score{display:flex;gap:14px;font-size:14px;color:var(--muted)}.score b{color:var(--gold2);font-size:17px}
+.pq-tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1a1405;background:var(--gold);border-radius:999px;padding:2px 10px}
+.pq-q{font-size:17px;margin:10px 0}
+.pq-fig{display:flex;justify-content:center}.pq-fig svg{max-width:100%;height:auto}
+.pq-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.pq-form input{flex:1 1 160px;max-width:260px}
+.pq-unit{font-weight:700;color:var(--muted)}
+.pq-choices{display:grid;gap:8px;width:100%}
+.pq-choices button{text-align:left;font:600 15px system-ui,sans-serif;color:var(--text);background:#0c1426;border:1px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer}
+.pq-choices button:hover{border-color:var(--gold)}
+.pq-choices button.right{border-color:var(--green);background:rgba(74,222,128,.14)}
+.pq-choices button.wrong{border-color:var(--red);background:rgba(248,113,113,.14)}
+.pq-fb{min-height:24px;font-weight:700;margin:6px 0}
+.pq-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pq-more{margin-top:10px}
+.pq-more:empty{display:none}
+.hintbox{border-left:4px solid var(--gold);background:rgba(232,194,106,.08);padding:8px 12px;border-radius:0 10px 10px 0;margin-top:8px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+@media (max-width:920px){.lab{grid-template-columns:minmax(0,1fr)}
+  /* phones/tablets: animation first, then the controls, then the explanations */
+  .lab>.col{display:contents}.lab>.col>*{order:2}.lab>.col>.stage:first-child{order:0}.lab>.side{order:1}}
+@media (max-width:560px){.app{padding:10px 10px 72px}.brand h1{font-size:19px}.tabs{width:100%}.tabs button{flex:1 1 auto;padding:8px 10px}.read b{font-size:16px}.card{padding:12px}.formula{font-size:17px}}
+
+table.cmp td,table.cmp th{text-align:left;white-space:normal}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="brand"><div class="logo" aria-hidden="true">🔊</div><div><h1>Wave Lab: Light &amp; Sound</h1><p>See and hear how light and sound waves travel</p></div></div>
+  <nav class="tabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-tab="sound" aria-controls="pane-sound" aria-selected="true" tabindex="0">🔊 Sound</button><button type="button" role="tab" data-tab="light" aria-controls="pane-light" aria-selected="false" tabindex="-1">💡 Light</button><button type="button" role="tab" data-tab="compare" aria-controls="pane-compare" aria-selected="false" tabindex="-1">⚡ Light vs Sound</button><button type="button" role="tab" data-tab="practice" aria-controls="pane-practice" aria-selected="false" tabindex="-1">✏️ Practice</button></nav>
+</header>
+<main>
+<section class="pane" id="pane-sound" role="tabpanel" aria-label="Sound waves">
+  <div class="lab">
+    <div class="col">
+      <div class="card stage"><canvas id="sCan" aria-label="Animated sound wave: a speaker pushes air particles into compressions and rarefactions"></canvas></div>
+      <div class="card">
+        <h2>What you are seeing</h2>
+        <p>Sound is a <span class="k">longitudinal wave</span>. The speaker cone pushes and pulls the air, so the particles bunch up (<b>compressions</b>) and spread out (<b>rarefactions</b>). Watch the <span style="color:#f87171;font-weight:700">red particle</span>: it only wobbles back and forth around its starting place. The <i>energy</i> travels across the screen, not the air itself.</p>
+        <div class="formula">v = f × λ</div>
+        <p class="note">Wave speed (m/s) = frequency (Hz) × wavelength (m). A higher frequency means a higher pitch and a shorter wavelength. A bigger amplitude means a louder sound.</p>
+      </div>
+    </div>
+    <div class="side">
+      <div class="card">
+        <h2>Controls</h2>
+        <div class="ctl"><div class="row"><label for="sF">Frequency (pitch)</label><output id="sF-o"></output></div><input type="range" id="sF" min="100" max="1000" step="10" value="440"></div>
+        <div class="ctl"><div class="row"><label for="sA">Amplitude (loudness)</label><output id="sA-o"></output></div><input type="range" id="sA" min="10" max="100" step="5" value="60"></div>
+        <div class="lbl">Travels through</div>
+        <div class="seg" id="sMed" style="margin:6px 0 10px"><button type="button" data-v="air" aria-pressed="true">Air</button><button type="button" data-v="water" aria-pressed="false">Water</button><button type="button" data-v="steel" aria-pressed="false">Steel</button><button type="button" data-v="vacuum" aria-pressed="false">Vacuum</button></div>
+        <div class="btns"><button type="button" class="btn gold" id="sTone">🔈 Play tone</button><button type="button" class="btn" id="sPause">⏸ Pause</button></div>
+      </div>
+      <div class="card">
+        <div class="read">
+          <div><small>Frequency f</small><b id="rF"></b></div>
+          <div><small>Wave speed v</small><b id="rV"></b></div>
+          <div><small>Wavelength λ</small><b id="rL"></b></div>
+          <div><small>Period T = 1/f</small><b id="rT"></b></div>
+          <div class="wide"><small>You would hear</small><b id="rHear" style="font-size:15px"></b></div>
+        </div>
+        <div id="sMsg" class="msg" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pane" id="pane-light" role="tabpanel" aria-label="Light waves" hidden>
+  <div class="lab">
+    <div class="col">
+      <div class="card stage"><canvas id="lCan" aria-label="Animated electromagnetic wave travelling into a block of material"></canvas></div>
+      <div class="card">
+        <h2>What you are seeing</h2>
+        <p>Light is a <span class="k">transverse electromagnetic wave</span>: electric and magnetic fields vibrate at right angles to the direction of travel. It needs no particles, so it crosses empty space at <b>c = 300 000 000 m/s</b>.</p>
+        <p>When light enters water or glass it <b>slows down</b>. The frequency stays the same, so the wavelength gets <b>shorter</b> — watch the wave squeeze inside the block.</p>
+        <div class="formula">c = f × λ</div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="card">
+        <h2>Controls</h2>
+        <div class="lbl">Part of the spectrum</div>
+        <div class="seg" id="lReg" style="margin:6px 0 10px">
+          <button type="button" data-v="radio" aria-pressed="false">Radio</button><button type="button" data-v="micro" aria-pressed="false">Microwave</button><button type="button" data-v="ir" aria-pressed="false">Infrared</button><button type="button" data-v="vis" aria-pressed="true">Visible</button><button type="button" data-v="uv" aria-pressed="false">UV</button><button type="button" data-v="xray" aria-pressed="false">X-ray</button><button type="button" data-v="gamma" aria-pressed="false">Gamma</button>
+        </div>
+        <div class="ctl" id="lVisBox"><div class="row"><label for="lW">Wavelength (colour)</label><output id="lW-o"></output></div><input type="range" id="lW" min="380" max="750" step="5" value="550"></div>
+        <div class="lbl">Block of material</div>
+        <div class="seg" id="lMed" style="margin:6px 0 10px"><button type="button" data-v="1" aria-pressed="false">None</button><button type="button" data-v="1.33" aria-pressed="false">Water</button><button type="button" data-v="1.5" aria-pressed="true">Glass</button><button type="button" data-v="2.42" aria-pressed="false">Diamond</button></div>
+        <label class="chk"><input type="checkbox" id="lB" checked> Show magnetic field</label>
+        <div class="btns" style="margin-top:6px"><button type="button" class="btn" id="lPause">⏸ Pause</button></div>
+      </div>
+      <div class="card">
+        <div class="read">
+          <div><small>Wavelength in air</small><b id="lrL"></b></div>
+          <div><small>Frequency f</small><b id="lrF"></b></div>
+          <div><small>Speed in block</small><b id="lrV"></b></div>
+          <div><small>λ in block</small><b id="lrL2"></b></div>
+          <div><small>Type</small><b id="lrName"></b></div>
+          <div><small>Photon energy</small><b id="lrE"></b></div>
+        </div>
+        <p class="note" id="lUse"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pane" id="pane-compare" role="tabpanel" aria-label="Light versus sound" hidden>
+  <div class="lab">
+    <div class="col">
+      <div class="card stage"><canvas id="cCan" aria-label="Thunderstorm: the flash arrives first, the thunder arrives later"></canvas></div>
+      <div class="card scroll">
+        <h2>Light and sound side by side</h2>
+        <table class="data cmp">
+          <tr><th></th><th>💡 Light</th><th>🔊 Sound</th></tr>
+          <tr><td>Type of wave</td><td>Transverse (electromagnetic)</td><td>Longitudinal (mechanical)</td></tr>
+          <tr><td>Needs a medium?</td><td>No — crosses empty space</td><td>Yes — no sound in a vacuum</td></tr>
+          <tr><td>Speed in air</td><td>300 000 000 m/s</td><td>343 m/s</td></tr>
+          <tr><td>Fastest in</td><td>Vacuum</td><td>Solids (steel ≈ 5960 m/s)</td></tr>
+          <tr><td>Frequency decides</td><td>Colour</td><td>Pitch</td></tr>
+          <tr><td>Amplitude decides</td><td>Brightness</td><td>Loudness</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="side">
+      <div class="card">
+        <h2>Thunder and lightning</h2>
+        <div class="ctl"><div class="row"><label for="cD">Storm distance</label><output id="cD-o"></output></div><input type="range" id="cD" min="0.5" max="5" step="0.1" value="1.7"></div>
+        <label class="chk"><input type="checkbox" id="cSnd" checked> Play thunder sound</label>
+        <div class="btns" style="margin-top:6px"><button type="button" class="btn gold" id="cGo">⚡ Strike!</button><button type="button" class="btn" id="cMystery">❓ Mystery storm</button></div>
+      </div>
+      <div class="card">
+        <div class="read">
+          <div><small>Light arrives after</small><b id="cLt"></b></div>
+          <div><small>Sound arrives after</small><b id="cSt"></b></div>
+          <div class="wide"><small>Stopwatch</small><b id="cWatch">0.0 s</b></div>
+        </div>
+        <div id="cMsg" class="msg" style="margin-top:10px">Light is so fast you see the flash at once. Count the seconds until the thunder: <b>distance (km) ≈ seconds ÷ 3</b>.</div>
+        <form id="cGuess" class="pq-form" hidden autocomplete="off"><input type="text" inputmode="decimal" id="cGuessIn" aria-label="Your distance guess in kilometres" placeholder="How far? (km)"><button class="btn gold" type="submit">Check</button></form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pane" id="pane-practice" role="tabpanel" aria-label="Practice questions" hidden>
+  <div id="practice"></div>
+</section>
+</main>
+
+</div>
+<script>
+(()=>{
+
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const STILL=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* number helpers */
+function sig(x,n=3){if(!isFinite(x))return"—";if(x===0)return"0";return String(+x.toPrecision(n));}
+function fx(x,d=2){if(!isFinite(x))return"—";return(Math.abs(x)<5e-10?0:x).toFixed(d);}
+function sci(x,n=3){ /* HTML: 5.45 × 10<sup>14</sup> */
+  if(!isFinite(x))return"—";if(x===0)return"0";const a=Math.abs(x);
+  if(a>=0.01&&a<1e5)return sig(x,n);
+  const e=Math.floor(Math.log10(a));let m=x/Math.pow(10,e);m=+m.toPrecision(n);
+  if(Math.abs(m)>=10){m/=10;return sig(m,n)+" × 10<sup>"+(e+1)+"</sup>";}
+  return sig(m,n)+" × 10<sup>"+e+"</sup>";}
+function sciTxt(x,n=3){return sci(x,n).replace(/<sup>/g,"^").replace(/<\/sup>/g,"");}
+function parseNum(s){ /* accepts 5e14, 5x10^14, 5×10^14, 5*10^14, 1,234.5, ½ */
+  s=String(s).trim().replace(/\s+/g,"").replace(/,/g,"").replace(/−/g,"-");
+  const m=s.match(/^([-+]?\d*\.?\d+)(?:[x×*]10\^?([-+]?\d+))?$/i);
+  if(m)return parseFloat(m[1])*(m[2]!=null?Math.pow(10,+m[2]):1);
+  const v=Number(s);return s!==""&&isFinite(v)?v:NaN;}
+const rnd=(a,b)=>a+Math.random()*(b-a), ri=(a,b)=>Math.floor(rnd(a,b+1)), pick=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+
+/* segmented buttons: <div class="seg" data-seg="name"> */
+function seg(el,onChange){const bs=[...el.querySelectorAll("button")];
+  const set=v=>{bs.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===String(v))));};
+  bs.forEach(b=>b.addEventListener("click",()=>{set(b.dataset.v);onChange(b.dataset.v);}));
+  return{set,get:()=>{const b=bs.find(b=>b.getAttribute("aria-pressed")==="true");return b?b.dataset.v:null;}};}
+/* slider with live output */
+function slider(id,onInput,show){const i=$("#"+id),o=$("#"+id+"-o");
+  const up=()=>{if(o)o.textContent=show?show(+i.value):i.value;onInput&&onInput(+i.value);};
+  i.addEventListener("input",up);up();return i;}
+
+/* tabs */
+const TAB_HOOKS={};
+function showTab(id,focus){
+  const btn=$(`.tabs button[data-tab="${id}"]`);if(!btn)return;
+  $$(".tabs button").forEach(b=>{const on=b===btn;b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1;});
+  $$("section.pane").forEach(s=>s.hidden=s.id!=="pane-"+id);
+  if(focus)btn.focus();
+  (TAB_HOOKS[id]||(()=>{}))();
+  window.dispatchEvent(new Event("resize"));
+}
+$$(".tabs button").forEach((b,i,all)=>{
+  b.addEventListener("click",()=>showTab(b.dataset.tab));
+  b.addEventListener("keydown",e=>{const k=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!k)return;e.preventDefault();showTab(all[(i+k+all.length)%all.length].dataset.tab,true);});
+});
+
+/* responsive, crisp canvases */
+function stage(canvas,aspect,opts={}){
+  const ctx=canvas.getContext("2d"),st={ctx,canvas,w:0,h:0};
+  const fit=()=>{const w=canvas.parentElement.clientWidth-(opts.pad==null?16:opts.pad);if(w<=0)return;
+    let h=w/aspect;const maxH=Math.max(opts.minH||200,innerHeight*(opts.maxVH||0.6));if(h>maxH)h=maxH;if(opts.minH&&h<opts.minH)h=opts.minH;
+    h=Math.round(h);const d=Math.min(devicePixelRatio||1,2.5);
+    if(st.w===w&&st.h===h&&st.d===d)return;
+    canvas.style.height=h+"px";canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);st.w=w;st.h=h;st.d=d;
+    opts.onResize&&opts.onResize(st);};
+  addEventListener("resize",fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(canvas.parentElement);fit();
+  st.visible=()=>{const p=canvas.closest("section.pane");return st.w>0&&(!p||!p.hidden)&&!document.hidden;};
+  st.pos=e=>{const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};};
+  return st;}
+/* one animation clock for everything */
+const LOOPS=new Set();let _last=0;
+function _tick(t){const dt=Math.min(0.05,Math.max(0,(t-_last)/1000));_last=t;LOOPS.forEach(f=>{try{f(dt,t/1000);}catch(e){console.error(e);}});requestAnimationFrame(_tick);}
+requestAnimationFrame(_tick);
+
+/* drawing helpers */
+function arrow(ctx,x1,y1,x2,y2,col,w=4,head=12){const a=Math.atan2(y2-y1,x2-x1),L=Math.hypot(x2-x1,y2-y1);if(L<2)return;head=Math.min(head,L*0.6);
+  ctx.save();ctx.strokeStyle=ctx.fillStyle=col;ctx.lineWidth=w;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-Math.cos(a)*head*0.8,y2-Math.sin(a)*head*0.8);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-Math.cos(a-0.45)*head,y2-Math.sin(a-0.45)*head);ctx.lineTo(x2-Math.cos(a+0.45)*head,y2-Math.sin(a+0.45)*head);ctx.closePath();ctx.fill();ctx.restore();}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h);}
+function label(ctx,t,x,y,col="#e8eefc",size=13,align="center",weight=700,bg){ctx.save();ctx.font=`${weight} ${size}px system-ui,sans-serif`;ctx.textAlign=align;ctx.textBaseline="middle";
+  if(bg){const w=ctx.measureText(t).width+12;const bx=align==="center"?x-w/2:align==="left"?x-6:x-w+6;ctx.fillStyle=bg;rr(ctx,bx,y-size*0.8,w,size*1.6,6);ctx.fill();}
+  ctx.fillStyle=col;ctx.fillText(t,x,y);ctx.restore();}
+
+/* practice engine: gen(level) -> {tag,q,fig?,answer,unit,tol?,hint,steps[]} or {tag,q,choices[],correct,explain} */
+function Practice(root,key,gen){
+  root.innerHTML=`<div class="pq">
+  <div class="pq-top"><div class="seg" aria-label="Difficulty"><button type="button" data-v="0" aria-pressed="true">Easy</button><button type="button" data-v="1" aria-pressed="false">Medium</button><button type="button" data-v="2" aria-pressed="false">Hard</button></div>
+  <div class="score"><span>Score <b class="sc">0</b></span><span>Streak <b class="sk">0</b></span><span>Best streak <b class="bs">0</b></span></div></div>
+  <div class="card"><span class="pq-tag"></span><div class="pq-q"></div><div class="pq-fig"></div>
+  <form class="pq-form" autocomplete="off"></form><div class="pq-fb" role="status" aria-live="polite"></div>
+  <div class="pq-acts"><button type="button" class="btn hint">💡 Hint</button><button type="button" class="btn sol">📘 Show working</button><button type="button" class="btn gold next">Next question →</button></div>
+  <div class="pq-more"></div></div></div>`;
+  const q=s=>root.querySelector(s);let level=0,cur=null,state={},score=0,streak=0,best=store.get(key+"-best",0);
+  q(".bs").textContent=best;
+  seg(q(".seg"),v=>{level=+v;next();});
+  const fb=(t,c)=>{const e=q(".pq-fb");e.innerHTML=t;e.className="pq-fb "+(c||"");};
+  const win=()=>{if(state.done)return;state.done=true;score+=state.hint?5:10;streak++;if(streak>best){best=streak;store.set(key+"-best",best);}upd();};
+  const lose=()=>{streak=0;upd();};
+  const upd=()=>{q(".sc").textContent=score;q(".sk").textContent=streak;q(".bs").textContent=best;};
+  function next(){cur=gen(level);state={};fb("");q(".pq-more").innerHTML="";q(".pq-tag").textContent=cur.tag||"Question";q(".pq-q").innerHTML=cur.q;q(".pq-fig").innerHTML=cur.fig||"";
+    const f=q(".pq-form");
+    if(cur.choices){f.innerHTML=`<div class="pq-choices">${cur.choices.map((c,i)=>`<button type="button" data-i="${i}">${c}</button>`).join("")}</div>`;
+      f.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(state.done)return;const i=+b.dataset.i;
+        if(i===cur.correct){b.classList.add("right");fb("✔ Correct! "+(cur.explain||""),"ok");win();}
+        else{b.classList.add("wrong");state.wrong=(state.wrong||0)+1;fb("✘ Not quite — try another answer.","bad");lose();}});
+      q(".sol").textContent="📘 Explain";}
+    else{f.innerHTML=`<input type="text" inputmode="decimal" aria-label="Your answer" placeholder="Your answer"><span class="pq-unit">${cur.unit||""}</span><button class="btn gold" type="submit">Check</button>`;
+      q(".sol").textContent="📘 Show working";
+      if(matchMedia("(hover:hover) and (pointer:fine)").matches)f.querySelector("input").focus({preventScroll:true});}
+  }
+  q(".pq-form").addEventListener("submit",e=>{e.preventDefault();if(!cur||cur.choices)return;const v=parseNum(q(".pq-form input").value);
+    if(isNaN(v)){fb("Type a number first (you can write 5e14 or 5×10^14).","bad");return;}
+    const tol=cur.tol==null?0.02:cur.tol, ok=Math.abs(v-cur.answer)<=Math.max(Math.abs(cur.answer)*tol,1e-12);
+    if(ok){fb(`✔ Correct! ${cur.show||sig(cur.answer,4)} ${cur.unit||""}`,"ok");win();}
+    else{state.wrong=(state.wrong||0)+1;fb(state.wrong>=2?"✘ Not yet — try the hint or show the working.":"✘ Not quite — check your numbers and try again.","bad");lose();}});
+  q(".hint").onclick=()=>{state.hint=true;q(".pq-more").innerHTML=`<div class="hintbox">${cur.hint||"Write down what you know, pick the formula, then substitute."}</div>`;};
+  q(".sol").onclick=()=>{state.done=true;
+    if(cur.choices){const b=q(`.pq-choices button[data-i="${cur.correct}"]`);b&&b.classList.add("right");q(".pq-more").innerHTML=`<div class="hintbox">${cur.explain||""}</div>`;return;}
+    q(".pq-more").innerHTML=`<div class="hintbox"><b>Worked solution</b><ol class="steps">${cur.steps.map(s=>`<li>${s}</li>`).join("")}</ol><p>Answer: <span class="k">${cur.show||sig(cur.answer,4)} ${cur.unit||""}</span></p></div>`;};
+  q(".next").onclick=next;
+  next();
+}
+/* tiny WebAudio helper (sound starts only after a tap) */
+const AudioKit={ctx:null,get(){if(!this.ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;this.ctx=new A();}if(this.ctx.state==="suspended")this.ctx.resume();return this.ctx;}};
+
+/* ================= SOUND ================= */
+const MED={air:{v:343,name:"air",bg:"#0b1426"},water:{v:1480,name:"water",bg:"#06233a"},steel:{v:5960,name:"steel",bg:"#1a1f2b"},vacuum:{v:0,name:"a vacuum",bg:"#05070d"}};
+const S={f:440,A:0.6,med:"air",paused:STILL,phase:0,tone:null};
+const sSt=stage($("#sCan"),16/9,{minH:240});
+const seed=[...Array(2000)].map((_,i)=>Math.sin(i*12.9898)*43758.5453%1);
+slider("sF",v=>{S.f=v;sRead();toneUpd();},v=>v+" Hz");
+slider("sA",v=>{S.A=v/100;sRead();toneUpd();},v=>v+"%");
+seg($("#sMed"),v=>{S.med=v;sRead();toneUpd();});
+$("#sPause").onclick=()=>{S.paused=!S.paused;$("#sPause").textContent=S.paused?"▶ Play":"⏸ Pause";};
+if(S.paused)$("#sPause").textContent="▶ Play";
+function screenMetres(){const v=S.med==="vacuum"?343:MED[S.med].v;return 4*v/343;}
+function sRead(){
+  const m=MED[S.med],vac=S.med==="vacuum";
+  $("#rF").textContent=S.f+" Hz";
+  $("#rV").textContent=vac?"0 m/s":m.v.toLocaleString()+" m/s";
+  $("#rL").textContent=vac?"—":sig(m.v/S.f,3)+" m";
+  $("#rT").textContent=sig(1000/S.f,3)+" ms";
+  const pitch=S.f<250?"Low pitch (like a bass guitar)":S.f<600?"Medium pitch (like a singing voice)":"High pitch (like a whistle)";
+  const loud=S.A<0.35?"quiet":S.A<0.7?"medium loudness":"loud";
+  $("#rHear").textContent=vac?"Nothing at all — no particles to carry it":`${pitch}, ${loud}`;
+  const msg=$("#sMsg");msg.className="msg";
+  if(vac){msg.className="msg warn";msg.innerHTML="<b>No sound!</b> A vacuum has no particles, so the speaker has nothing to push. This is why space is silent.";}
+  else if(S.med==="air")msg.innerHTML="In air, sound travels at <b>343 m/s</b>. The screen shows a 4 m wide slice of air.";
+  else{const r=m.v/343;msg.innerHTML=`Particles in ${m.name} are packed closer and pushed back harder, so sound travels <b>${sig(r,2)}× faster</b>. Each wavelength is ${sig(r,2)}× longer — the screen now shows <b>${sig(screenMetres(),3)} m</b>.`;}
+}
+sRead();
+function drawSound(dt){
+  if(!S.paused)S.phase+=2*Math.PI*(0.35+(S.f-100)/900*1.4)*dt;
+  if(!sSt.visible())return;
+  const {ctx,w:W,h:H}=sSt, vac=S.med==="vacuum", m=MED[S.med];
+  ctx.fillStyle=m.bg;ctx.fillRect(0,0,W,H);
+  const fx0=84, fW=W-fx0-14, top=28, bot=H*0.6, gTop=H*0.68, gBot=H*0.95;
+  const lamPx=(vac?343:m.v)/S.f/screenMetres()*fW, k=2*Math.PI/lamPx;
+  const amp=S.A*Math.min(lamPx*0.17,15), ph=S.phase;
+  const disp=x=>amp*Math.sin(k*(x-fx0)-ph);
+  /* speaker */
+  const cone=vac?amp*Math.sin(-ph):disp(fx0);
+  const cy=(top+bot)/2;ctx.fillStyle="#2b3550";rr(ctx,8,cy-48,34,96,6);ctx.fill();
+  ctx.fillStyle="#1b2236";ctx.beginPath();ctx.moveTo(40,(top+bot)/2-26);ctx.lineTo(62+cone,(top+bot)/2-52);ctx.lineTo(62+cone,(top+bot)/2+52);ctx.lineTo(40,(top+bot)/2+26);ctx.closePath();ctx.fill();
+  ctx.strokeStyle="#9aa8c7";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(62+cone,(top+bot)/2-54);ctx.lineTo(62+cone,(top+bot)/2+54);ctx.stroke();
+  ctx.fillStyle="#e8c26a";ctx.beginPath();ctx.arc(52+cone*0.6,(top+bot)/2,6,0,7);ctx.fill();
+  label(ctx,"Speaker",34,bot+14,"#9aa8c7",12);
+  if(vac){label(ctx,"Vacuum — no particles, so no sound wave",fx0+fW/2,(top+bot)/2,"#f87171",16);}
+  else{
+    /* particles */
+    const sp=Math.max(6.5,fW/95), cols=Math.floor(fW/sp), rows=9, rh=(bot-top)/rows;
+    const track=Math.floor(cols*0.42);
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+      const x0=fx0+c*sp+sp/2+(seed[(r*131+c)%2000])*sp*0.5, y=top+rh*(r+0.5)+(seed[(r*71+c*7)%2000])*rh*0.4;
+      const dens=-Math.cos(k*(x0-fx0)-ph)*S.A, L=55+22*dens;
+      if(c===track&&r===4)continue;
+      ctx.fillStyle=`hsl(208 70% ${L}%)`;ctx.beginPath();ctx.arc(x0+disp(x0),y,2.5,0,7);ctx.fill();}
+    /* tracked particle */
+    const tx=fx0+track*sp+sp/2, ty=top+rh*4.5;
+    ctx.strokeStyle="rgba(248,113,113,.5)";ctx.setLineDash([3,3]);ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(tx,ty-16);ctx.lineTo(tx,ty+16);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle="#f87171";ctx.beginPath();ctx.arc(tx+disp(tx),ty,5,0,7);ctx.fill();
+    /* compression / rarefaction labels and λ bracket */
+    const xmin=fx0+fW*0.28, n=Math.ceil(((xmin-fx0)*k-ph-Math.PI)/(2*Math.PI)), xc=fx0+(Math.PI+2*Math.PI*n+ph)/k;
+    if(xc<fx0+fW-10){label(ctx,"compression",xc,top-12,"#cfe6ff",12,"center",700,"rgba(11,20,38,.7)");
+      const xr=xc+lamPx/2;if(xr<fx0+fW-30)label(ctx,"rarefaction",xr,top-12,"#7a8fb8",12,"center",700,"rgba(11,20,38,.7)");
+      const x2=xc+lamPx<=fx0+fW?xc+lamPx:null,x1=x2?xc:xc-lamPx;
+      if(x1>fx0){const yb=bot+6;ctx.strokeStyle="#e8c26a";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x1,yb-6);ctx.lineTo(x1,yb+6);ctx.moveTo(x1,yb);ctx.lineTo(x1+lamPx,yb);ctx.moveTo(x1+lamPx,yb-6);ctx.lineTo(x1+lamPx,yb+6);ctx.stroke();
+        label(ctx,`λ = ${sig(m.v/S.f,3)} m`,x1+lamPx/2,yb+14,"#f7e7b4",12,"center",700,"rgba(11,20,38,.8)");}}
+  }
+  /* pressure graph */
+  const gm=(gTop+gBot)/2, ga=(gBot-gTop)/2*0.85;
+  ctx.strokeStyle="#26324d";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(fx0,gm);ctx.lineTo(fx0+fW,gm);ctx.stroke();
+  label(ctx,"air pressure",fx0-6,gTop-6,"#9aa8c7",11,"left",600);
+  label(ctx,"high",fx0-8,gm-ga,"#9aa8c7",10,"right",600);label(ctx,"low",fx0-8,gm+ga,"#9aa8c7",10,"right",600);
+  ctx.strokeStyle="#38bdf8";ctx.lineWidth=2.5;ctx.beginPath();
+  for(let x=0;x<=fW;x+=2){const p=vac?0:-Math.cos(k*x-ph)*S.A;const y=gm-p*ga;x?ctx.lineTo(fx0+x,y):ctx.moveTo(fx0+x,y);}ctx.stroke();
+  /* scale bar + slow motion note */
+  const sm=screenMetres(),pxm=fW/sm,opts=[0.5,1,2,5,10,20];let L=opts.find(o=>o*pxm>=50)||20;
+  const sx=W-24-L*pxm, sy=H-10;ctx.strokeStyle="#e8eefc";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(sx,sy-4);ctx.lineTo(sx,sy);ctx.lineTo(sx+L*pxm,sy);ctx.lineTo(sx+L*pxm,sy-4);ctx.stroke();
+  label(ctx,L+" m",sx+L*pxm/2,sy-9,"#e8eefc",11);
+  if(W>520)label(ctx,`slow motion ≈ ×${Math.round(S.f/(0.35+(S.f-100)/900*1.4))}`,W-10,12,"#9aa8c7",11,"right",600);
+}
+LOOPS.add(drawSound);
+/* real tone */
+function toneUpd(){if(!S.tone)return;const a=AudioKit.ctx;S.tone.o.frequency.setTargetAtTime(S.f,a.currentTime,0.02);S.tone.g.gain.setTargetAtTime(S.med==="vacuum"?0:0.015+0.16*S.A*S.A,a.currentTime,0.04);}
+function stopTone(){if(!S.tone)return;const a=AudioKit.ctx,t=S.tone;t.g.gain.setTargetAtTime(0,a.currentTime,0.03);setTimeout(()=>{try{t.o.stop();}catch(e){}},200);S.tone=null;$("#sTone").textContent="🔈 Play tone";}
+$("#sTone").onclick=()=>{if(S.tone){stopTone();return;}const a=AudioKit.get();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type="sine";g.gain.value=0;o.connect(g).connect(a.destination);o.start();S.tone={o,g};toneUpd();$("#sTone").textContent="🔇 Stop tone";};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopTone();});
+
+/* ================= LIGHT ================= */
+const C=3e8;
+const REG={radio:{lam:1,px:270,name:"Radio wave",col:"#cbd5e1",use:"Used for radio and TV broadcasts. Wi-Fi and Bluetooth use nearby wavelengths."},
+  micro:{lam:0.01,px:210,name:"Microwave",col:"#fda4af",use:"Used in microwave ovens, mobile phones and satellite links."},
+  ir:{lam:1e-5,px:160,name:"Infrared",col:"#b91c1c",use:"We feel it as heat. Used by thermal cameras and TV remote controls."},
+  vis:{name:"Visible light",use:"The only part of the spectrum our eyes can see — from violet (380 nm) to red (750 nm)."},
+  uv:{lam:1e-7,px:40,name:"Ultraviolet",col:"#a855f7",use:"Causes sunburn. Used to sterilise water and check banknotes."},
+  xray:{lam:1e-10,px:28,name:"X-ray",col:"#e2e8f0",use:"Passes through skin but not bone — used for medical images and airport scanners."},
+  gamma:{lam:1e-12,px:18,name:"Gamma ray",col:"#86efac",use:"Highest energy. Given off by radioactive materials; used to treat cancer."}};
+const L={reg:"vis",nm:550,n:1.5,B:true,paused:STILL,t:0};
+const lSt=stage($("#lCan"),16/9,{minH:240});
+function nmRGB(nm){let r=0,g=0,b=0;
+  if(nm<440){r=-(nm-440)/60;b=1;}else if(nm<490){g=(nm-440)/50;b=1;}else if(nm<510){g=1;b=-(nm-510)/20;}else if(nm<580){r=(nm-510)/70;g=1;}else if(nm<645){r=1;g=-(nm-645)/65;}else r=1;
+  let f=nm<420?0.35+0.65*(nm-380)/40:nm>700?0.35+0.65*(750-nm)/50:1;f=Math.max(0.3,f);
+  return`rgb(${Math.round(255*r*f)},${Math.round(255*g*f)},${Math.round(255*b*f)})`;}
+function colourName(nm){return nm<450?"Violet":nm<485?"Blue":nm<500?"Cyan":nm<565?"Green":nm<590?"Yellow":nm<625?"Orange":"Red";}
+function fmtLen(m){const a=Math.abs(m);if(a>=1)return sig(m,3)+" m";if(a>=1e-3)return sig(m*1e3,3)+" mm";if(a>=1e-6)return sig(m*1e6,3)+" µm";if(a>=1e-9)return sig(m*1e9,3)+" nm";return sig(m*1e12,3)+" pm";}
+function lWave(){const r=REG[L.reg];if(L.reg==="vis")return{lam:L.nm*1e-9,px:50+(L.nm-380)/370*90,col:nmRGB(L.nm),name:colourName(L.nm)+" light"};return{lam:r.lam,px:r.px,col:r.col,name:r.name};}
+function lRead(){const w=lWave();$("#lVisBox").hidden=L.reg!=="vis";
+  $("#lrL").textContent=fmtLen(w.lam);$("#lrF").innerHTML=sci(C/w.lam)+" Hz";
+  $("#lrV").innerHTML=L.n===1?"(no block)":sci(C/L.n)+" m/s";$("#lrL2").textContent=L.n===1?"(no block)":fmtLen(w.lam/L.n);
+  $("#lrName").textContent=w.name;$("#lrE").innerHTML=sci(1.24e-6/w.lam)+" eV";$("#lUse").textContent=REG[L.reg].use;}
+slider("lW",v=>{L.nm=v;lRead();},v=>v+" nm");
+seg($("#lReg"),v=>{L.reg=v;lRead();});
+seg($("#lMed"),v=>{L.n=+v;lRead();});
+$("#lB").onchange=e=>{L.B=e.target.checked;};
+$("#lPause").onclick=()=>{L.paused=!L.paused;$("#lPause").textContent=L.paused?"▶ Play":"⏸ Pause";};
+if(L.paused)$("#lPause").textContent="▶ Play";
+lRead();
+const BANDS=[["Radio","#64748b"],["Micro","#be123c"],["IR","#7f1d1d"],["Visible",null],["UV","#6b21a8"],["X-ray","#475569"],["Gamma","#166534"]];
+function drawLight(dt){
+  if(!L.paused)L.t+=dt;
+  if(!lSt.visible())return;
+  const {ctx,w:W,h:H}=lSt, w=lWave();
+  ctx.fillStyle="#070b16";ctx.fillRect(0,0,W,H);
+  const y0=H*0.4, A=H*0.17, x0=16, xb=L.n>1?W*0.56:W+1, k1=2*Math.PI/w.px, k2=k1*L.n, om=k1*90;
+  if(L.n>1){const g=ctx.createLinearGradient(xb,0,W,0);g.addColorStop(0,"rgba(147,197,253,.20)");g.addColorStop(1,"rgba(147,197,253,.08)");ctx.fillStyle=g;rr(ctx,xb,y0-A*1.75,W-xb-8,A*3.5,10);ctx.fill();
+    ctx.strokeStyle="rgba(147,197,253,.55)";ctx.lineWidth=1.5;ctx.stroke();
+    const nm={1.33:"Water",1.5:"Glass",2.42:"Diamond"}[L.n];label(ctx,`${nm} (n = ${L.n}) — light slows to ${sig(C/L.n/1e8,3)} × 10⁸ m/s`,(xb+W)/2,y0-A*1.75+14,"#bfdbfe",12);
+    label(ctx,"Air",xb/2,y0-A*1.75+14,"#9aa8c7",12);}
+  const th=x=>x<xb?k1*(x-x0)-om*L.t:k1*(xb-x0)+k2*(x-xb)-om*L.t;
+  ctx.strokeStyle="#334155";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(W-10,y0);ctx.stroke();
+  /* B field (oblique, drawn first) */
+  if(L.B){ctx.strokeStyle="rgba(56,189,248,.45)";ctx.lineWidth=1.2;
+    for(let x=x0;x<W-10;x+=10){const b=Math.sin(th(x))*A*0.55;ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x-b*0.55,y0+b*0.42);ctx.stroke();}
+    ctx.strokeStyle="#38bdf8";ctx.lineWidth=2;ctx.beginPath();for(let x=x0;x<W-10;x+=2){const b=Math.sin(th(x))*A*0.55,X=x-b*0.55,Y=y0+b*0.42;x===x0?ctx.moveTo(X,Y):ctx.lineTo(X,Y);}ctx.stroke();}
+  /* E field */
+  ctx.strokeStyle=w.col;ctx.globalAlpha=0.35;ctx.lineWidth=1.2;
+  for(let x=x0;x<W-10;x+=10){ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y0-Math.sin(th(x))*A);ctx.stroke();}
+  ctx.globalAlpha=1;ctx.shadowColor=w.col;ctx.shadowBlur=12;ctx.lineWidth=3.5;ctx.beginPath();
+  for(let x=x0;x<W-10;x+=2){const y=y0-Math.sin(th(x))*A;x===x0?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.stroke();ctx.shadowBlur=0;
+  label(ctx,"E — electric field",x0+4,y0-A-12,w.col==="rgb(0,0,0)"?"#fff":"#e8eefc",12,"left");
+  if(L.B)label(ctx,"B — magnetic field",x0+4,y0+A*1.35,"#38bdf8",12,"left");
+  arrow(ctx,W*0.3,y0+A*1.35,W*0.3+70,y0+A*1.35,"#e8c26a",3,10);label(ctx,"direction of travel",W*0.3+78,y0+A*1.35,"#e8c26a",12,"left");
+  label(ctx,w.name+(REG[L.reg].lam||L.reg==="vis"?"":""),W-12,14,"#e8eefc",13,"right");
+  if(L.reg!=="vis")label(ctx,"(invisible to our eyes — colour added so you can see it)",W-12,32,"#9aa8c7",11,"right",500);
+  /* spectrum bar */
+  const by=H*0.86,bh=16,bx=14,bw=W-28,seg7=bw/7;
+  BANDS.forEach((b,i)=>{const x=bx+i*seg7;if(b[1]){ctx.fillStyle=b[1];ctx.fillRect(x,by,seg7,bh);}else{const g=ctx.createLinearGradient(x,0,x+seg7,0);[380,440,490,530,580,620,700].forEach((nm,j)=>g.addColorStop(j/6,nmRGB(nm)));ctx.fillStyle=g;ctx.fillRect(x,by,seg7,bh);}
+    label(ctx,b[0],x+seg7/2,by+bh+10,"#9aa8c7",10,"center",600);});
+  const order=["radio","micro","ir","vis","uv","xray","gamma"],i=order.indexOf(L.reg);let mx=bx+seg7*(i+0.5);if(L.reg==="vis")mx=bx+seg7*3+seg7*(L.nm-380)/370;
+  ctx.fillStyle="#f7e7b4";ctx.beginPath();ctx.moveTo(mx,by-2);ctx.lineTo(mx-7,by-12);ctx.lineTo(mx+7,by-12);ctx.closePath();ctx.fill();
+  label(ctx,"longer wavelength ←",bx,by-14,"#64748b",10,"left",600);label(ctx,"→ higher frequency & energy",bx+bw,by-14,"#64748b",10,"right",600);
+}
+LOOPS.add(drawLight);
+
+/* ================= COMPARE (storm) ================= */
+const T={d:1.7,run:false,t:0,mystery:false,hidden:0,boomed:false,shake:0};
+const cSt=stage($("#cCan"),2,{minH:220});
+slider("cD",v=>{T.d=v;if(!T.mystery)cRead();},v=>v.toFixed(1)+" km");
+function cRead(){const d=T.mystery?null:T.d;$("#cLt").innerHTML=d?sci(d*1000/C,2)+" s":"? s";$("#cSt").textContent=d?sig(d*1000/343,3)+" s":"? s";}
+cRead();
+function thunder(){if(!$("#cSnd").checked)return;const a=AudioKit.get();if(!a)return;const len=2.6,buf=a.createBuffer(1,a.sampleRate*len,a.sampleRate),d=buf.getChannelData(0);
+  let last=0;for(let i=0;i<d.length;i++){last=(last+0.04*(Math.random()*2-1))/1.04;d[i]=last*3.2;}
+  const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=buf;f.type="lowpass";f.frequency.value=260;
+  const now=a.currentTime;g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(0.9,now+0.08);g.gain.exponentialRampToValueAtTime(0.001,now+len);
+  s.connect(f).connect(g).connect(a.destination);s.start();}
+function strike(myst){AudioKit.get();T.mystery=myst;T.hidden=myst?+rnd(0.6,4.8).toFixed(1):T.d;T.run=true;T.t=0;T.boomed=false;
+  $("#cGuess").hidden=true;$("#cD").disabled=myst;cRead();
+  $("#cMsg").className="msg";$("#cMsg").innerHTML=myst?"Mystery storm! Watch for the flash and time the thunder…":"⚡ Flash! The light reached you almost instantly. Now the sound is on its way…";}
+$("#cGo").onclick=()=>strike(false);$("#cMystery").onclick=()=>strike(true);
+$("#cGuess").addEventListener("submit",e=>{e.preventDefault();const g=parseNum($("#cGuessIn").value);if(isNaN(g))return;
+  const ok=Math.abs(g-T.hidden)<=T.hidden*0.15;$("#cMsg").className="msg "+(ok?"good":"warn");
+  $("#cMsg").innerHTML=(ok?"✔ Great estimate! ":"✘ Not quite. ")+`The storm was <b>${T.hidden} km</b> away: ${sig(T.hidden*1000/343,3)} s × 343 m/s = ${Math.round(T.hidden*1000)} m.`;
+  T.mystery=false;$("#cD").disabled=false;$("#cGuess").hidden=true;cRead();});
+function drawStorm(dt){
+  const ts=T.hidden*1000/343;
+  if(T.run){T.t+=dt;if(!T.boomed&&T.t>=ts){T.boomed=true;T.shake=0.5;thunder();$("#cWatch").textContent=sig(ts,3)+" s";
+      if(T.mystery){$("#cMsg").className="msg";$("#cMsg").innerHTML=`💥 BOOM after <b>${sig(ts,3)} s</b>. How far away is the storm? (Sound travels at 343 m/s.)`;$("#cGuess").hidden=false;$("#cGuessIn").value="";}
+      else{$("#cMsg").className="msg good";$("#cMsg").innerHTML=`💥 BOOM after ${sig(ts,3)} s. Distance = 343 m/s × ${sig(ts,3)} s = <b>${Math.round(T.hidden*1000)} m</b> ≈ ${sig(ts/3,2)} km by the “÷ 3” rule.`;}}
+    if(T.t>ts+2.5)T.run=false;if(!T.boomed)$("#cWatch").textContent=T.t.toFixed(1)+" s";}
+  T.shake=Math.max(0,T.shake-dt);
+  if(!cSt.visible())return;
+  const {ctx,w:W,h:H}=cSt,gy=H*0.78,sx=96,ox=W-80,shake=T.shake>0?(Math.random()-0.5)*8*T.shake:0;
+  ctx.save();ctx.translate(shake,0);
+  const sky=ctx.createLinearGradient(0,0,0,gy);sky.addColorStop(0,"#0b1020");sky.addColorStop(1,"#1e293b");ctx.fillStyle=sky;ctx.fillRect(-10,0,W+20,gy);
+  ctx.fillStyle="#14321f";ctx.fillRect(-10,gy,W+20,H-gy);
+  /* cloud */
+  ctx.fillStyle="#475569";[[0,0,34],[30,-14,30],[60,0,32],[28,10,30]].forEach(([dx,dy,r])=>{ctx.beginPath();ctx.arc(sx-20+dx,52+dy,r,0,7);ctx.fill();});
+  /* bolt */
+  const flash=T.run?Math.max(0,1-T.t/0.35):0;
+  if(flash>0){ctx.strokeStyle=`rgba(255,250,200,${flash})`;ctx.lineWidth=4;ctx.shadowColor="#fff7a0";ctx.shadowBlur=20;ctx.beginPath();ctx.moveTo(sx+10,78);ctx.lineTo(sx-6,120);ctx.lineTo(sx+14,130);ctx.lineTo(sx-4,gy*0.8);ctx.lineTo(sx+10,gy*0.82);ctx.lineTo(sx,gy);ctx.stroke();ctx.shadowBlur=0;}
+  /* house + person */
+  ctx.fillStyle="#cbd5e1";ctx.fillRect(ox-6,gy-46,52,46);ctx.fillStyle="#b45309";ctx.beginPath();ctx.moveTo(ox-12,gy-46);ctx.lineTo(ox+20,gy-72);ctx.lineTo(ox+52,gy-46);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#fde68a";ctx.fillRect(ox+4,gy-34,12,12);
+  ctx.fillStyle="#e8eefc";ctx.beginPath();ctx.arc(ox-26,gy-34,7,0,7);ctx.fill();ctx.fillRect(ox-29,gy-27,6,18);ctx.fillRect(ox-30,gy-10,3,10);ctx.fillRect(ox-25,gy-10,3,10);
+  /* sound wavefront */
+  if(T.run&&!T.boomed){const r=(T.t/ts)*(ox-26-sx);ctx.strokeStyle="rgba(226,232,240,.55)";ctx.lineWidth=3;ctx.setLineDash([8,6]);ctx.beginPath();ctx.arc(sx,gy,Math.max(1,r),-Math.PI/2,0);ctx.stroke();ctx.setLineDash([]);
+    label(ctx,"🔊 sound wave (343 m/s)",sx+r*0.7,gy-r*0.72-10,"#e2e8f0",12,"center",700,"rgba(11,16,32,.7)");}
+  if(T.run&&T.t<1.2)label(ctx,"👀 flash seen!",ox-26,gy-60,"#fff7a0",13,"center",800,"rgba(11,16,32,.75)");
+  if(T.boomed&&T.t<ts+2.2)label(ctx,"💥 BOOM!",ox-20,gy-66,"#fca5a5",18,"center",900,"rgba(11,16,32,.75)");
+  /* distance arrow */
+  const dy=gy+(H-gy)/2;ctx.strokeStyle="#9aa8c7";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(sx,dy);ctx.lineTo(ox-26,dy);ctx.stroke();
+  label(ctx,T.mystery?"distance = ?":T.hidden&&T.run?T.hidden.toFixed(1)+" km":T.d.toFixed(1)+" km",(sx+ox-26)/2,dy,"#e8eefc",13,"center",800,"#14321f");
+  ctx.restore();
+  if(flash>0){ctx.fillStyle=`rgba(255,255,240,${flash*0.45})`;ctx.fillRect(0,0,W,H);}
+}
+LOOPS.add(drawStorm);
+TAB_HOOKS.light=TAB_HOOKS.compare=TAB_HOOKS.practice=stopTone;
+
+/* ================= PRACTICE ================= */
+Practice($("#practice"),"wavelab",lv=>{
+  const pool=[[sFindL,sFindF,period],[medL,thunderQ,lightF],[glassV,glassL,echo,findV]][lv];return pick(pool)();
+  function sFindL(){const f=pick([170,256,343,440,512,686,880,1000]),l=343/f;
+    return{tag:"Sound wavelength",q:`A tuning fork vibrates at <b>${f} Hz</b> in air (speed of sound = 343 m/s). What is the wavelength of the sound?`,answer:l,unit:"m",
+      hint:"Rearrange v = f × λ to get λ = v ÷ f.",steps:[`Write the wave equation: <span class="eq">v = f × λ</span>`,`Rearrange for wavelength: <span class="eq">λ = v ÷ f</span>`,`Substitute: <span class="eq">λ = 343 ÷ ${f} = ${sig(l,4)} m</span>`]};}
+  function sFindF(){const l=pick([0.25,0.5,0.7,1,1.5,2]),f=343/l;
+    return{tag:"Sound frequency",q:`A sound wave in air has a wavelength of <b>${l} m</b>. The speed of sound is 343 m/s. What is its frequency?`,answer:f,unit:"Hz",
+      hint:"f = v ÷ λ",steps:[`<span class="eq">v = f × λ  →  f = v ÷ λ</span>`,`<span class="eq">f = 343 ÷ ${l} = ${sig(f,4)} Hz</span>`]};}
+  function period(){const f=pick([20,50,100,200,250,500,1000]),T=1/f;
+    return{tag:"Period",q:`A sound has a frequency of <b>${f} Hz</b>. What is its period (time for one vibration) in seconds?`,answer:T,unit:"s",
+      hint:"Period is one divided by frequency: T = 1 ÷ f.",steps:[`<span class="eq">T = 1 ÷ f</span>`,`<span class="eq">T = 1 ÷ ${f} = ${sig(T,4)} s</span>`,`That is ${sig(T*1000,4)} milliseconds.`]};}
+  function medL(){const m=pick([["water",1480],["steel",5960],["wood",3960]]),f=pick([200,400,500,800,1000]),l=m[1]/f;
+    return{tag:"Sound in materials",q:`Sound travels through <b>${m[0]}</b> at ${m[1]} m/s. What is the wavelength of a <b>${f} Hz</b> sound in ${m[0]}?`,answer:l,unit:"m",
+      hint:"Use the speed in that material, not the speed in air.",steps:[`<span class="eq">λ = v ÷ f</span>`,`<span class="eq">λ = ${m[1]} ÷ ${f} = ${sig(l,4)} m</span>`]};}
+  function thunderQ(){const t=ri(3,12),d=343*t;
+    return{tag:"Thunder",q:`You see lightning, then hear the thunder <b>${t} seconds</b> later. Sound travels at 343 m/s. How far away is the storm, in metres?`,answer:d,unit:"m",
+      hint:"Light arrives almost instantly, so the delay is the sound’s travel time. distance = speed × time.",steps:[`The flash arrives almost instantly, so the sound took ${t} s.`,`<span class="eq">d = v × t = 343 × ${t} = ${d} m</span>`,`That is about ${sig(d/1000,3)} km.`]};}
+  function lightF(){const nm=pick([400,450,500,550,600,650,700]),f=C/(nm*1e-9);
+    return{tag:"Light frequency",q:`Light with a wavelength of <b>${nm} nm</b> (${nm} × 10⁻⁹ m) travels at 3 × 10⁸ m/s. What is its frequency? <span class="note">(You can type 5e14 or 5×10^14.)</span>`,answer:f,unit:"Hz",show:sciTxt(f,3),
+      hint:"Convert nm to metres first (× 10⁻⁹), then use f = c ÷ λ.",steps:[`Convert: <span class="eq">λ = ${nm} nm = ${nm} × 10⁻⁹ m</span>`,`<span class="eq">f = c ÷ λ = 3 × 10⁸ ÷ (${nm} × 10⁻⁹)</span>`,`<span class="eq">f = ${sci(f,3)} Hz</span>`]};}
+  function glassV(){const m=pick([["water",1.33],["glass",1.5],["diamond",2.42]]),v=C/m[1];
+    return{tag:"Light slowing down",q:`The refractive index of <b>${m[0]}</b> is ${m[1]}. How fast does light travel in ${m[0]}? (c = 3 × 10⁸ m/s)`,answer:v,unit:"m/s",show:sciTxt(v,3),
+      hint:"Speed in the material = c ÷ n.",steps:[`<span class="eq">v = c ÷ n</span>`,`<span class="eq">v = 3 × 10⁸ ÷ ${m[1]} = ${sci(v,3)} m/s</span>`]};}
+  function glassL(){const nm=pick([450,500,600,650]),n=pick([1.33,1.5]),l2=nm/n;
+    return{tag:"Wavelength in glass",q:`Light of wavelength <b>${nm} nm</b> in air enters a material with refractive index <b>${n}</b>. Its frequency stays the same. What is its wavelength inside, in nm?`,answer:l2,unit:"nm",
+      hint:"The speed drops by a factor of n and the frequency is unchanged, so the wavelength also drops by n.",steps:[`Frequency stays the same; speed is divided by n.`,`So the wavelength is divided by n too: <span class="eq">λ₂ = λ ÷ n = ${nm} ÷ ${n} = ${sig(l2,4)} nm</span>`]};}
+  function echo(){const t=pick([1,1.5,2,2.4,3,4]),d=343*t/2;
+    return{tag:"Echo",q:`You shout towards a cliff and hear the echo <b>${t} s</b> later. Sound travels at 343 m/s. How far away is the cliff?`,answer:d,unit:"m",
+      hint:"The sound goes to the cliff AND back, so the distance to the cliff is half the total distance.",steps:[`Total distance travelled: <span class="eq">343 × ${t} = ${sig(343*t,5)} m</span>`,`The sound went there and back, so halve it: <span class="eq">d = ${sig(343*t,5)} ÷ 2 = ${sig(d,4)} m</span>`]};}
+  function findV(){const f=pick([50,120,256,400,600]),l=pick([0.6,1.2,2.5,5,6.6]),v=f*l;
+    return{tag:"Wave speed",q:`A wave has a frequency of <b>${f} Hz</b> and a wavelength of <b>${l} m</b>. What is its speed?`,answer:v,unit:"m/s",
+      hint:"v = f × λ",steps:[`<span class="eq">v = f × λ = ${f} × ${l} = ${sig(v,4)} m/s</span>`]};}
+});
+
+})();
+</script>
+</body>
+</html>

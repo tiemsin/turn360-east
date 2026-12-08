@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="See a² + b² = c² come alive: pour squares, watch a sliding proof and solve real-life problems.">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brinkley-EAST">
+<meta property="og:title" content="Pythagoras Lab — Brinkley-EAST">
+<meta property="og:description" content="See a² + b² = c² come alive: pour squares, watch a sliding proof and solve real-life problems.">
+<meta property="og:url" content="https://jlt67x.com/com3Pythagoras_Lab.html">
+<meta property="og:image" content="https://jlt67x.com/com3Pythagoras_Lab.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Brinkley-EAST educational resource -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Pythagoras Lab — Free Interactive Math Tool | Brinkley-EAST</title>
+<meta name="theme-color" content="#0b0d12">
+<style>
+:root{--bg:#0b0d12;--panel:#161a22;--panel2:#1c212b;--line:#2b303b;--text:#eef1f6;--muted:#9aa3b2;--gold:#e8c26a;--gold-hi:#f7e7b4;--gold-lo:#a9802f;--steel:#a9b3c2;--copper:#e0763a;
+--metal-gold:linear-gradient(135deg,#f7e7b4 0%,#d9b45a 45%,#a9802f 100%);--metal-steel:linear-gradient(135deg,#f1f4f9 0%,#aeb8c7 48%,#6f7a8b 100%);
+--ball-gold:radial-gradient(circle at 35% 30%,#fff6d6 0%,#e8c26a 38%,#8a6420 100%);--ball-steel:radial-gradient(circle at 35% 30%,#ffffff 0%,#b8c1ce 40%,#4a5466 100%);--ball-copper:radial-gradient(circle at 35% 30%,#ffd9c2 0%,#e0763a 42%,#6e2a0e 100%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;overflow:hidden;color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(700px 400px at 85% -10%,rgba(169,179,194,.14),transparent 60%),radial-gradient(600px 380px at -10% 110%,rgba(232,194,106,.10),transparent 60%),#0b0d12;
+user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.bar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:7px 12px;background:rgba(22,26,34,.92);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--steel),transparent);opacity:.5}
+.bar h1{margin:0;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.status{flex:1 1 150px;text-align:center;font-weight:600;color:var(--gold-hi);font-size:14px;min-height:20px}
+.scores{font-size:12px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.scores b{color:var(--text)}
+.ctrls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn,.sel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2}
+.sel{padding-right:12px}
+.btn:hover,.sel:hover{border-color:var(--gold)}
+.btn.gold{background:var(--metal-gold);color:#141109;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:10px;container-type:size}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(4,6,10,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:20;animation:fade .25s ease}
+.overlay[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.ov-card{background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.45);border-radius:18px;padding:22px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);max-width:86vw;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.ov-card h2{margin:0 0 6px;font-size:26px;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov-card p{margin:0 0 16px;color:var(--muted)}
+.ov-card .btn{margin:3px}
+@media (max-width:480px){.bar h1{display:none}.status{order:-1;flex-basis:100%}}
+.tool{display:flex;gap:12px;width:100%;height:100%;min-height:0;min-width:0}
+.view{flex:1;min-width:0;min-height:0;position:relative;border-radius:14px;overflow:hidden;border:3px solid #a9802f;box-shadow:0 0 0 2px #3a2c10,0 14px 34px rgba(0,0,0,.55);background:#0f131b}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.pane{position:absolute;inset:0;overflow:auto;padding:18px;background:linear-gradient(180deg,#151a24,#0f131b)}
+.pane[hidden]{display:none}
+.side{width:300px;flex:none;overflow:auto;background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.3);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+@container (orientation:portrait){.tool{flex-direction:column}.side{width:auto;height:42%}}
+@container (max-width:600px){.tool{flex-direction:column;gap:8px}.side{width:auto;height:44%;padding:10px}}
+@container (max-width:760px) and (orientation:landscape){.side{width:236px;padding:10px}}
+.side h3{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.ctl{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#cfd6df}
+.ctl span{display:flex;justify-content:space-between;gap:8px}.ctl b{color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.ctl input[type=range]{width:100%;accent-color:#e8c26a}
+.ctl select{background:#10131a;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px;font:inherit}
+.tg{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#cfd6df;cursor:pointer}
+.tg input{accent-color:#e8c26a;width:16px;height:16px;margin:0}
+.ro{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;font-size:13px;background:#10131a;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0}
+.ro dt{color:var(--muted)}.ro dd{margin:0;text-align:right;color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}
+.explain{font-size:13.5px;line-height:1.5;color:#cfd6df;background:rgba(232,194,106,.07);border:1px solid rgba(232,194,106,.22);border-radius:10px;padding:10px 12px}
+.explain b{color:var(--gold-hi)}.explain p{margin:0 0 6px}.explain p:last-child{margin:0}
+.formula{font:600 14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#f7e7b4;text-align:center;padding:8px;background:#10131a;border:1px solid var(--line);border-radius:8px}
+.btnrow{display:flex;flex-wrap:wrap;gap:6px}
+.seg{display:flex;flex-wrap:wrap;gap:3px;background:#10131a;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--muted);font:600 13px system-ui,sans-serif;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--metal-gold);color:#141109}
+.qz{max-width:680px;margin:0 auto}
+.qz .qp{color:var(--muted);font-size:13px;margin-bottom:6px;display:flex;justify-content:space-between}
+.qz h2{font-size:clamp(17px,2.6cqw,22px);margin:0 0 16px;line-height:1.35;color:var(--text)}
+.qz .opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#1c212b;color:var(--text);font:500 15px system-ui,sans-serif;cursor:pointer}
+.qz .opt:hover:not(:disabled){border-color:var(--gold)}
+.qz .opt:disabled{cursor:default}
+.qz .opt.ok{background:rgba(127,209,155,.16);border-color:#7fd19b}
+.qz .opt.no{background:rgba(224,118,58,.16);border-color:#e0763a}
+.qz .why{margin-top:12px}
+.qz .next{margin-top:14px}
+.qz input.ans{width:140px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#10131a;color:var(--text);font:600 16px system-ui;margin-right:6px}
+.qz .unit{color:var(--muted);margin-right:10px}
+.qz .ansrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.qz .ansrow label{min-width:90px;color:#cfd6df;font-size:14px}
+.badge-ok{color:#7fd19b;font-weight:700}.badge-no{color:#ff9a7a;font-weight:700}
+/* animations */
+@keyframes slideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes popIn{0%{transform:scale(.85);opacity:0}70%{transform:scale(1.04);opacity:1}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes bounce{30%{transform:translateY(-10px) scale(1.04)}60%{transform:translateY(2px)}100%{transform:none}}
+@keyframes glowOk{0%{box-shadow:0 0 0 0 rgba(127,209,155,.7)}100%{box-shadow:0 0 0 14px rgba(127,209,155,0)}}
+.qz>*{animation:slideIn .35s ease both}
+.qz .opt{animation:slideIn .35s ease both}
+.qz .opt:nth-of-type(1){animation-delay:.05s}.qz .opt:nth-of-type(2){animation-delay:.1s}.qz .opt:nth-of-type(3){animation-delay:.15s}.qz .opt:nth-of-type(4){animation-delay:.2s}
+.qz .opt.ok{animation:glowOk .7s ease}
+.qz .opt.no{animation:shake .4s ease}
+.qz .why .explain{animation:popIn .35s ease both}
+.side>div:not([hidden]){animation:slideIn .3s ease both}
+@media (prefers-reduced-motion:reduce){.qz>*,.qz .opt,.qz .why .explain,.side>div{animation:none!important}}
+
+.formula{text-align:left;line-height:1.65}
+.bigeq{font:800 clamp(17px,2.4cqw,22px) ui-monospace,Menlo,monospace;text-align:center;padding:10px;background:#10131a;border:1px solid var(--line);border-radius:10px}
+.bigeq .a{color:#ff9a5c}.bigeq .b{color:#8fb0ff}.bigeq .c{color:#7fd19b}
+.qz svg{display:block;margin:4px auto 12px;max-width:100%}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7b4"/><stop offset=".5" stop-color="#d9b45a"/><stop offset="1" stop-color="#a9802f"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4f9"/><stop offset=".5" stop-color="#aeb8c7"/><stop offset="1" stop-color="#6f7a8b"/></linearGradient>
+</defs></svg>
+<header class="bar">
+  <h1>Pythagoras Lab</h1>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="scores" id="scores"></div>
+  <div class="ctrls"><div class="seg" role="tablist"><button data-mode="sq" aria-pressed="true">🟦 Squares</button><button data-mode="proof" aria-pressed="false">🧩 See the proof</button><button data-mode="find" aria-pressed="false">🔍 Find a side</button><button data-mode="prac" aria-pressed="false">✏️ Practice</button></div><button class="btn gold" id="newBtn" type="button">↺ Reset</button></div>
+</header>
+<main class="stage" id="stage">
+<div class="tool">
+  <div class="view"><canvas id="cv" aria-label="Pythagoras diagram"></canvas><div class="pane" id="pane" hidden></div></div>
+  <aside class="side">
+    <div data-side="sq">
+      <h3>a² + b² = c²</h3>
+      <div class="bigeq" id="sqEq"></div>
+      <div class="btnrow"><button class="btn gold" id="pourBtn" type="button">💧 Pour a² and b² into c²</button></div>
+      <div class="btnrow"><button class="btn" data-pre="3,4">3-4-5</button><button class="btn" data-pre="6,8">6-8-10</button><button class="btn" data-pre="5,12">5-12-13</button><button class="btn" data-pre="8,6">8-6-10</button></div>
+      <label class="tg"><input type="checkbox" id="tWhole" checked> Whole numbers only</label>
+      <div class="explain"><p>In a <b>right triangle</b>, the longest side (opposite the right angle) is the <b>hypotenuse c</b>. The two shorter sides are the <b>legs a and b</b>.</p><p>Build a square on every side. The two small squares <b>exactly fill</b> the big one: <b>a² + b² = c²</b>.</p><p><b>Drag the corners</b> to change a and b, then press 💧 Pour.</p></div>
+    </div>
+    <div data-side="proof">
+      <h3>Proof by rearranging</h3>
+      <label class="ctl"><span>Leg a <b id="vpa">3</b></span><input type="range" id="pa" min="1" max="6" step="0.5" value="3"></label>
+      <label class="ctl"><span>Leg b <b id="vpb">4</b></span><input type="range" id="pb" min="1" max="6" step="0.5" value="4"></label>
+      <div class="btnrow"><button class="btn gold" id="proofBtn" type="button">⏸ Pause</button></div>
+      <div class="explain"><p>Both big squares have side <b>a + b</b>, and both contain the <b>same 4 triangles</b>.</p><p><b>Left picture:</b> the space left over is one square, <b>c²</b>.<br><b>Moved:</b> the space left over is two squares, <b>a² + b²</b>.</p><p>Same big square − same triangles ⇒ <b>c² = a² + b²</b>. ✔</p></div>
+    </div>
+    <div data-side="find">
+      <h3>Find the missing side</h3>
+      <label class="ctl"><span>Situation</span><select id="scn"><option value="plain">Right triangle</option><option value="ladder">🪜 Ladder against a wall</option><option value="tv">📺 TV screen size</option><option value="park">🌳 Shortcut across a park</option><option value="ramp">♿ Wheelchair ramp</option></select></label>
+      <label class="ctl"><span>Unknown</span><select id="unk"><option value="c">Longest side (hypotenuse)</option><option value="b">A shorter side (leg)</option></select></label>
+      <div id="findSl"></div>
+      <div class="formula" id="findWork"></div>
+      <div class="explain" id="findTip"></div>
+    </div>
+    <div data-side="prac">
+      <h3>Practice</h3>
+      <div class="explain"><p>Hypotenuses, missing legs, real-life problems, distances and “is it a right triangle?”. Give answers to <b>1 decimal place</b>.</p><p>Stuck? Use <b>💡 Hint</b> or <b>📘 Show solution</b>.</p></div>
+      <dl class="ro"><dt>Question</dt><dd id="pQ">1 / 8</dd><dt>Score</dt><dd id="pS">0</dd><dt>Best round</dt><dd id="pB">—</dd></dl>
+    </div>
+  </aside>
+</div>
+</main>
+<div class="overlay" id="overlay" hidden><div class="ov-card"><h2 id="ov-title"></h2><p id="ov-text"></p><button class="btn gold" id="ov-btn" type="button">OK</button><button class="btn" id="ov-close" type="button">View board</button></div></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+function setStatus(t){$('#status').textContent=t}
+function showResult(t,x){$('#ov-title').textContent=t;$('#ov-text').textContent=x;$('#overlay').hidden=false}
+function hideResult(){$('#overlay').hidden=true}
+const store={get(k,d){try{const v=localStorage.getItem('teamsin_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teamsin_'+k,JSON.stringify(v))}catch(e){}}};
+function bindDiff(key,def){const el=document.getElementById('diff');if(!el)return{value:def};el.value=store.get(key+'_diff',def);if(!el.value)el.value=def;el.onchange=()=>{store.set(key+'_diff',el.value);el.blur()};return el}
+function winsLine(s){return `You <b>${s.w}</b> · CPU <b>${s.l}</b>`+(s.d!=null?` · Draw <b>${s.d}</b>`:'')}
+$('#ov-btn').onclick=()=>{hideResult();newGame()};
+$('#ov-close').onclick=hideResult;
+$('#newBtn').onclick=()=>{hideResult();newGame()};
+/* ---- shared teaching-tool helpers ---- */
+function makeView(id,onFit){const cv=document.getElementById(id),ctx=cv.getContext('2d');const o={cv,ctx,W:1,H:1};
+  function fit(){const r=cv.getBoundingClientRect();if(!r.width||!r.height)return;const d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);o.W=r.width;o.H=r.height;ctx.setTransform(d,0,0,d,0,0);if(onFit)try{onFit()}catch(e){}}
+  if(window.ResizeObserver)new ResizeObserver(fit).observe(cv);else window.addEventListener('resize',fit);fit();
+  o.pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};o.fit=fit;return o}
+function arrowLine(ctx,x1,y1,x2,y2,col,w,head){const a=Math.atan2(y2-y1,x2-x1),L=Math.hypot(x2-x1,y2-y1),h=Math.min(head||12,L*.45);ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=w||3;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-Math.cos(a)*h*.6,y2-Math.sin(a)*h*.6);ctx.stroke();if(L<2)return;ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-Math.cos(a-.42)*h,y2-Math.sin(a-.42)*h);ctx.lineTo(x2-Math.cos(a+.42)*h,y2-Math.sin(a+.42)*h);ctx.closePath();ctx.fill()}
+function chevron(ctx,x,y,a,s,col){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(s,0);ctx.lineTo(-s*.7,-s*.7);ctx.lineTo(-s*.3,0);ctx.lineTo(-s*.7,s*.7);ctx.closePath();ctx.fill();ctx.restore()}
+function setModes(onChange){const btns=[...document.querySelectorAll('[data-mode]')];btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));b.blur();onChange(b.dataset.mode)}))}
+function showSide(mode){document.querySelectorAll('[data-side]').forEach(el=>{el.hidden=!el.dataset.side.split(' ').includes(mode)})}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* Multiple-choice quiz. bank: [{q, a:[correct, ...wrong], why}] */
+function runQuiz(pane,bank,n,key,title){const qs=shuffle(bank).slice(0,Math.min(n,bank.length));let i=0,right=0;
+  function show(){if(i>=qs.length)return done();const q=qs[i],opts=shuffle(q.a.map((t,k)=>({t,ok:k===0})));
+    pane.innerHTML=`<div class="qz"><div class="qp"><span>${escH(title)} · Question ${i+1} of ${qs.length}</span><span>Score ${right}</span></div><h2>${escH(q.q)}</h2>`+
+      opts.map((o,k)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+k)}. ${escH(o.t)}</button>`).join('')+`<div class="why"></div></div>`;
+    pane.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.k];pane.querySelectorAll('.opt').forEach((x,k)=>{x.disabled=true;if(opts[k].ok)x.classList.add('ok')});
+      if(o.ok)right++;else b.classList.add('no');
+      pane.querySelector('.why').innerHTML=`<div class="explain"><p><span class="${o.ok?'badge-ok':'badge-no'}">${o.ok?'✓ Correct!':'✗ Not quite.'}</span> ${escH(q.why)}</p></div><button class="btn gold next">${i+1<qs.length?'Next question →':'See my score'}</button>`;
+      pane.querySelector('.next').onclick=()=>{i++;show()};pane.querySelector('.next').focus()});pane.scrollTop=0}
+  function done(){const pct=Math.round(right/qs.length*100),b=store.get(key,0);if(pct>b)store.set(key,pct);
+    pane.innerHTML=`<div class="qz"><h2>Quiz complete!</h2><div class="explain"><p>You scored <b>${right} / ${qs.length}</b> (${pct}%). Best: <b>${Math.max(pct,b)}%</b>.</p><p>${pct===100?'Perfect — outstanding work! 🏆':pct>=70?'Great job! Review any you missed and try again.':'Keep practising — use the labs, then try again.'}</p></div><button class="btn gold next" id="again">Try another quiz</button></div>`;
+    pane.querySelector('#again').onclick=()=>runQuiz(pane,bank,n,key,title);
+    showResult(pct===100?'Perfect score! 🏆':'Quiz complete',`${right} out of ${qs.length} correct (${pct}%).`)}
+  show()}
+$('#ov-btn').onclick=hideResult;$('#ov-close').style.display='none';
+document.head.insertAdjacentHTML('beforeend','<style>.side>div{display:flex;flex-direction:column;gap:12px}.side>div[hidden]{display:none}</style>');
+function rrect(ctx,x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h)}
+/* Generated practice rounds. makeSet() -> [{q|qh, svg, ans:[[label,value,unit,tol]], hint, sol} or {mcq:true, q, opts:[{t,ok}], hint, sol}] */
+function runPractice(pane,makeSet,key,ids,doneMsg){let pq=makeSet(),pI=0,pScore=0,pBest=store.get(key,null);const N=()=>pq.length;
+  const upd=()=>{if(ids.q)$(ids.q).textContent=Math.min(pI+1,N())+' / '+N();if(ids.s)$(ids.s).textContent=pScore;if(ids.b)$(ids.b).textContent=pBest==null?'—':pBest+' / '+N()};
+  function render(){upd();
+    if(pI>=N()){if(pBest==null||pScore>pBest){pBest=pScore;store.set(key,pBest)}upd();pane.innerHTML=`<div class="qz"><h2>Round complete — ${pScore} / ${N()}</h2><div class="explain"><p>${pScore===N()?'Perfect! 🏆':pScore>=N()*.75?'Great work!':(doneMsg||'Keep practising — explore the other tabs, then try again.')}</p></div><button class="btn gold next" id="again">New round</button></div>`;pane.querySelector('#again').onclick=()=>{pq=makeSet();pI=0;pScore=0;render()};showResult(pScore===N()?'Perfect round! 🏆':'Round complete',`${pScore} of ${N()} correct.`);return}
+    const q=pq[pI];let body=`<div class="qz"><div class="qp"><span>Question ${pI+1} of ${N()}</span><span>Score ${pScore}</span></div><h2>${q.qh||escH(q.q)}</h2>${q.svg||''}`;
+    if(q.mcq)body+=q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${String.fromCharCode(65+i)}. ${o.h||escH(o.t)}</button>`).join('')+`<div class="btnrow" style="margin-top:8px"><button class="btn" id="hint">💡 Hint</button></div>`;
+    else body+=q.ans.map((a,i)=>`<div class="ansrow"><label for="a${i}">${a[0]}</label><input class="ans" id="a${i}" inputmode="decimal" autocomplete="off"><span class="unit">${a[2]||''}</span></div>`).join('')+`<div class="btnrow" style="margin-top:8px"><button class="btn gold" id="chk">Check</button><button class="btn" id="hint">💡 Hint</button><button class="btn" id="solb">📘 Show solution</button></div>`;
+    pane.innerHTML=body+`<div class="why"></div></div>`;pane.scrollTop=0;const why=pane.querySelector('.why');
+    const finish=ok=>{if(ok)pScore++;upd();why.innerHTML=`<div class="explain"><p><span class="${ok?'badge-ok':'badge-no'}">${ok?'✓ Correct!':'✗ Not quite.'}</span></p><p>${q.sol}</p></div><button class="btn gold next">${pI+1<N()?'Next question →':'See my score'}</button>`;why.querySelector('.next').onclick=()=>{pI++;render()};pane.querySelectorAll('input,#chk,#hint,#solb,.opt').forEach(x=>x.disabled=true);why.querySelector('.next').focus()};
+    pane.querySelector('#hint').onclick=()=>{why.innerHTML=`<div class="explain"><p>💡 ${q.hint}</p></div>`};
+    if(q.mcq)pane.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=q.opts[+b.dataset.i];pane.querySelectorAll('.opt').forEach((x,i)=>{if(q.opts[i].ok)x.classList.add('ok')});if(!o.ok)b.classList.add('no');finish(o.ok)});
+    else{const check=()=>{let all=true;q.ans.forEach((a,i)=>{const el=pane.querySelector('#a'+i),v=parseFloat(String(el.value).replace(',','.').replace('−','-'));const tol=a[3]!=null?a[3]:Math.max(0.15,Math.abs(a[1])*0.01);const ok=isFinite(v)&&Math.abs(v-a[1])<=tol;el.style.borderColor=ok?'#7fd19b':'#e0763a';if(!ok)all=false});finish(all)};
+      pane.querySelector('#chk').onclick=check;pane.querySelectorAll('.ans').forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter')check()}));pane.querySelector('#solb').onclick=()=>finish(false);setTimeout(()=>{const f=pane.querySelector('#a0');if(f)f.focus({preventScroll:true})},50)}}
+  render()}
+const pickR=a=>a[Math.floor(Math.random()*a.length)],rndI=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function makeLoopT(fn){let on=false,last=0;function f(t){if(!on)return;const dt=Math.min(.05,(t-(last||t))/1000);last=t;fn(dt);requestAnimationFrame(f)}return{start(){if(!on){on=true;last=0;requestAnimationFrame(f)}},stop(){on=false},get on(){return on}}}
+
+const V=makeView('cv',()=>draw(0)),ctx=V.ctx,pane=$('#pane'),cv=V.cv;
+let mode='sq',T=0;
+const AC='#ff9a5c',BC='#8fb0ff',CC='#7fd19b',GOLD='#e8c26a';
+const nf=x=>String(+(+x).toFixed(2)),f1=x=>(+x).toFixed(1);
+/* view fitting (world y up) */
+let VW={s:1,ox:0,oy:0};
+function fitBox(x0,y0,x1,y1,pad,top){const W=V.W,H=V.H,p=pad||30,t=top||0,s=Math.min((W-2*p)/(x1-x0),(H-2*p-t)/(y1-y0));VW={s,ox:W/2-(x0+x1)/2*s,oy:t+(H-t)/2+(y0+y1)/2*s}}
+const P=(x,y)=>[VW.ox+x*VW.s,VW.oy-y*VW.s],Wd=(px,py)=>[(px-VW.ox)/VW.s,(VW.oy-py)/VW.s];
+function poly(pts,fill,stroke,w){ctx.beginPath();pts.forEach((p,i)=>{const[x,y]=P(p[0],p[1]);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w||2;ctx.stroke()}}
+function label(x,y,t,col,size){const[p,q]=P(x,y);ctx.font=`800 ${size||15}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';const w=ctx.measureText(t).width+14,h=(size||15)+10;ctx.fillStyle='rgba(16,20,28,.86)';rrect(ctx,p-w/2,q-h/2,w,h,h/2);ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=1.3;ctx.stroke();ctx.fillStyle=col;ctx.fillText(t,p,q+.5)}
+function rightMark(c,u,v,sz){const a=[c[0]+u[0]*sz,c[1]+u[1]*sz],b=[a[0]+v[0]*sz,a[1]+v[1]*sz],d=[c[0]+v[0]*sz,c[1]+v[1]*sz];ctx.beginPath();[a,b,d].forEach((p,i)=>{const[x,y]=P(...p);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.strokeStyle='#eef1f6';ctx.lineWidth=1.6;ctx.stroke()}
+function bg(){ctx.fillStyle='#10141c';ctx.fillRect(0,0,V.W,V.H)}
+/* ---------- squares ---------- */
+let A=3,B=4,pour=-1,drag=null;
+function polyArea(p){let s=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];s+=a[0]*b[1]-a[1]*b[0]}return Math.abs(s)/2}
+function clipBelow(p,L){const o=[];for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],ia=a[1]<=L,ib=b[1]<=L;if(ia)o.push(a);if(ia!==ib){const t=(L-a[1])/(b[1]-a[1]);o.push([a[0]+(b[0]-a[0])*t,L])}}return o}
+function waterIn(pts,frac,col){if(frac<=0)return;const ys=pts.map(p=>p[1]),lo=Math.min(...ys),hi=Math.max(...ys),tot=polyArea(pts);let L=lo,H=hi;if(frac>=.999)L=H=hi;else for(let i=0;i<30;i++){const m=(L+H)/2;polyArea(clipBelow(pts,m))<frac*tot?L=m:H=m}
+  const w=clipBelow(pts,(L+H)/2+(frac<.999&&frac>.001?Math.sin(T*5)*.04:0));if(w.length<3)return;poly(w,col)}
+function gridIn(x0,y0,n,dir){ctx.strokeStyle='rgba(255,255,255,.16)';ctx.lineWidth=1;for(let i=1;i<n;i++){let[p,q]=P(x0+i,y0),[r,s]=P(x0+i,y0+dir*n);ctx.beginPath();ctx.moveTo(p,q);ctx.lineTo(r,s);ctx.stroke();[p,q]=P(x0,y0+dir*i);[r,s]=P(x0+n,y0+dir*i);ctx.beginPath();ctx.moveTo(p,q);ctx.lineTo(r,s);ctx.stroke()}}
+function drawSq(dt){bg();const a=A,b=B,c=Math.hypot(a,b);fitBox(-b-.6,-a-.6,a+b+.6,a+b+.6,24,10);
+  const C0=[0,0],Ap=[0,b],Bp=[a,0];const sqA=[[0,0],[a,0],[a,-a],[0,-a]],sqB=[[0,0],[0,b],[-b,b],[-b,0]],sqC=[Ap,Bp,[a+b,a],[b,a+b]];
+  if(pour>=0)pour+=dt;const tot=a*a+b*b,poured=pour<0?0:Math.min(tot,Math.max(0,(pour-.3)/3)*tot);
+  poly(sqA,'rgba(255,154,92,.14)',AC,2.5);poly(sqB,'rgba(143,176,255,.14)',BC,2.5);poly(sqC,'rgba(127,209,155,.10)',CC,2.5);
+  const WA=pour<0?1:Math.max(0,a*a-poured)/(a*a),WB=pour<0?1:Math.max(0,b*b-Math.max(0,poured-a*a))/(b*b),WC=poured/tot;
+  // screen-space water (so it falls "down" on screen)
+  const scr=pts=>pts.map(p=>P(p[0],p[1])),fillScr=(pts,frac,col)=>{const s=scr(pts).map(([x,y])=>[x,-y]);const ys=s.map(p=>p[1]),lo=Math.min(...ys),hi=Math.max(...ys),tot2=polyArea(s);if(frac<=0)return;let L=lo,H=hi;for(let i=0;i<30;i++){const m=(L+H)/2;polyArea(clipBelow(s,m))<frac*tot2?L=m:H=m}
+    const lv=frac>=.999?hi:(L+H)/2;const w=clipBelow(s,lv);if(w.length<3)return;ctx.beginPath();w.forEach(([x,y],i)=>i?ctx.lineTo(x,-y):ctx.moveTo(x,-y));ctx.closePath();ctx.fillStyle=col;ctx.fill()};
+  fillScr(sqA,WA,'rgba(255,154,92,.55)');fillScr(sqB,WB,'rgba(143,176,255,.55)');if(WC>0){const g=ctx.createLinearGradient(0,0,0,V.H);g.addColorStop(0,'rgba(143,176,255,.6)');g.addColorStop(1,'rgba(255,154,92,.6)');fillScr(sqC,WC,poured<=a*a?'rgba(255,154,92,.55)':g)}
+  if(pour>=0&&poured>0&&poured<tot){const from=poured<a*a?[a/2,-a/2]:[-b/2,b/2],to=[(a+b)/2,(a+b)/2];const[x1,y1]=P(...from),[x2,y2]=P(...to);ctx.strokeStyle=poured<a*a?'rgba(255,154,92,.7)':'rgba(143,176,255,.7)';ctx.lineWidth=5;ctx.setLineDash([2,10]);ctx.lineDashOffset=-T*60;ctx.beginPath();ctx.moveTo(x1,y1);ctx.quadraticCurveTo((x1+x2)/2,Math.min(y1,y2)-60,x2,y2);ctx.stroke();ctx.setLineDash([]);ctx.lineDashOffset=0}
+  if(Number.isInteger(a))gridIn(0,0,a,-1);if(Number.isInteger(b)){ctx.save();gridIn(-b,0,b,1);ctx.restore()}
+  if(Number.isInteger(c+1e-9)&&Math.abs(c-Math.round(c))<1e-9){const n=Math.round(c),u=[a/c,-b/c],v=[b/c,a/c];ctx.strokeStyle='rgba(255,255,255,.14)';ctx.lineWidth=1;for(let i=1;i<n;i++){let s1=P(Ap[0]+u[0]*i,Ap[1]+u[1]*i),e1=P(Ap[0]+u[0]*i+v[0]*c,Ap[1]+u[1]*i+v[1]*c);ctx.beginPath();ctx.moveTo(...s1);ctx.lineTo(...e1);ctx.stroke();s1=P(Ap[0]+v[0]*i,Ap[1]+v[1]*i);e1=P(Ap[0]+v[0]*i+u[0]*c,Ap[1]+v[1]*i+u[1]*c);ctx.beginPath();ctx.moveTo(...s1);ctx.lineTo(...e1);ctx.stroke()}}
+  poly([C0,Bp,Ap],'rgba(232,194,106,.9)','#fff3c8',2.5);rightMark(C0,[1,0],[0,1],Math.min(.5,a/4,b/4));
+  label(a/2,-a/2,`a² = ${nf(a*a)}`,AC);label(-b/2,b/2,`b² = ${nf(b*b)}`,BC);label((a+b)/2,(a+b)/2,`c² = ${nf(c*c)}`,CC);
+  label(a/2,.0,'a = '+nf(a),AC,13);label(0,b/2,'b = '+nf(b),BC,13);label(a/2+.25,b/2+.25,'c = '+(Number.isInteger(+nf(c))?nf(c):c.toFixed(2)),CC,13);
+  [[a,0,'B'],[0,b,'A']].forEach(([x,y,n])=>{const[p,q]=P(x,y);const r=(drag===n?11:8)+Math.sin(T*4)*1.5;ctx.fillStyle='#10141c';ctx.strokeStyle='#fff3c8';ctx.lineWidth=3;ctx.beginPath();ctx.arc(p,q,r,0,7);ctx.fill();ctx.stroke()});
+  if(pour>=0&&poured>=tot){ctx.fillStyle='#7fd19b';ctx.font='800 16px system-ui';ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(`Exactly full!  ${nf(a*a)} + ${nf(b*b)} = ${nf(c*c)}`,12,10)}
+  $('#sqEq').innerHTML=`<span class="a">${nf(a)}²</span> + <span class="b">${nf(b)}²</span> = <span class="c">c²</span><br><span class="a">${nf(a*a)}</span> + <span class="b">${nf(b*b)}</span> = <span class="c">${nf(c*c)}</span><br>c = √${nf(c*c)} = <span class="c">${Number.isInteger(+nf(c))?nf(c):c.toFixed(2)}</span>`}
+$('#pourBtn').onclick=()=>{pour=0;setStatus('Pouring… watch the two small squares fill the big one')};
+document.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{[A,B]=b.dataset.pre.split(',').map(Number);pour=-1;setStatus(`a = ${A}, b = ${B}: a Pythagorean triple!`)});
+cv.addEventListener('pointerdown',e=>{if(mode!=='sq')return;const p=V.pos(e),near=(x,y)=>{const[q,r]=P(x,y);return Math.hypot(q-p.x,r-p.y)<26};if(near(A,0))drag='B';else if(near(0,B))drag='A';else return;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const p=V.pos(e),[x,y]=Wd(p.x,p.y),st=$('#tWhole').checked?1:.5,cl=v=>Math.max(1,Math.min(12,Math.round(v/st)*st));if(drag==='B')A=cl(x);else B=cl(y);pour=-1});
+const endD=()=>drag=null;cv.addEventListener('pointerup',endD);cv.addEventListener('pointercancel',endD);
+/* ---------- proof ---------- */
+let pT=0,pPlay=true;
+function triPose(a,b){const s=a+b;const C1=[[[0,0],[a,0],[0,b]],[[s,0],[s,a],[a,0]],[[s,s],[b,s],[s,a]],[[0,s],[0,b],[b,s]]],C2=[[[0,a],[a,a],[0,s]],[[s,0],[s,a],[a,0]],[[a,a],[a,0],[s,a]],[[a,s],[0,s],[a,a]]];return{C1,C2,s}}
+function lerpTri(t1,t2,f){const ang=t=>Math.atan2(t[1][1]-t[0][1],t[1][0]-t[0][0]);let d=ang(t2)-ang(t1);while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;const th=d*f,R=[t1[0][0]+(t2[0][0]-t1[0][0])*f,t1[0][1]+(t2[0][1]-t1[0][1])*f];
+  return t1.map(p=>{const vx=p[0]-t1[0][0],vy=p[1]-t1[0][1];return[R[0]+vx*Math.cos(th)-vy*Math.sin(th),R[1]+vx*Math.sin(th)+vy*Math.cos(th)]})}
+function drawProof(dt){bg();const a=+$('#pa').value,b=+$('#pb').value,{C1,C2,s}=triPose(a,b);fitBox(-.3,-.3,s+.3,s+.3,30,34);if(pPlay)pT+=dt;
+  const cyc=9,t=pT%cyc;let g=t<2?0:t<4.5?(t-2)/2.5:t<6.5?1:t<9?1-(t-6.5)/2.5:0;
+  poly([[0,0],[s,0],[s,s],[0,s]],'#0c0f16','#e8c26a',3);
+  const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x),cols=['#e8c26a','#d9b45a','#c9a14a','#f0cf80'];
+  const fr=[0,1,2,3].map(i=>ease(Math.min(1,Math.max(0,g*1.6-i*.2))));
+  const settled=fr.every(f=>f===1),start=fr.every(f=>f===0);
+  if(start){const q=[[a,0],[s,a],[b,s],[0,b]];poly(q,'rgba(127,209,155,.30)',CC,2.5);label(s/2,s/2,'c²',CC,20)}
+  if(settled){poly([[0,0],[a,0],[a,a],[0,a]],'rgba(255,154,92,.30)',AC,2.5);poly([[a,a],[s,a],[s,s],[a,s]],'rgba(143,176,255,.30)',BC,2.5);label(a/2,a/2,'a²',AC,18);label(a+b/2,a+b/2,'b²',BC,18)}
+  C1.forEach((t1,i)=>{const tr=lerpTri(t1,C2[i],fr[i]);poly(tr,cols[i],'#3a2c10',2);const m=[(tr[0][0]+tr[1][0]+tr[2][0])/3,(tr[0][1]+tr[1][1]+tr[2][1])/3];const[p,q]=P(...m);ctx.fillStyle='#3a2c10';ctx.font='800 13px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(i+1,p,q)});
+  // side labels on big square
+  const lab=(x,y,t,c)=>{const[p,q]=P(x,y);ctx.fillStyle=c;ctx.font='800 14px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,p,q)};
+  lab(a/2,-.3,'a',AC);lab(a+b/2,-.3,'b',BC);
+  ctx.fillStyle='#f7e7b4';ctx.font='800 15px system-ui';ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(start?'Big square of side a + b: 4 triangles + c²':settled?'Same big square: 4 triangles + a² + b²  ⇒  a² + b² = c²':'Sliding the same 4 triangles…',V.W/2,8)}
+$('#proofBtn').onclick=()=>{pPlay=!pPlay;$('#proofBtn').textContent=pPlay?'⏸ Pause':'▶ Play'};
+['pa','pb'].forEach(id=>$('#'+id).oninput=()=>{$('#v'+id).textContent=$('#'+id).value});
+/* ---------- find a side ---------- */
+const SC={plain:{a:'a',b:'b',c:'c',u:'cm',tip:'Square the two shorter sides, add, then square-root. To find a shorter side, <b>subtract</b> instead: b² = c² − a².'},
+ ladder:{a:'distance from the wall',b:'height up the wall',c:'ladder length',u:'m',tip:'The wall, the ground and the ladder make a right triangle — the ladder is always the hypotenuse.'},
+ tv:{a:'screen width',b:'screen height',c:'diagonal (TV size)',u:'in',tip:'TV sizes are measured <b>corner to corner</b> — the diagonal is the hypotenuse of the width and the height.'},
+ park:{a:'park length',b:'park width',c:'diagonal shortcut',u:'m',tip:'Walking along two edges covers a + b. The diagonal shortcut is c — always shorter!'},
+ ramp:{a:'horizontal run',b:'rise (height)',c:'ramp length',u:'m',tip:'The ramp surface is the hypotenuse; the rise and the run are the legs.'}};
+let F={a:6,b:8,c:10},fT=0;
+function buildFind(){const s=SC[$('#scn').value],unk=$('#unk').value,u=s.u;const rows=unk==='c'?[['a',s.a],['b',s.b]]:[['a',s.a],['c',s.c]];
+  $('#findSl').innerHTML=rows.map(([k,n])=>`<label class="ctl"><span>${n} (${k}) <b id="fv${k}">${nf(F[k])} ${u}</b></span><input type="range" data-k="${k}" min="1" max="${k==='c'?24:20}" step="0.5" value="${F[k]}"></label>`).join('');
+  $('#findSl').querySelectorAll('input').forEach(i=>i.oninput=()=>{F[i.dataset.k]=+i.value;if(unk==='b'&&F.c<=F.a){F.c=F.a+.5;const ci=$('#findSl').querySelector('[data-k=c]');ci.value=F.c}solveF();fT=0;$('#findSl').querySelectorAll('input').forEach(j=>$('#fv'+j.dataset.k).textContent=nf(F[j.dataset.k])+' '+u)});
+  $('#findTip').innerHTML='<p>'+s.tip+'</p>';solveF();fT=0}
+function solveF(){const unk=$('#unk').value,s=SC[$('#scn').value],u=s.u;if(unk==='c'){F.c=Math.hypot(F.a,F.b);$('#findWork').innerHTML=`c² = a² + b²<br>c² = ${nf(F.a)}² + ${nf(F.b)}² = ${nf(F.a*F.a)} + ${nf(F.b*F.b)} = ${nf(F.c*F.c)}<br>c = √${nf(F.c*F.c)} = <b>${f1(F.c)} ${u}</b>`+(($('#scn').value==='park')?`<br>Walking around: ${nf(F.a+F.b)} ${u} → you save <b>${f1(F.a+F.b-F.c)} ${u}</b>`:'')}
+  else{F.b=Math.sqrt(F.c*F.c-F.a*F.a);$('#findWork').innerHTML=`b² = c² − a²<br>b² = ${nf(F.c)}² − ${nf(F.a)}² = ${nf(F.c*F.c)} − ${nf(F.a*F.a)} = ${nf(F.b*F.b)}<br>b = √${nf(F.b*F.b)} = <b>${f1(F.b)} ${u}</b>`}}
+$('#scn').onchange=buildFind;$('#unk').onchange=buildFind;
+function drawFind(dt){bg();fT+=dt;const sc=$('#scn').value,s=SC[sc],unk=$('#unk').value,a=F.a,b=F.b,c=F.c,u=s.u;
+  const pad=sc==='ladder'?2.2:1.2;fitBox(-pad*(sc==='ladder'?.2:1),-1,a+pad,b+1.2,30,34);
+  const g=Math.min(1,fT/1.2);// draw-in progress
+  const cA=[0,0],cB=[a,0],cC=[0,b];// right angle at origin; legs along axes
+  if(sc==='ladder'){// wall on the left (x<0), ground
+    poly([[-1.2,-.4],[a+1.6,-.4],[a+1.6,0],[-1.2,0]],'#2a2418');poly([[-1,0],[0,0],[0,b+.9],[-1,b+.9]],'#5a3c2a','#7a5440',1.5);
+    for(let y=0;y<b+.9;y+=.6){for(let x=-1;x<0;x+=.5){const o=(Math.round(y/.6)%2)*.25;const[p,q]=P(x+o,y),[r,t]=P(Math.min(0,x+o+.5),y+.6);ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=1;ctx.strokeRect(p,t,r-p,q-t)}}
+    const L=[[a,0],[0,b]];const n=Math.max(3,Math.round(c/.6));ctx.strokeStyle='#c9a14a';ctx.lineWidth=3;for(const off of[-.12,.12]){const nx=b/c*off,ny=a/c*off;const[p,q]=P(L[0][0]+nx,L[0][1]+ny),[r,t]=P(L[0][0]+(L[1][0]-L[0][0])*g+nx,L[0][1]+(L[1][1]-L[0][1])*g+ny);ctx.beginPath();ctx.moveTo(p,q);ctx.lineTo(r,t);ctx.stroke()}
+    for(let i=1;i<n;i++){const f=i/n;if(f>g)break;const x=a*(1-f),y=b*f,nx=b/c*.12,ny=a/c*.12;const[p,q]=P(x-nx,y-ny),[r,t]=P(x+nx,y+ny);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(p,q);ctx.lineTo(r,t);ctx.stroke()}}
+  else if(sc==='tv'){poly([[0,0],[a,0],[a,b],[0,b]],'#0a1a2e','#cfd6df',5);const[p,q]=P(a/2,-.05);ctx.fillStyle='#5b6577';ctx.fillRect(p-12,q,24,14);const gr=ctx.createLinearGradient(...P(0,b),...P(a,0));gr.addColorStop(0,'rgba(143,176,255,.25)');gr.addColorStop(1,'rgba(127,209,155,.12)');poly([[0,0],[a,0],[a,b],[0,b]],gr)}
+  else if(sc==='park'){poly([[0,0],[a,0],[a,b],[0,b]],'rgba(70,140,70,.35)','#6fb36f',2);for(let i=0;i<9;i++){const x=(i*.37%1)*a,y=((i*.61+.2)%1)*b;const[p,q]=P(x,y);ctx.font='16px system-ui';ctx.textAlign='center';ctx.fillText('🌳',p,q)}
+    const walk=(T*.18)%1,wx=a*walk,wy=b*walk;const[p,q]=P(wx,wy);ctx.font='18px system-ui';ctx.fillText('🚶',p,q-4);
+    ctx.setLineDash([6,6]);ctx.strokeStyle='rgba(238,241,246,.5)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(...P(0,0));ctx.lineTo(...P(a,0));ctx.lineTo(...P(a,b));ctx.stroke();ctx.setLineDash([])}
+  else if(sc==='ramp'){poly([[-1,-.3],[a+1,-.3],[a+1,0],[-1,0]],'#2a2418');poly([[0,0],[a,0],[a,b]],'rgba(169,179,194,.35)','#aeb8c7',2);const f=(T*.15)%1;const[p,q]=P(a*f,b*f);ctx.font='20px system-ui';ctx.textAlign='center';ctx.fillText('♿',p,q-6)}
+  // triangle edges (for tv/park: diagonal from (0,0) to (a,b); here legs a along bottom, b vertical at x=a)
+  let T1,T2,T3,RA,ru,rv;if(sc==='ladder'||sc==='plain'){T1=[0,0];T2=[a,0];T3=[0,b];RA=[0,0];ru=[1,0];rv=[0,1]}else{T1=[0,0];T2=[a,0];T3=[a,b];RA=[a,0];ru=[-1,0];rv=[0,1]}
+  const edge=(p1,p2,col,w,f)=>{const[x1,y1]=P(...p1),[x2,y2]=P(p1[0]+(p2[0]-p1[0])*f,p1[1]+(p2[1]-p1[1])*f);ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()};
+  const hyp=sc==='ladder'||sc==='plain'?[T2,T3]:[T1,T3],legA=[T1,T2],legB=sc==='ladder'||sc==='plain'?[T1,T3]:[T2,T3];
+  if(sc==='plain')poly([T1,T2,T3],'rgba(232,194,106,.12)');
+  const pulse=.5+.5*Math.sin(T*5);
+  edge(...legA,AC,unk==='a'?3+pulse*3:4,Math.min(1,g*1.5));edge(...legB,BC,unk==='b'?3+pulse*3:4,Math.min(1,g*1.5));if(sc!=='ladder')edge(...hyp,CC,unk==='c'?3+pulse*3:4,g);
+  rightMark(RA,ru,rv,Math.min(.6,a/5,b/5));
+  if(g>=1){const reveal=Math.min(1,(fT-1.2)/1),val=(unk==='c'?c:b)*reveal;const mid=(e,o)=>[(e[0][0]+e[1][0])/2+o[0],(e[0][1]+e[1][1])/2+o[1]];
+    label(...mid(legA,[0,-.45]),`a = ${nf(a)} ${u}`,AC,13);
+    const bTxt=unk==='b'?(reveal<1?`b = ? ${f1(val)}`:`b = ${f1(b)} ${u}`):`b = ${nf(b)} ${u}`,cTxt=unk==='c'?(reveal<1?`c = ? ${f1(val)}`:`c = ${f1(c)} ${u}`):`c = ${nf(c)} ${u}`;
+    label(...mid(legB,sc==='ladder'||sc==='plain'?[-.6,0]:[.6,0]),bTxt,BC,13);label(...mid(hyp,sc==='ladder'||sc==='plain'?[.5,.4]:[-.4,.45]),cTxt,CC,13)}
+  ctx.fillStyle='#f7e7b4';ctx.font='800 15px system-ui';ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(`Find the ${unk==='c'?s.c:s.b}`,12,8)}
+/* ---------- practice ---------- */
+const TRIP=[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[7,24,25],[12,16,20],[20,21,29]];
+function triSVG(a,b,c,ul){const s=Math.min(170/Math.max(a,b),150/b),W=a*s+150,H=b*s+60,x0=60,y0=b*s+25;const la=ul.a,lb=ul.b,lc=ul.c;
+  return `<svg width="${Math.round(W)}" height="${Math.round(H)}" viewBox="0 0 ${W} ${H}"><polygon points="${x0},${y0} ${x0+a*s},${y0} ${x0},${y0-b*s}" fill="rgba(232,194,106,.14)" stroke="#e8c26a" stroke-width="3"/><path d="M${x0+12} ${y0} V${y0-12} H${x0}" fill="none" stroke="#eef1f6" stroke-width="1.6"/><text x="${x0+a*s/2}" y="${y0+20}" fill="#ff9a5c" font-size="15" font-weight="700" text-anchor="middle">${la}</text><text x="${x0-8}" y="${y0-b*s/2}" fill="#8fb0ff" font-size="15" font-weight="700" text-anchor="end">${lb}</text><text x="${x0+a*s/2+10}" y="${y0-b*s/2-8}" fill="#7fd19b" font-size="15" font-weight="700">${lc}</text></svg>`}
+const PQ=[
+ ()=>{const[a,b,c]=pickR(TRIP);return{q:`The legs of a right triangle are ${a} cm and ${b} cm. Find the hypotenuse.`,svg:triSVG(a,b,c,{a:a+' cm',b:b+' cm',c:'c = ?'}),ans:[['c',c,'cm']],hint:'c² = a² + b², then take the square root.',sol:`c² = ${a}² + ${b}² = ${a*a} + ${b*b} = ${c*c}<br>c = √${c*c} = <b>${c} cm</b>`}},
+ ()=>{const a=rndI(2,12),b=rndI(2,12),c=Math.hypot(a,b);return{q:`A right triangle has legs ${a} m and ${b} m. Find the hypotenuse to 1 decimal place.`,svg:triSVG(a,b,c,{a:a+' m',b:b+' m',c:'c = ?'}),ans:[['c',+c.toFixed(1),'m',.06]],hint:'Add the squares of the legs, then square-root. Round at the very end.',sol:`c² = ${a*a} + ${b*b} = ${a*a+b*b}<br>c = √${a*a+b*b} ≈ <b>${c.toFixed(1)} m</b>`}},
+ ()=>{const[a,b,c]=pickR(TRIP);return{q:`The hypotenuse of a right triangle is ${c} cm and one leg is ${a} cm. Find the other leg.`,svg:triSVG(a,b,c,{a:a+' cm',b:'b = ?',c:c+' cm'}),ans:[['b',b,'cm']],hint:'For a leg, SUBTRACT: b² = c² − a².',sol:`b² = ${c}² − ${a}² = ${c*c} − ${a*a} = ${b*b}<br>b = √${b*b} = <b>${b} cm</b>`}},
+ ()=>{const L=rndI(5,12),d=rndI(1,Math.max(2,L-3)),h=Math.sqrt(L*L-d*d);return{q:`A ${L} m ladder leans against a wall. Its foot is ${d} m from the wall. How high up the wall does it reach? (1 d.p.)`,ans:[['Height',+h.toFixed(1),'m',.06]],hint:'The ladder is the hypotenuse. Height² = ladder² − distance².',sol:`h² = ${L}² − ${d}² = ${L*L} − ${d*d} = ${L*L-d*d}<br>h = √${L*L-d*d} ≈ <b>${h.toFixed(1)} m</b>`}},
+ ()=>{const[w,h]=pickR([[48,27],[40,30],[32,18],[24,18],[56,31.5],[16,12]]),c=Math.hypot(w,h);return{q:`A TV screen is ${w} inches wide and ${h} inches tall. What is its diagonal size? (1 d.p.)`,ans:[['Diagonal',+c.toFixed(1),'in',.06]],hint:'The diagonal is the hypotenuse of the width and the height.',sol:`d² = ${w}² + ${h}² = ${nf(w*w)} + ${nf(h*h)} = ${nf(w*w+h*h)}<br>d = √${nf(w*w+h*h)} ≈ <b>${c.toFixed(1)} in</b>`}},
+ ()=>{const a=rndI(30,90),b=rndI(20,80),c=Math.hypot(a,b);return{q:`A rectangular park is ${a} m by ${b} m. How many metres do you save by walking diagonally across instead of along two edges? (1 d.p.)`,ans:[['Saved',+(a+b-c).toFixed(1),'m',.08]],hint:'Edges: a + b. Diagonal: √(a² + b²). Subtract.',sol:`Edges: ${a} + ${b} = ${a+b} m<br>Diagonal: √(${a*a} + ${b*b}) ≈ ${c.toFixed(1)} m<br>Saved ≈ <b>${(a+b-c).toFixed(1)} m</b>`}},
+ ()=>{const x1=rndI(-6,6),y1=rndI(-6,6),dx=pickR([3,4,5,6,8,-3,-4,-6]),dy=pickR([4,3,12,8,6,-4,-8,5]);const x2=x1+dx,y2=y1+dy,d=Math.hypot(dx,dy);return{q:`Find the distance between the points (${x1}, ${y1}) and (${x2}, ${y2}). (1 d.p.)`,ans:[['Distance',+d.toFixed(1),'units',.06]],hint:'Horizontal gap = x₂ − x₁, vertical gap = y₂ − y₁. These are the legs of a right triangle.',sol:`Δx = ${dx}, Δy = ${dy}<br>d = √(${dx}² + ${dy}²) = √${dx*dx+dy*dy} ≈ <b>${d.toFixed(1)}</b>`}},
+ ()=>{const k=pickR(['right','acute','obtuse']);let s;if(k==='right'){const t=pickR(TRIP);s=[t[0],t[1],t[2]]}else{const t=pickR(TRIP);s=[t[0],t[1],t[2]+(k==='acute'?-1:1)]}const[a,b,c]=s,L=a*a+b*b,R=c*c;
+   return{mcq:true,q:`A triangle has sides ${a}, ${b} and ${c}. What kind of triangle is it?`,opts:shuffle([{t:'Right triangle',ok:k==='right'},{t:'Acute triangle (all angles < 90°)',ok:k==='acute'},{t:'Obtuse triangle (one angle > 90°)',ok:k==='obtuse'}]),hint:'Compare a² + b² with c² (c = the longest side). Equal → right; bigger → acute; smaller → obtuse.',sol:`${a}² + ${b}² = ${L} and ${c}² = ${R}. ${L===R?'Equal → <b>right triangle</b>.':L>R?'a² + b² > c² → <b>acute</b>.':'a² + b² < c² → <b>obtuse</b>.'}`}},
+ ()=>{const[a,b,c]=pickR(TRIP);return{mcq:true,q:`In a right triangle with sides ${a}, ${b} and ${c}, which side is the hypotenuse?`,opts:shuffle([{t:String(c),ok:true},{t:String(a),ok:false},{t:String(b),ok:false}]),hint:'The hypotenuse is always the longest side, opposite the right angle.',sol:`The hypotenuse is the longest side: <b>${c}</b>. Check: ${a}² + ${b}² = ${a*a+b*b} = ${c}².`}}];
+function makeSet(){const pickN=shuffle([0,1,2,3,4,5,6,7,8]).slice(0,8);return pickN.map(i=>PQ[i]())}
+/* ---------- modes ---------- */
+function draw(dt){dt=dt||0;T+=dt;if(mode==='sq')drawSq(dt);else if(mode==='proof')drawProof(dt);else if(mode==='find')drawFind(dt)}
+const loop=makeLoopT(draw);
+function setMode(m){mode=m;showSide(m);const cvm=m!=='prac';pane.hidden=cvm;cv.style.visibility=cvm?'visible':'hidden';
+  if(m==='sq')setStatus('Drag the corners · press 💧 Pour');if(m==='proof'){setStatus('Watch the 4 triangles slide — the leftover area stays the same');pT=0}if(m==='find'){setStatus('Change the measurements · watch the missing side');buildFind()}
+  if(cvm){V.fit();loop.start()}else{loop.stop();setStatus('Pythagoras practice');runPractice(pane,makeSet,'py_best',{q:'#pQ',s:'#pS',b:'#pB'})}}
+setModes(setMode);
+function newGame(){if(mode==='sq'){A=3;B=4;pour=-1}else if(mode==='proof'){pT=0;$('#pa').value=3;$('#pb').value=4;$('#vpa').textContent=3;$('#vpb').textContent=4}else if(mode==='find'){F={a:6,b:8,c:10};buildFind()}else runPractice(pane,makeSet,'py_best',{q:'#pQ',s:'#pS',b:'#pB'})}
+setMode('sq');
+</script>
+</body>
+</html>
