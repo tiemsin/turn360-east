@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Build a power supply that turns 120 VAC into 5 VDC: place a bridge rectifier and filter capacitor and watch the waveforms live.">
+<link rel="canonical" href="https://jlt67x.com/com3ACDC_Lab.html">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Teams-In">
+<meta property="og:title" content="AC→DC Converter Lab — Teams-In">
+<meta property="og:description" content="Build a power supply that turns 120 VAC into 5 VDC: place a bridge rectifier and filter capacitor and watch the waveforms live.">
+<meta property="og:url" content="https://jlt67x.com/com3ACDC_Lab.html">
+<meta property="og:image" content="https://jlt67x.com/com3ACDC_Lab.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="teamsin.js" defer></script>
+<!-- /teams-in -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>AC→DC Converter Lab — Free Interactive Physics Tool | Teams-In</title>
+<meta name="theme-color" content="#0b0d12">
+<style>
+:root{--bg:#0b0d12;--panel:#161a22;--panel2:#1c212b;--line:#2b303b;--text:#eef1f6;--muted:#9aa3b2;--gold:#e8c26a;--gold-hi:#f7e7b4;--gold-lo:#a9802f;--steel:#a9b3c2;--copper:#e0763a;
+--metal-gold:linear-gradient(135deg,#f7e7b4 0%,#d9b45a 45%,#a9802f 100%);--metal-steel:linear-gradient(135deg,#f1f4f9 0%,#aeb8c7 48%,#6f7a8b 100%);
+--ball-gold:radial-gradient(circle at 35% 30%,#fff6d6 0%,#e8c26a 38%,#8a6420 100%);--ball-steel:radial-gradient(circle at 35% 30%,#ffffff 0%,#b8c1ce 40%,#4a5466 100%);--ball-copper:radial-gradient(circle at 35% 30%,#ffd9c2 0%,#e0763a 42%,#6e2a0e 100%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;overflow:hidden;color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(700px 400px at 85% -10%,rgba(169,179,194,.14),transparent 60%),radial-gradient(600px 380px at -10% 110%,rgba(232,194,106,.10),transparent 60%),#0b0d12;
+user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.bar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:7px 12px;background:rgba(22,26,34,.92);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--steel),transparent);opacity:.5}
+.bar h1{margin:0;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.status{flex:1 1 150px;text-align:center;font-weight:600;color:var(--gold-hi);font-size:14px;min-height:20px}
+.scores{font-size:12px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.scores b{color:var(--text)}
+.ctrls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn,.sel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2}
+.sel{padding-right:12px}
+.btn:hover,.sel:hover{border-color:var(--gold)}
+.btn.gold{background:var(--metal-gold);color:#141109;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:10px;container-type:size}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(4,6,10,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:20;animation:fade .25s ease}
+.overlay[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.ov-card{background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.45);border-radius:18px;padding:22px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);max-width:86vw;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.ov-card h2{margin:0 0 6px;font-size:26px;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov-card p{margin:0 0 16px;color:var(--muted)}
+.ov-card .btn{margin:3px}
+@media (max-width:480px){.bar h1{display:none}.status{order:-1;flex-basis:100%}}
+.tool{display:flex;gap:12px;width:100%;height:100%;min-height:0;min-width:0}
+.view{flex:1;min-width:0;min-height:0;position:relative;border-radius:14px;overflow:hidden;border:3px solid #a9802f;box-shadow:0 0 0 2px #3a2c10,0 14px 34px rgba(0,0,0,.55);background:#0f131b}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.pane{position:absolute;inset:0;overflow:auto;padding:18px;background:linear-gradient(180deg,#151a24,#0f131b)}
+.pane[hidden]{display:none}
+.side{width:300px;flex:none;overflow:auto;background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.3);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+@container (orientation:portrait){.tool{flex-direction:column}.side{width:auto;height:42%}}
+@container (max-width:600px){.tool{flex-direction:column;gap:8px}.side{width:auto;height:44%;padding:10px}}
+@container (max-width:760px) and (orientation:landscape){.side{width:236px;padding:10px}}
+.side h3{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.ctl{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#cfd6df}
+.ctl span{display:flex;justify-content:space-between;gap:8px}.ctl b{color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.ctl input[type=range]{width:100%;accent-color:#e8c26a}
+.ctl select{background:#10131a;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px;font:inherit}
+.tg{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#cfd6df;cursor:pointer}
+.tg input{accent-color:#e8c26a;width:16px;height:16px;margin:0}
+.ro{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;font-size:13px;background:#10131a;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0}
+.ro dt{color:var(--muted)}.ro dd{margin:0;text-align:right;color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}
+.explain{font-size:13.5px;line-height:1.5;color:#cfd6df;background:rgba(232,194,106,.07);border:1px solid rgba(232,194,106,.22);border-radius:10px;padding:10px 12px}
+.explain b{color:var(--gold-hi)}.explain p{margin:0 0 6px}.explain p:last-child{margin:0}
+.formula{font:600 14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#f7e7b4;text-align:center;padding:8px;background:#10131a;border:1px solid var(--line);border-radius:8px}
+.btnrow{display:flex;flex-wrap:wrap;gap:6px}
+.seg{display:flex;flex-wrap:wrap;gap:3px;background:#10131a;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--muted);font:600 13px system-ui,sans-serif;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--metal-gold);color:#141109}
+.qz{max-width:680px;margin:0 auto}
+.qz .qp{color:var(--muted);font-size:13px;margin-bottom:6px;display:flex;justify-content:space-between}
+.qz h2{font-size:clamp(17px,2.6cqw,22px);margin:0 0 16px;line-height:1.35;color:var(--text)}
+.qz .opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#1c212b;color:var(--text);font:500 15px system-ui,sans-serif;cursor:pointer}
+.qz .opt:hover:not(:disabled){border-color:var(--gold)}
+.qz .opt:disabled{cursor:default}
+.qz .opt.ok{background:rgba(127,209,155,.16);border-color:#7fd19b}
+.qz .opt.no{background:rgba(224,118,58,.16);border-color:#e0763a}
+.qz .why{margin-top:12px}
+.qz .next{margin-top:14px}
+.qz input.ans{width:140px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#10131a;color:var(--text);font:600 16px system-ui;margin-right:6px}
+.qz .unit{color:var(--muted);margin-right:10px}
+.qz .ansrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.qz .ansrow label{min-width:90px;color:#cfd6df;font-size:14px}
+.badge-ok{color:#7fd19b;font-weight:700}.badge-no{color:#ff9a7a;font-weight:700}
+/* animations */
+@keyframes slideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes popIn{0%{transform:scale(.85);opacity:0}70%{transform:scale(1.04);opacity:1}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes bounce{30%{transform:translateY(-10px) scale(1.04)}60%{transform:translateY(2px)}100%{transform:none}}
+@keyframes glowOk{0%{box-shadow:0 0 0 0 rgba(127,209,155,.7)}100%{box-shadow:0 0 0 14px rgba(127,209,155,0)}}
+.qz>*{animation:slideIn .35s ease both}
+.qz .opt{animation:slideIn .35s ease both}
+.qz .opt:nth-of-type(1){animation-delay:.05s}.qz .opt:nth-of-type(2){animation-delay:.1s}.qz .opt:nth-of-type(3){animation-delay:.15s}.qz .opt:nth-of-type(4){animation-delay:.2s}
+.qz .opt.ok{animation:glowOk .7s ease}
+.qz .opt.no{animation:shake .4s ease}
+.qz .why .explain{animation:popIn .35s ease both}
+.side>div:not([hidden]){animation:slideIn .3s ease both}
+@media (prefers-reduced-motion:reduce){.qz>*,.qz .opt,.qz .why .explain,.side>div{animation:none!important}}
+
+:root{--ac:#8fd3ff;--dc:#7bdc9a;--cur:#ffb703;--bad:#ff6b6b;--ink:#eef1f6;--mute:#9aa3b2}
+.bench{position:absolute;inset:0;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(180deg,#151a24,#0f131b)}
+.card{background:#151b26;border:1px solid #262d3a;border-radius:14px;padding:12px;position:relative;overflow:hidden;flex:none}
+.card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--ac),var(--gold),var(--dc))}
+.card h2,.side h3{margin:2px 0 8px;font:800 15px system-ui;color:#fff}
+#ckt{width:100%;height:auto;display:block;background:#0c1018;border-radius:10px;border:1px solid #232a36}
+.w{stroke:#5b6577;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.w.open{stroke-dasharray:3 7;opacity:.45}
+.w.on{stroke:var(--cur);stroke-dasharray:6 8;animation:flow .45s linear infinite}
+.w.dc{stroke:var(--dc);stroke-dasharray:6 8;animation:flow .45s linear infinite}
+.w.rev{animation-direction:reverse}
+@keyframes flow{to{stroke-dashoffset:-14}}
+@media (prefers-reduced-motion:reduce){.w.on,.w.dc{animation:none}}
+.coil{stroke:#cfe3ff;stroke-width:3;fill:none}.core{stroke:#cfe3ff;stroke-width:3}
+.t{fill:var(--mute);font-size:13px}.tb{fill:var(--ink);font-size:14px;font-weight:700}
+.lbl{fill:var(--ink);font-size:14px;font-weight:700}
+.hit{fill:#0c1018;stroke:#5b6577;stroke-width:2;cursor:pointer}.hit.emp{fill:#ffffff10;stroke-dasharray:4 4;stroke:var(--gold)}
+g.slot{cursor:pointer}g.slot:hover .hit{stroke:var(--cur)}
+g.slot .hit.emp{animation:slotPulse 1.6s ease-in-out infinite}
+@keyframes slotPulse{50%{stroke-opacity:.35}}
+.dio{fill:#eef1f6;stroke:#eef1f6;stroke-width:2;stroke-linejoin:round}.dbar{stroke:#eef1f6;stroke-width:3}
+.rev .dio,.rev .dbar{stroke:var(--bad)}.rev .dio{fill:var(--bad)}
+.plate{stroke:#eef1f6;stroke-width:4;stroke-linecap:round}
+#tray{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.chip{display:flex;align-items:center;gap:8px;padding:7px 12px;border:2px dashed var(--gold-lo);border-radius:12px;background:#0f141d;cursor:grab;user-select:none;color:var(--ink);font:600 14px system-ui}
+.chip.sel{border-color:var(--gold);border-style:solid;box-shadow:0 0 0 3px rgba(232,194,106,.2)}.chip[aria-disabled=true]{opacity:.35;cursor:not-allowed}
+.chip select{font:600 13px system-ui;color:var(--ink);background:#1c212b;border:1px solid #2b303b;border-radius:8px;padding:4px 8px}
+.hint{color:var(--mute);font-size:13px;margin:8px 0 0}
+.view canvas#scope{position:static;inset:auto;touch-action:auto;width:100%;height:210px;display:block;border-radius:10px;background:#0a0d13;border:1px solid #232a36}
+.badge{margin-left:8px;font:700 12px system-ui;padding:2px 10px;border-radius:20px;background:rgba(232,194,106,.14);color:var(--gold-hi);vertical-align:middle}
+.legend{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px;font-size:13.5px;color:#cfd6df}
+.legend label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.sw{width:14px;height:4px;border-radius:2px;display:inline-block}
+.legend .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+#steps{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+#steps li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:#dfe5ee;transition:.3s}
+#steps li i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #5b6577;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}
+#steps li.done i{background:var(--dc);border-color:var(--dc);color:#06260f;animation:popIn .35s ease}#steps li.done{color:var(--mute)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:#10141c;border:1px solid #232a36;border-radius:10px;padding:8px 10px}.stat b{display:block;font-size:19px;color:#fff;font-variant-numeric:tabular-nums}.stat span{color:var(--mute);font-size:12px}
+#win{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--dc);color:#06260f;font-weight:800;animation:popIn .4s ease}
+#explain h3{margin:0 0 4px;font-size:14.5px;color:var(--gold-hi)}#explain p{margin:0 0 6px;font-size:13.5px;line-height:1.5;color:#cfd6df}#warn{color:var(--bad)!important;font-weight:600}
+@keyframes popIn{from{opacity:0;transform:scale(.9)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7b4"/><stop offset=".5" stop-color="#d9b45a"/><stop offset="1" stop-color="#a9802f"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4f9"/><stop offset=".5" stop-color="#aeb8c7"/><stop offset="1" stop-color="#6f7a8b"/></linearGradient>
+</defs></svg>
+<header class="bar">
+  <h1>AC→DC Converter Lab</h1>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="scores" id="scores"></div>
+  <div class="ctrls"><button class="btn" id="auto" type="button">💡 Show me the answer</button><button class="btn" id="pause" type="button">⏸ Pause</button><button class="btn gold" id="newBtn" type="button">↺ Reset</button></div>
+</header>
+<main class="stage" id="stage">
+<div class="tool">
+ <div class="view"><div class="bench">
+  <section class="card"><h2>🔌 Circuit bench</h2>
+<svg id="ckt" viewBox="20 70 780 300" role="img" aria-label="Circuit: 120 VAC source, step-down transformer, four-diode bridge, filter capacitor and 100 ohm load">
+   <g class="static">
+    
+    <circle cx="60" cy="210" r="26" fill="#0c1018" stroke="#8fd3ff" stroke-width="3"/><path d="M46 210q7-14 14 0t14 0" fill="none" stroke="#8fd3ff" stroke-width="3"/>
+    <text class="tb" x="60" y="256" text-anchor="middle">120 VAC</text>
+    <path class="coil" d="M130 130a20 20 0 0 1 0 40a20 20 0 0 1 0 40a20 20 0 0 1 0 40a20 20 0 0 1 0 40"/>
+    <path class="coil" d="M220 130a20 20 0 0 0 0 40a20 20 0 0 0 0 40a20 20 0 0 0 0 40a20 20 0 0 0 0 40"/>
+    <path class="core" d="M170 125V295M180 125V295"/>
+    <text class="t" x="175" y="322" text-anchor="middle">Transformer 25:1</text><text class="t" x="175" y="340" text-anchor="middle">120 V → 4.8 V rms</text>
+    <text class="t" x="400" y="84" text-anchor="middle">Bridge rectifier</text>
+    <text class="lbl" x="512" y="202">+</text><text class="lbl" x="286" y="200">−</text>
+    <rect x="668" y="252" width="24" height="56" fill="#0c1018" stroke="#eaf3ff" stroke-width="3"/>
+    <text class="t" x="704" y="252">Load 100 Ω</text><text class="t" x="704" y="284">Vout</text><text id="vtxt" x="704" y="306" fill="#7bdc9a" font-size="19" font-weight="700">0.00 V</text>
+   </g>
+   <path id="p1" class="w" d="M60 184V130H130"/><path id="p2" class="w" d="M60 236V290H130"/>
+   <path id="wA" class="w" d="M220 130H400"/><path id="wB" class="w" d="M220 290H262a8 8 0 0 1 16 0H400"/>
+   <path id="e0" class="w" d="M400 130L500 210"/><path id="e1" class="w" d="M400 290L500 210"/>
+   <path id="e2" class="w" d="M300 210L400 130"/><path id="e3" class="w" d="M300 210L400 290"/>
+   <path id="railL" class="w" d="M500 210H580"/><path id="railR" class="w" d="M580 210H680"/>
+   <path id="loadT" class="w" d="M680 210V252"/><path id="loadB" class="w" d="M680 308V350"/>
+   <path id="minR" class="w" d="M680 350H580"/><path id="minL" class="w" d="M580 350H270V210H300"/>
+   <path id="capT" class="w" d="M580 210V274"/><path id="capB" class="w" d="M580 288V350"/>
+   <g id="s0" class="slot"></g><g id="s1" class="slot"></g><g id="s2" class="slot"></g><g id="s3" class="slot"></g><g id="sc" class="slot"></g>
+  </svg>
+<div id="tray">
+   <div class="chip" id="chD" draggable="true" tabindex="0" role="button"><svg width="34" height="20" viewBox="-17 -10 34 20"><path class="dio" d="M-9-9L-9 9L9 0Z"/><path class="dbar" d="M9-9V9"/></svg><span>Diode 1N4007 × <b id="dleft">4</b></span></div>
+   <div class="chip" id="chC" draggable="true" tabindex="0" role="button"><svg width="34" height="20" viewBox="-17 -10 34 20"><path class="plate" d="M-12-5H12M-12 5H12"/></svg><span>Filter capacitor</span>
+    <select id="cval" aria-label="Capacitance"><option value="220">220 µF</option><option value="470">470 µF</option><option value="1000" selected>1000 µF</option><option value="2200">2200 µF</option></select></div>
+   
+  </div>
+  <p class="hint">Drag a part onto a dashed slot, or click a part and then a slot. Click a placed diode to reverse it. Double-click a part to remove it.</p>
+  </section>
+  <section class="card"><h2>📈 Oscilloscope <span id="stg" class="badge"></span></h2>
+  <canvas id="scope" aria-label="Waveforms of transformer voltage, output voltage and diode current"></canvas>
+  <div class="legend">
+   <label id="lA"><input type="checkbox" id="kA" checked><span class="sw" style="background:var(--ac)"></span>Transformer secondary (V)</label>
+   <label id="lO"><input type="checkbox" id="kO" checked><span class="sw" style="background:var(--dc)"></span>Output to load (V)</label>
+   <label id="lI"><input type="checkbox" id="kI" checked><span class="sw" style="background:var(--cur)"></span>Diode current (1 V = 100 mA)</label>
+   <span class="sp"><label for="spd">Slow motion</label><input type="range" id="spd" min="5" max="200" value="30" style="direction:rtl"></span>
+  </div>
+  </section>
+ </div></div>
+ <aside class="side">
+  <div><h3>🛠️ Build steps</h3>
+  <ol id="steps">
+   <li><i>1</i><span>Place diodes <b>D1</b> and <b>D4</b>. They carry current on the positive half-cycle.</span></li>
+   <li><i>2</i><span>Place <b>D2</b> and <b>D3</b>. They carry current on the negative half-cycle.</span></li>
+   <li><i>3</i><span>Add the filter capacitor across the output.</span></li>
+   <li><i>4</i><span>Reach 5 V DC (±0.35 V). Try the capacitor sizes.</span></li>
+  </ol>
+  <div id="win">🎉 Success! Your supply delivers about 5 V DC.</div></div>
+  <div><h3>📟 Live measurements</h3>
+  <div class="stats">
+   <div class="stat"><b>120 V</b><span>Mains in (rms)</span></div>
+   <div class="stat"><b>4.8 V</b><span>Secondary (rms) · 6.8 V peak</span></div>
+   <div class="stat"><b id="mAvg">0.00 V</b><span>Output, average DC</span></div>
+   <div class="stat"><b id="mRip">0.00 V</b><span>Ripple, peak to peak</span></div>
+  </div></div>
+  <div class="explain" id="explain"><h3 id="eT"></h3><p id="eP"></p><p id="warn"></p></div>
+ </aside>
+</div>
+</main>
+<div class="overlay" id="overlay" hidden><div class="ov-card"><h2 id="ov-title"></h2><p id="ov-text"></p><button class="btn gold" id="ov-btn" type="button">OK</button><button class="btn" id="ov-close" type="button">View board</button></div></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+function setStatus(t){$('#status').textContent=t}
+function showResult(t,x){$('#ov-title').textContent=t;$('#ov-text').textContent=x;$('#overlay').hidden=false}
+function hideResult(){$('#overlay').hidden=true}
+const store={get(k,d){try{const v=localStorage.getItem('teamsin_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teamsin_'+k,JSON.stringify(v))}catch(e){}}};
+function bindDiff(key,def){const el=document.getElementById('diff');if(!el)return{value:def};el.value=store.get(key+'_diff',def);if(!el.value)el.value=def;el.onchange=()=>{store.set(key+'_diff',el.value);el.blur()};return el}
+function winsLine(s){return `You <b>${s.w}</b> · CPU <b>${s.l}</b>`+(s.d!=null?` · Draw <b>${s.d}</b>`:'')}
+$('#ov-btn').onclick=()=>{hideResult();newGame()};
+$('#ov-close').onclick=hideResult;
+$('#newBtn').onclick=()=>{hideResult();newGame()};
+/* ---- shared teaching-tool helpers ---- */
+function makeView(id,onFit){const cv=document.getElementById(id),ctx=cv.getContext('2d');const o={cv,ctx,W:1,H:1};
+  function fit(){const r=cv.getBoundingClientRect();if(!r.width||!r.height)return;const d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);o.W=r.width;o.H=r.height;ctx.setTransform(d,0,0,d,0,0);if(onFit)try{onFit()}catch(e){}}
+  if(window.ResizeObserver)new ResizeObserver(fit).observe(cv);else window.addEventListener('resize',fit);fit();
+  o.pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};o.fit=fit;return o}
+function arrowLine(ctx,x1,y1,x2,y2,col,w,head){const a=Math.atan2(y2-y1,x2-x1),L=Math.hypot(x2-x1,y2-y1),h=Math.min(head||12,L*.45);ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=w||3;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-Math.cos(a)*h*.6,y2-Math.sin(a)*h*.6);ctx.stroke();if(L<2)return;ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-Math.cos(a-.42)*h,y2-Math.sin(a-.42)*h);ctx.lineTo(x2-Math.cos(a+.42)*h,y2-Math.sin(a+.42)*h);ctx.closePath();ctx.fill()}
+function chevron(ctx,x,y,a,s,col){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(s,0);ctx.lineTo(-s*.7,-s*.7);ctx.lineTo(-s*.3,0);ctx.lineTo(-s*.7,s*.7);ctx.closePath();ctx.fill();ctx.restore()}
+function setModes(onChange){const btns=[...document.querySelectorAll('[data-mode]')];btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));b.blur();onChange(b.dataset.mode)}))}
+function showSide(mode){document.querySelectorAll('[data-side]').forEach(el=>{el.hidden=!el.dataset.side.split(' ').includes(mode)})}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* Multiple-choice quiz. bank: [{q, a:[correct, ...wrong], why}] */
+function runQuiz(pane,bank,n,key,title){const qs=shuffle(bank).slice(0,Math.min(n,bank.length));let i=0,right=0;
+  function show(){if(i>=qs.length)return done();const q=qs[i],opts=shuffle(q.a.map((t,k)=>({t,ok:k===0})));
+    pane.innerHTML=`<div class="qz"><div class="qp"><span>${escH(title)} · Question ${i+1} of ${qs.length}</span><span>Score ${right}</span></div><h2>${escH(q.q)}</h2>`+
+      opts.map((o,k)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+k)}. ${escH(o.t)}</button>`).join('')+`<div class="why"></div></div>`;
+    pane.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.k];pane.querySelectorAll('.opt').forEach((x,k)=>{x.disabled=true;if(opts[k].ok)x.classList.add('ok')});
+      if(o.ok)right++;else b.classList.add('no');
+      pane.querySelector('.why').innerHTML=`<div class="explain"><p><span class="${o.ok?'badge-ok':'badge-no'}">${o.ok?'✓ Correct!':'✗ Not quite.'}</span> ${escH(q.why)}</p></div><button class="btn gold next">${i+1<qs.length?'Next question →':'See my score'}</button>`;
+      pane.querySelector('.next').onclick=()=>{i++;show()};pane.querySelector('.next').focus()});pane.scrollTop=0}
+  function done(){const pct=Math.round(right/qs.length*100),b=store.get(key,0);if(pct>b)store.set(key,pct);
+    pane.innerHTML=`<div class="qz"><h2>Quiz complete!</h2><div class="explain"><p>You scored <b>${right} / ${qs.length}</b> (${pct}%). Best: <b>${Math.max(pct,b)}%</b>.</p><p>${pct===100?'Perfect — outstanding work! 🏆':pct>=70?'Great job! Review any you missed and try again.':'Keep practising — use the labs, then try again.'}</p></div><button class="btn gold next" id="again">Try another quiz</button></div>`;
+    pane.querySelector('#again').onclick=()=>runQuiz(pane,bank,n,key,title);
+    showResult(pct===100?'Perfect score! 🏆':'Quiz complete',`${right} out of ${qs.length} correct (${pct}%).`)}
+  show()}
+$('#ov-btn').onclick=hideResult;$('#ov-close').style.display='none';
+document.head.insertAdjacentHTML('beforeend','<style>.side>div{display:flex;flex-direction:column;gap:12px}.side>div[hidden]{display:none}</style>');
+function rrect(ctx,x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h)}
+/* Generated practice rounds. makeSet() -> [{q|qh, svg, ans:[[label,value,unit,tol]], hint, sol} or {mcq:true, q, opts:[{t,ok}], hint, sol}] */
+function runPractice(pane,makeSet,key,ids,doneMsg){let pq=makeSet(),pI=0,pScore=0,pBest=store.get(key,null);const N=()=>pq.length;
+  const upd=()=>{if(ids.q)$(ids.q).textContent=Math.min(pI+1,N())+' / '+N();if(ids.s)$(ids.s).textContent=pScore;if(ids.b)$(ids.b).textContent=pBest==null?'—':pBest+' / '+N()};
+  function render(){upd();
+    if(pI>=N()){if(pBest==null||pScore>pBest){pBest=pScore;store.set(key,pBest)}upd();pane.innerHTML=`<div class="qz"><h2>Round complete — ${pScore} / ${N()}</h2><div class="explain"><p>${pScore===N()?'Perfect! 🏆':pScore>=N()*.75?'Great work!':(doneMsg||'Keep practising — explore the other tabs, then try again.')}</p></div><button class="btn gold next" id="again">New round</button></div>`;pane.querySelector('#again').onclick=()=>{pq=makeSet();pI=0;pScore=0;render()};showResult(pScore===N()?'Perfect round! 🏆':'Round complete',`${pScore} of ${N()} correct.`);return}
+    const q=pq[pI];let body=`<div class="qz"><div class="qp"><span>Question ${pI+1} of ${N()}</span><span>Score ${pScore}</span></div><h2>${q.qh||escH(q.q)}</h2>${q.svg||''}`;
+    if(q.mcq)body+=q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${String.fromCharCode(65+i)}. ${o.h||escH(o.t)}</button>`).join('')+`<div class="btnrow" style="margin-top:8px"><button class="btn" id="hint">💡 Hint</button></div>`;
+    else body+=q.ans.map((a,i)=>`<div class="ansrow"><label for="a${i}">${a[0]}</label><input class="ans" id="a${i}" inputmode="decimal" autocomplete="off"><span class="unit">${a[2]||''}</span></div>`).join('')+`<div class="btnrow" style="margin-top:8px"><button class="btn gold" id="chk">Check</button><button class="btn" id="hint">💡 Hint</button><button class="btn" id="solb">📘 Show solution</button></div>`;
+    pane.innerHTML=body+`<div class="why"></div></div>`;pane.scrollTop=0;const why=pane.querySelector('.why');
+    const finish=ok=>{if(ok)pScore++;upd();why.innerHTML=`<div class="explain"><p><span class="${ok?'badge-ok':'badge-no'}">${ok?'✓ Correct!':'✗ Not quite.'}</span></p><p>${q.sol}</p></div><button class="btn gold next">${pI+1<N()?'Next question →':'See my score'}</button>`;why.querySelector('.next').onclick=()=>{pI++;render()};pane.querySelectorAll('input,#chk,#hint,#solb,.opt').forEach(x=>x.disabled=true);why.querySelector('.next').focus()};
+    pane.querySelector('#hint').onclick=()=>{why.innerHTML=`<div class="explain"><p>💡 ${q.hint}</p></div>`};
+    if(q.mcq)pane.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=q.opts[+b.dataset.i];pane.querySelectorAll('.opt').forEach((x,i)=>{if(q.opts[i].ok)x.classList.add('ok')});if(!o.ok)b.classList.add('no');finish(o.ok)});
+    else{const check=()=>{let all=true;q.ans.forEach((a,i)=>{const el=pane.querySelector('#a'+i),v=parseFloat(String(el.value).replace(',','.').replace('−','-'));const tol=a[3]!=null?a[3]:Math.max(0.15,Math.abs(a[1])*0.01);const ok=isFinite(v)&&Math.abs(v-a[1])<=tol;el.style.borderColor=ok?'#7fd19b':'#e0763a';if(!ok)all=false});finish(all)};
+      pane.querySelector('#chk').onclick=check;pane.querySelectorAll('.ans').forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter')check()}));pane.querySelector('#solb').onclick=()=>finish(false);setTimeout(()=>{const f=pane.querySelector('#a0');if(f)f.focus({preventScroll:true})},50)}}
+  render()}
+const pickR=a=>a[Math.floor(Math.random()*a.length)],rndI=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function makeLoopT(fn){let on=false,last=0;function f(t){if(!on)return;const dt=Math.min(.05,(t-(last||t))/1000);last=t;fn(dt);requestAnimationFrame(f)}return{start(){if(!on){on=true;last=0;requestAnimationFrame(f)}},stop(){on=false},get on(){return on}}}
+
+(()=>{
+const $=s=>document.querySelector(s);
+const VPK=4.8*Math.SQRT2,F=60,VD=0.7,RS=2,RL=100,DT=20e-6,N=2500;
+const SL=[{n:'D1',x:450,y:170,a:38.66,lx:478,ly:156,an:'start'},{n:'D2',x:450,y:250,a:-38.66,lx:478,ly:274,an:'start'},
+ {n:'D3',x:350,y:170,a:-38.66,lx:322,ly:156,an:'end'},{n:'D4',x:350,y:250,a:38.66,lx:322,ly:274,an:'end'}];
+let lastT='',wasWin=false,stage='ac',dio=[null,null,null,null],capUF=null,sel=null,paused=false,vc=0,t=0,steps=0,vo=0,mode='0',curKey='';
+const A=new Float32Array(N).fill(NaN),O=new Float32Array(N).fill(NaN),I=new Float32Array(N).fill(NaN);
+const ok=i=>dio[i]&&!dio[i].flip;
+const left=()=>4-dio.filter(Boolean).length;
+const ids=['p1','p2','wA','wB','e0','e1','e2','e3','railL','railR','loadT','loadB','minR','minL','capT','capB'];
+const el={};ids.forEach(i=>el[i]=$('#'+i));const base={};
+const sEl=[0,1,2,3].map(i=>$('#s'+i)),cEl=$('#sc');
+const NS='http://www.w3.org/2000/svg';
+
+function dioSVG(a,flip){return `<g class="${flip?'rev':''}" transform="rotate(${a+(flip?180:0)})"><path class="dio" d="M-9-10L-9 10L9 0Z"/><path class="dbar" d="M9-10V10"/></g>`}
+function render(){
+ SL.forEach((s,i)=>{const d=dio[i];
+  sEl[i].innerHTML=`<text class="lbl" x="${s.lx}" y="${s.ly}" text-anchor="${s.an}">${s.n}</text><g transform="translate(${s.x} ${s.y})"><circle r="19" class="hit ${d?'':'emp'}"/>${d?dioSVG(s.a,d.flip):''}</g>`;
+  base['e'+i]=d?'':'open';});
+ cEl.innerHTML=capUF?`<g transform="translate(580 281)"><rect x="-32" y="-22" width="64" height="44" rx="8" class="hit" style="stroke:none"/><path class="plate" d="M-20-7H20M-20 7H20"/><text class="lbl" x="-31" y="-10" text-anchor="end">+</text><text class="lbl" x="-34" y="40" text-anchor="middle">C1 ${capUF} µF</text></g>`
+  :`<g transform="translate(580 281)"><rect x="-32" y="-22" width="64" height="44" rx="8" class="hit emp"/><text class="t" x="0" y="5" text-anchor="middle">C1</text></g>`;
+ base.capT=base.capB=capUF?'':'open';
+ $('#dleft').textContent=left();
+ $('#chD').setAttribute('aria-disabled',!left());
+ $('#chD').classList.toggle('sel',sel==='d');$('#chC').classList.toggle('sel',sel==='c');
+ curKey='';
+}
+function changed(){vc=0;steps=0;A.fill(NaN);O.fill(NaN);I.fill(NaN);render();info()}
+function putD(i){if(dio[i]||!left())return;dio[i]={flip:false};if(!left()&&sel==='d')sel=null;changed()}
+function putC(){if(capUF)return;capUF=+$('#cval').value;if(sel==='c')sel=null;changed()}
+SL.forEach((s,i)=>{const g=sEl[i];
+ g.addEventListener('click',()=>{if(dio[i]){dio[i].flip=!dio[i].flip;changed()}else if(sel==='d')putD(i)});
+ g.addEventListener('dblclick',()=>{if(dio[i]){dio[i]=null;changed()}});
+ g.addEventListener('dragover',e=>e.preventDefault());
+ g.addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer.getData('text/plain')==='d')putD(i)});});
+cEl.addEventListener('click',()=>{if(!capUF&&sel==='c')putC()});
+cEl.addEventListener('dblclick',()=>{if(capUF){capUF=null;changed()}});
+cEl.addEventListener('dragover',e=>e.preventDefault());
+cEl.addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer.getData('text/plain')==='c')putC()});
+[['#chD','d'],['#chC','c']].forEach(([q,k])=>{const c=$(q);
+ c.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',k));
+ const pick=()=>{sel=sel===k?null:k;render()};
+ c.addEventListener('click',e=>{if(e.target.tagName!=='SELECT')pick()});
+ c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}});});
+$('#cval').addEventListener('change',e=>{if(capUF){capUF=+e.target.value;changed()}});
+window.newGame=()=>{dio=[null,null,null,null];capUF=null;sel=null;changed();setStatus('Circuit cleared — start with diodes D1 and D4')};
+$('#auto').onclick=()=>{dio=[0,1,2,3].map(()=>({flip:false}));capUF=+$('#cval').value;sel=null;changed();setStatus('Here is the finished power supply — try other capacitor sizes')};
+$('#pause').onclick=e=>{paused=!paused;e.currentTarget.textContent=paused?'▶ Resume':'⏸ Pause'};
+
+function step(){
+ const v=VPK*Math.sin(2*Math.PI*F*t),av=Math.abs(v);
+ const path=v>=0?(ok(0)&&ok(3)):(ok(1)&&ok(2));
+ const cand=path?Math.max(av-2*VD,0):0;let i=0,key='0';
+ if(capUF){const C=capUF*1e-6;
+  if(path&&cand>vc){i=(cand-vc)/RS;vc+=(i-vc/RL)*DT/C;if(vc>cand)vc=cand;key=(v>=0?'P':'N')+'c'}
+  else{vc-=vc/RL*DT/C;if(vc<0)vc=0;if(vc>0.05)key='D'}
+  vo=vc}
+ else if(cand>0){vo=cand*RL/(RL+RS);i=vo/RL;key=v>=0?'Pn':'Nn'}else vo=0;
+ const k=steps%N;A[k]=v;O[k]=vo;I[k]=i*10;if(stage==='ac')key=v>=0?'AP':'AN';else if(stage==='dc')key=vo>0.05?'DC':'0';
+ mode=key;steps++;t+=DT;}
+
+function applySegs(){
+ if(mode===curKey)return;curKey=mode;const S={};ids.forEach(i=>S[i]='');
+ const on=(l,c)=>l.forEach(i=>S[i]=c);
+ const ac=P=>{S.p1=P?'on':'on rev';S.p2=P?'on rev':'on';S.wA=P?'on':'on rev';S.wB=P?'on rev':'on'};
+ if(mode==='AP'||mode==='AN')ac(mode==='AP');
+ else if(mode==='DC')on(['railR','loadT','loadB','minR'],'dc');
+ else if(mode[0]==='P'||mode[0]==='N'){const P=mode[0]==='P';on(['railL','railR','loadT','loadB','minR','minL'],'on');ac(P);
+  if(P){S.e0='on';S.e3='on'}else{S.e1='on';S.e2='on'}}
+ ids.forEach(i=>el[i].setAttribute('class','w '+(base[i]||'')+' '+S[i]));}
+
+const cv=$('#scope'),g=cv.getContext('2d');
+function size(){const r=devicePixelRatio||1;if(!cv.clientWidth)return;cv.width=cv.clientWidth*r;cv.height=cv.clientHeight*r}
+function draw(){
+ const w=cv.width,h=cv.height,r=devicePixelRatio||1,Y=v=>h/2-v*(h/2-16*r)/8;
+ g.fillStyle='#0a0d13';g.fillRect(0,0,w,h);g.font=11*r+'px sans-serif';g.lineWidth=1;
+ for(let v=-8;v<=8;v+=2){g.strokeStyle=v===0?'#4a5262':'#1c2230';g.beginPath();g.moveTo(34*r,Y(v));g.lineTo(w,Y(v));g.stroke();g.fillStyle='#8a93a3';g.fillText(v+' V',2,Y(v)+4*r)}
+ const x0=34*r,pw=w-x0;
+ for(let c=0;c<=3;c++){const x=x0+pw*c/3;g.strokeStyle='#1c2230';g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke();if(c<3){g.fillStyle='#8a93a3';g.fillText((c*16.7).toFixed(0)+' ms',x+4*r,h-4*r)}}
+ const head=steps%N,tr=(arr,col,on)=>{if(!on)return;g.strokeStyle=col;g.lineWidth=2*r;g.beginPath();let pen=false;
+  for(let j=0;j<N;j+=4){const d=Math.abs(j-head);const val=arr[j];if(!isFinite(val)||d<8){pen=false;continue}
+   const x=x0+pw*j/N,y=Y(val);if(pen)g.lineTo(x,y);else{g.moveTo(x,y);pen=true}}g.stroke()};
+ tr(A,'#8fd3ff',stage!=='dc'&&$('#kA').checked);tr(I,'#ffb703',stage==='rect'&&$('#kI').checked);tr(O,'#7bdc9a',stage!=='ac'&&$('#kO').checked);
+ g.strokeStyle='#ffffff55';g.lineWidth=r;g.beginPath();g.moveTo(x0+pw*head/N,0);g.lineTo(x0+pw*head/N,h);g.stroke();
+}
+function measure(){
+ if(steps<1700)return null;const n=1667,m=833;let s=0,mx=-1e9,mn=1e9;
+ for(let k=0;k<n;k++){const v=O[(steps-1-k+N*2)%N];s+=v;if(k<m){if(v>mx)mx=v;if(v<mn)mn=v}}
+ return{avg:s/n,rip:mx-mn}}
+function info(){
+ const p=ok(0)&&ok(3),q=ok(1)&&ok(2),rev=dio.map((d,i)=>d&&d.flip?'D'+(i+1):'').filter(Boolean),n=dio.filter(Boolean).length;
+ let T,P;
+ stage=capUF?'dc':(p||q?'rect':'ac');curKey='';
+ $('#lA').style.display=stage==='dc'?'none':'';$('#lI').style.display=stage==='rect'?'':'none';$('#lO').style.display=stage==='ac'?'none':'';
+ $('#stg').textContent={ac:'Transformer output: AC',rect:'After the diodes: pulsating DC',dc:'Final output: filtered DC'}[stage];
+ if(!p&&!q){T=capUF?'Capacitor has nothing to filter':'AC at the transformer output';
+  P='The transformer steps 120 VAC down to 4.8 V rms. Its output is AC: the voltage swings between +6.8 V and −6.8 V sixty times a second, and the current reverses direction every half-cycle (watch the moving dashes change direction on the wires). Add D1 and D4 to start rectifying.';
+  if(n)P+=' A diode pair must be complete first: D1 + D4 for the positive half-cycle, D2 + D3 for the negative one.';
+  if(capUF)P='The capacitor is connected, but without a complete diode pair there is no DC to filter, so the output stays at 0 V.'}
+ else{const f=p&&q;
+  P=f?'Both pairs conduct, so every half-cycle reaches the load in the same direction. Output pulses at 120 Hz.':
+   'Only '+(p?'the positive':'the negative')+' half-cycle reaches the load; the other half is blocked. Output pulses at 60 Hz with long gaps.';
+  P+=' Two diodes are in series, each dropping about 0.7 V, so the peak is 6.8 − 1.4 ≈ 5.4 V.';
+  T=capUF?(f?'Filtered full-wave DC':'Filtered half-wave DC'):(f?'Full-wave rectification':'Half-wave rectification');
+  if(capUF)P='The capacitor charges at each peak and feeds the load between peaks. Ripple ≈ I ÷ (2·f·C) for full-wave, so a bigger capacitor gives smoother DC. '+P;
+  else P+=' Add the filter capacitor to smooth it.'}
+ $('#eT').textContent=T;$('#eP').textContent=P;if(lastT!==T){lastT=T;setStatus(T)}
+ $('#warn').textContent=rev.length?`${rev.join(', ')} ${rev.length>1?'are':'is'} reversed and blocks current. Click ${rev.length>1?'each':'it'} to flip it back.`:'';
+ const L=[...document.querySelectorAll('#steps li')];
+ L[0].classList.toggle('done',!!p);L[1].classList.toggle('done',!!q);L[2].classList.toggle('done',!!capUF);
+ return{p,q}}
+function stats(){
+ const m=measure();
+ if(m){$('#mAvg').textContent=m.avg.toFixed(2)+' V';$('#mRip').textContent=m.rip.toFixed(2)+' V';
+  const win=capUF&&ok(0)&&ok(1)&&ok(2)&&ok(3)&&Math.abs(m.avg-5)<=0.35;
+  document.querySelectorAll('#steps li')[3].classList.toggle('done',!!win);$('#win').style.display=win?'block':'none';if(win&&!wasWin)setStatus('🎉 Success! About 5 V DC — ripple '+m.rip.toFixed(2)+' V');wasWin=!!win}
+ else{$('#mAvg').textContent='0.00 V';$('#mRip').textContent='0.00 V';$('#win').style.display='none'}
+}
+let last=performance.now(),acc=0;
+function loop(now){
+ const dt=Math.min(now-last,50)/1000;last=now;
+ if(!paused){const sp=$('#spd').value/1000;let n=Math.round(dt*sp/DT);while(n-->0)step()}
+ applySegs();draw();$('#vtxt').textContent=vo.toFixed(2)+' V';
+ if((acc+=dt)>0.25){acc=0;stats()}
+ requestAnimationFrame(loop)}
+if(window.ResizeObserver)new ResizeObserver(size).observe(cv);else addEventListener('resize',size);size();render();info();requestAnimationFrame(loop);
+})();
+
+const nb=document.getElementById('newBtn');if(nb)nb.textContent='Clear circuit';
+function newGame(){window.newGame()}
+</script>
+</body>
+</html>
